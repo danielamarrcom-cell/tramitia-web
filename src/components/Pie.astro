@@ -1,27 +1,45 @@
 ---
+import Logo from './Logo.astro';
+import { FLUJOS_SALUD } from '../tramites/salud/index.ts';
+import { CATEGORIAS } from '../tramites/categorias.ts';
 const anio = new Date().getFullYear();
+const columnas = [
+  { titulo: 'Trámites', enlaces: CATEGORIAS.map((c) => [c.estado === 'activo' ? c.nombre : `${c.nombre} (pronto)`, `/${c.id}/`]) },
+  { titulo: 'Salud', enlaces: FLUJOS_SALUD.map((f) => [f.tituloCorto, `/salud/${f.id}/`]) },
+  { titulo: 'Tramitia', enlaces: [['Cómo funciona', '/#como-funciona'], ['Para familias', '/familia/'], ['Su privacidad', '/tu-privacidad/']] },
+  { titulo: 'Legal', enlaces: [['Política de tratamiento de datos', '/legal/politica-de-datos/'], ['Términos de uso', '/legal/terminos/']] },
+];
 ---
 <footer class="pie">
-  <div class="contenedor">
-    <p class="pie__promesa"><strong>Tramitia</strong> le ayuda a entender y preparar sus trámites. Gratis y sin registrarse.</p>
-    <ul class="pie__enlaces">
-      <li><a href="/salud/">Trámites de salud</a></li>
-      <li><a href="/tu-privacidad/">Su privacidad</a></li>
-      <li><a href="/legal/politica-de-datos/">Política de tratamiento de datos</a></li>
-      <li><a href="/legal/terminos/">Términos de uso</a></li>
-      <li><a href="/familia/">Para familias</a></li>
-      <li><a href="mailto:hola@tramitia.org">hola@tramitia.org</a></li>
-    </ul>
-    <p class="pie__aviso">
-      Tramitia es una plataforma independiente. No es una entidad del Estado, no es una EPS ni un prestador de salud, y no presta asesoría
-      jurídica ni médica. Siempre revise la información en los canales oficiales. Si su vida está en riesgo, vaya a urgencias.
-    </p>
-    <p class="pie__aviso">© {anio} Tramitia · Hecho en Colombia · Piloto</p>
+  <div class="contenedor pie__rejilla">
+    <div>
+      <Logo alto={40} />
+      <p class="pie__lema">Sus trámites en Colombia, a un clic. Le explicamos paso a paso y le preparamos los documentos. Gratis y sin registrarse.</p>
+      <a href="mailto:hola@tramitia.org">hola@tramitia.org</a>
+    </div>
+    {columnas.map((c) => (
+      <nav aria-label={c.titulo}>
+        <p class="pie__titulo">{c.titulo}</p>
+        <ul>{c.enlaces.map(([texto, href]) => <li><a href={href}>{texto}</a></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+  <div class="contenedor pie__legal">
+    <p>Tramitia es una plataforma independiente. No es una entidad del Estado, no es una EPS ni un prestador de salud, y no presta asesoría jurídica ni médica. Siempre revise la información en los canales oficiales. Si su vida está en riesgo, vaya a urgencias.</p>
+    <p>© {anio} Tramitia · Hecho en Colombia · Piloto</p>
   </div>
 </footer>
 <style>
-  .pie { margin-top: 4rem; padding: 2rem 0 3rem; background: var(--fondo-suave); border-top: 3px solid var(--borde-suave); }
-  .pie__enlaces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
-  .pie__enlaces a { display: inline-flex; min-height: 48px; align-items: center; }
-  .pie__aviso { color: var(--texto-suave); max-width: var(--ancho-texto); }
+  .pie { margin-top: 4rem; padding: 3rem 0 2.5rem; background: var(--fondo-suave); border-top: 1px solid var(--borde-suave); }
+  .pie__rejilla { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .pie__rejilla { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; } }
+  .pie :global(.logo) { height: 40px; width: auto; mix-blend-mode: multiply; }
+  .pie__lema { color: var(--tinta-suave); max-width: 22rem; margin-top: 0.6rem; }
+  .pie__titulo { font-weight: 600; margin-bottom: 0.5rem; }
+  .pie ul { list-style: none; padding: 0; margin: 0; }
+  .pie li { margin: 0; }
+  .pie li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta-suave); }
+  .pie li a:hover { color: var(--azul); }
+  .pie__legal { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--borde-suave); color: var(--tinta-suave); font-size: 0.9rem; }
+  .pie__legal p { max-width: 52rem; }
 </style>

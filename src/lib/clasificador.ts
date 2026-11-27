@@ -13,10 +13,12 @@ export type FlujoSalud =
   | 'queja-supersalud'
   | 'tutela';
 
+export type CategoriaProxima = 'pension' | 'subsidios' | 'documentos' | 'servicios-publicos' | 'bancos' | 'impuestos' | 'transito';
+
 export interface Clasificacion {
   flujo: FlujoSalud | null;
-  /** Tema que no es de salud (por ahora Tramitia solo ayuda con salud). */
-  otroTema: string | null;
+  /** Categoría que no es de salud (se lleva a su landing «Próximamente»). */
+  categoria: CategoriaProxima | null;
 }
 
 export const normalizar = (texto: string): string =>
@@ -78,22 +80,22 @@ const SEÑALES_DEBILES: { flujo: FlujoSalud; frases: string[] }[] = [
   { flujo: 'reclamo-eps', frases: ['no me responde*', 'no responde*', 'no contesta*', 'no me contesta*', 'me nego', 'me negaron', 'negaron', 'eps'] },
 ];
 
-const OTROS_TEMAS: { tema: string; frases: string[] }[] = [
-  { tema: 'pensión', frases: ['pension*', 'colpensiones', 'jubila*'] },
-  { tema: 'subsidios', frases: ['colombia mayor', 'subsidio*', 'renta ciudadana'] },
-  { tema: 'documentos de identidad', frases: ['cedula*', 'pasaporte*', 'registraduria'] },
-  { tema: 'RUT e impuestos', frases: ['rut', 'dian', 'impuesto*', 'renta'] },
-  { tema: 'licencia de conducción', frases: ['licencia de conduccion', 'pase de conduccion', 'runt'] },
-  { tema: 'antecedentes', frases: ['antecedentes'] },
-  { tema: 'servicios públicos', frases: ['factura*', 'servicios publicos', 'agua', 'energia', 'luz', 'gas'] },
+const OTRAS_CATEGORIAS: { categoria: CategoriaProxima; frases: string[] }[] = [
+  { categoria: 'pension', frases: ['pension*', 'pensionado*', 'colpensiones', 'jubila*', 'historia laboral', 'semanas cotizadas', 'fondo de pensiones', 'porvenir', 'proteccion', 'colfondos'] },
+  { categoria: 'subsidios', frases: ['colombia mayor', 'subsidio*', 'renta ciudadana', 'sisben', 'adulto mayor bono', 'ayuda del gobierno'] },
+  { categoria: 'documentos', frases: ['cedula*', 'pasaporte*', 'registraduria', 'registro civil', 'partida de nacimiento', 'antecedentes'] },
+  { categoria: 'impuestos', frases: ['rut', 'dian', 'impuesto*', 'declaracion de renta', 'declarar renta', 'renta', 'predial'] },
+  { categoria: 'transito', frases: ['licencia de conduccion', 'licencia de conducir', 'pase de conduccion', 'pase', 'runt', 'comparendo*', 'simit', 'multa de transito', 'fotomulta*'] },
+  { categoria: 'servicios-publicos', frases: ['factura*', 'servicios publicos', 'agua', 'acueducto', 'energia', 'luz', 'gas', 'estrato', 'superservicios'] },
+  { categoria: 'bancos', frases: ['banco*', 'tarjeta de credito', 'tarjeta debito', 'credito', 'prestamo', 'cuenta de ahorros', 'datacredito', 'centrales de riesgo', 'superfinanciera'] },
 ];
 
 export function clasificar(texto: string): Clasificacion {
   const t = normalizar(texto.slice(0, 500));
-  if (t.trim().length < 2) return { flujo: null, otroTema: null };
-  for (const regla of REGLAS) if (contiene(t, regla.frases)) return { flujo: regla.flujo, otroTema: null };
-  for (const otro of OTROS_TEMAS) if (contiene(t, otro.frases)) return { flujo: null, otroTema: otro.tema };
-  for (const regla of AMBIGUAS) if (contiene(t, regla.frases)) return { flujo: regla.flujo, otroTema: null };
-  for (const regla of SEÑALES_DEBILES) if (contiene(t, regla.frases)) return { flujo: regla.flujo, otroTema: null };
-  return { flujo: null, otroTema: null };
+  if (t.trim().length < 2) return { flujo: null, categoria: null };
+  for (const regla of REGLAS) if (contiene(t, regla.frases)) return { flujo: regla.flujo, categoria: null };
+  for (const otra of OTRAS_CATEGORIAS) if (contiene(t, otra.frases)) return { flujo: null, categoria: otra.categoria };
+  for (const regla of AMBIGUAS) if (contiene(t, regla.frases)) return { flujo: regla.flujo, categoria: null };
+  for (const regla of SEÑALES_DEBILES) if (contiene(t, regla.frases)) return { flujo: regla.flujo, categoria: null };
+  return { flujo: null, categoria: null };
 }

@@ -31,7 +31,10 @@ ENTORNO=local
 ACCESO=publico
 ```
 
-## Agregar un trámite
+## Agregar un trámite o una categoría
+
+Las categorías (salud, pensión, subsidios…) están en `src/tramites/categorias.ts`. Para lanzar una, cambie su `estado` a `"activo"`, cree sus trámites y sus páginas, y agregue su id a `CATEGORIAS` del Worker si cambia.
+
 
 Cada trámite es un archivo en `src/tramites/` con sus preguntas, su resultado y su documento. Regístrelo en
 `src/tramites/salud/index.ts`, agréguelo a la lista `FLUJOS` de `worker/index.ts` y de `tests/privacidad.spec.ts`,

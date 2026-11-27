@@ -1,0 +1,17 @@
+---
+// Datos estructurados de la miga de pan para Google (BreadcrumbList). No es código ejecutable: la CSP no lo bloquea.
+interface Props { items: { texto: string; href?: string }[] }
+const { items } = Astro.props;
+const actual = new URL(Astro.url.pathname, Astro.site).toString();
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((m, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: m.texto,
+    item: m.href ? new URL(m.href, Astro.site).toString() : actual,
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(datos)} />

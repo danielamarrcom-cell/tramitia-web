@@ -9,6 +9,16 @@ import { tutela } from './tutela.ts';
 
 export const FLUJOS_SALUD: Flujo[] = [citaMedica, medicamentos, autorizaciones, reclamoEps, quejaSupersalud, tutela];
 
+/** Ícono de cada trámite (ver src/components/Icono.astro). */
+export const ICONO_FLUJO = {
+  'cita-medica': 'calendario',
+  medicamentos: 'pastilla',
+  'autorizaciones-y-cirugias': 'autorizacion',
+  'reclamo-eps': 'reclamo',
+  'queja-supersalud': 'escudo',
+  tutela: 'balanza',
+} as const;
+
 export const flujoPorId = (id: string): Flujo | undefined => FLUJOS_SALUD.find((f) => f.id === id);
 
 /** La ruta de la salud: de pedir a la EPS hasta la tutela. */

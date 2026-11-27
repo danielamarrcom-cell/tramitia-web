@@ -58,8 +58,11 @@ function iniciar(contenedor: HTMLElement) {
 
   function pintar(nodo: HTMLElement) {
     contenedor.replaceChildren(nodo);
-    enfocar(nodo.querySelector<HTMLElement>('[data-foco]'));
+    // Al abrir la página no se mueve nada: la persona ve primero el título. Solo al avanzar se lleva la vista a la pregunta.
+    if (yaPintado) enfocar(nodo.querySelector<HTMLElement>('[data-foco]'));
+    yaPintado = true;
   }
+  let yaPintado = false;
 
   function barraAviso(): HTMLElement | null {
     if (!aviso) return null;
@@ -97,8 +100,11 @@ function iniciar(contenedor: HTMLElement) {
     );
     (progreso.querySelector('.progreso__barra span') as HTMLElement).style.width = `${Math.round(((indice + 1) / total) * 100)}%`;
     cuerpo.append(progreso);
-    cuerpo.append(el('h2', { id: idPregunta, tabindex: '-1', 'data-foco': true, texto: texto(paso.pregunta, r) }));
-    if (ayuda) cuerpo.append(el('p', { id: idAyuda, class: 'ayuda', texto: ayuda }));
+    // La pregunta se muestra como un mensaje de Tramitia (avatar + globo).
+    const globo = el('div', { class: 'bot__globo' }, el('h2', { id: idPregunta, tabindex: '-1', 'data-foco': true, texto: texto(paso.pregunta, r) }));
+    if (ayuda) globo.append(el('p', { id: idAyuda, class: 'ayuda', texto: ayuda }));
+    const avatar = el('span', { class: 'avatar', 'aria-hidden': 'true' }, el('img', { src: '/marca/icono-192.png', width: '52', height: '52', alt: '' }));
+    cuerpo.append(el('div', { class: 'bot' }, avatar, globo));
 
     let leer: () => string | Record<string, string> | null = () => null;
 

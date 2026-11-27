@@ -44,7 +44,7 @@ const documento = (r: Respuestas): Bloque[] => {
   }
   bloques.push({ t: 'titulo', texto: 'Fundamentos' });
   const fundamentos = ['La salud es un derecho fundamental que comprende el acceso oportuno a los servicios (Ley 1751 de 2015, artículo 2).'];
-  if (r.edad === 'si') fundamentos.push(`${otro ? 'La persona afectada' : 'Soy una persona'} adulta mayor, sujeto de especial protección; su atención en salud no puede limitarse por restricciones administrativas o económicas (Ley 1751 de 2015, artículo 11).`);
+  if (r.edad === 'si') fundamentos.push(`${otro ? 'La persona afectada es' : 'Soy'} una persona adulta mayor, sujeto de especial protección; su atención en salud no puede limitarse por restricciones administrativas o económicas (Ley 1751 de 2015, artículo 11).`);
   if (r.motivo === 'medicamento') fundamentos.push('Cuando la entrega de un medicamento no se hace completa, la EPS debe entregar lo pendiente en un plazo máximo de 48 horas (Decreto-ley 019 de 2012, artículo 131, y Resolución 1604 de 2013).');
   if (r.motivo === 'autorizacion' || r.motivo === 'cirugia') fundamentos.push('El trámite de autorización lo debe hacer la institución prestadora directamente ante la EPS; ningún trámite puede trasladarse al usuario (Decreto-ley 019 de 2012, artículo 120).');
   if (r.motivo === 'cita') fundamentos.push('Las EPS deben mantener agendas abiertas y no pueden negarse a recibir la solicitud ni a fijar la fecha de la cita (Resolución 1552 de 2013, artículo 1).');

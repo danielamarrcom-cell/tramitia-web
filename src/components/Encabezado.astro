@@ -1,42 +1,153 @@
 ---
 import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { CATEGORIAS } from '../tramites/categorias.ts';
 const ruta = Astro.url.pathname;
 const enlaces = [
   { href: '/salud/', texto: 'Salud' },
+  { href: '/#como-funciona', texto: 'Cómo funciona' },
   { href: '/tu-privacidad/', texto: 'Su privacidad' },
   { href: '/familia/', texto: 'Para familias' },
 ];
+const enCategoria = CATEGORIAS.some((c) => ruta.startsWith(`/${c.id}/`));
+const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWith(href));
 ---
-<header class="encabezado">
+<header class="encabezado" data-encabezado>
   <div class="contenedor encabezado__fila">
     <a href="/" class="encabezado__logo" aria-label="Tramitia, ir al inicio"><Logo /></a>
-    <div class="letra" role="group" aria-label="Tamaño de la letra">
-      <button type="button" class="letra__boton" data-letra="menos" aria-label="Letra más pequeña">A−</button>
-      <button type="button" class="letra__boton letra__boton--grande" data-letra="mas" aria-label="Letra más grande">A+</button>
-      <span class="sr" role="status" data-tamano-estado></span>
+    <nav class="navegacion" id="menu-principal" aria-label="Principal" data-menu>
+      <ul>
+        <li class="desplegable">
+          <button type="button" class="desplegable__boton" aria-expanded="false" aria-controls="panel-tramites" data-desplegable class:list={[{ 'es-actual': enCategoria }]}>
+            Trámites <Icono nombre="abajo" />
+          </button>
+          <div class="desplegable__panel" id="panel-tramites">
+            <ul class="desplegable__lista">
+              {CATEGORIAS.map((c) => (
+                <li>
+                  <a href={`/${c.id}/`} class="desplegable__item" aria-current={ruta.startsWith(`/${c.id}/`) ? 'page' : undefined}>
+                    <span class="acceso__icono"><Icono nombre={c.icono} /></span>
+                    <span class="desplegable__texto"><strong>{c.nombre}</strong><span>{c.resumen}</span></span>
+                    {c.estado === 'activo' ? <span class="estado estado--activo">Disponible</span> : <span class="estado estado--pronto">Pronto</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="desplegable__todos" href="/#tramites">Ver todos los trámites <Icono nombre="flecha" /></a>
+          </div>
+        </li>
+        {enlaces.map((e) => <li><a href={e.href} aria-current={actual(e.href) ? 'page' : undefined}>{e.texto}</a></li>)}
+      </ul>
+      <a class="boton navegacion__cta" href="/salud/">Empezar ahora <Icono nombre="flecha" /></a>
+    </nav>
+    <div class="encabezado__acciones">
+      <div class="letra" role="group" aria-label="Tamaño de la letra">
+        <button type="button" class="letra__boton" data-letra="menos" aria-label="Letra más pequeña">A−</button>
+        <button type="button" class="letra__boton letra__boton--grande" data-letra="mas" aria-label="Letra más grande">A+</button>
+        <span class="sr" role="status" data-tamano-estado></span>
+      </div>
+      <a class="boton encabezado__cta" href="/salud/">Empezar</a>
+      <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" data-menu-boton>
+        <span class="menu-boton__icono" aria-hidden="true"><span></span></span>Menú
+      </button>
     </div>
   </div>
-  <nav class="contenedor navegacion" aria-label="Principal">
-    <ul>
-      {enlaces.map((e) => (
-        <li><a href={e.href} aria-current={ruta.startsWith(e.href) ? 'page' : undefined}>{e.texto}</a></li>
-      ))}
-    </ul>
-  </nav>
 </header>
 <style>
-  .encabezado { border-bottom: 3px solid var(--borde-suave); background: #fff; }
-  .encabezado__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.8rem; padding-bottom: 0.4rem; }
-  .encabezado__logo { text-decoration: none; display: inline-flex; min-height: 48px; align-items: center; }
-  .letra { display: flex; gap: 0.4rem; }
+  .encabezado { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0); transition: background-color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s; }
+  .encabezado:global(.encabezado--desplazado), .encabezado:global(.encabezado--abierto) { background: rgb(255 255 255 / 0.94); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--borde-suave), 0 10px 30px -22px rgb(19 38 58 / 0.6); }
+  .encabezado__fila { display: flex; align-items: center; gap: 1rem; min-height: 76px; }
+  .encabezado__logo { display: inline-flex; align-items: center; min-height: 48px; margin-right: auto; text-decoration: none; }
+  .encabezado__logo :global(.logo) { height: 42px; width: auto; }
+  .encabezado__acciones { display: flex; align-items: center; gap: 0.6rem; }
+  .letra { display: flex; gap: 0.3rem; padding: 0.25rem; border-radius: 14px; background: rgb(255 255 255 / 0.8); box-shadow: inset 0 0 0 1px var(--borde-suave); }
   .letra__boton {
-    min-width: 52px; min-height: 52px; font: inherit; font-weight: 800; font-size: 1rem;
-    border: 3px solid var(--azul); background: #fff; color: var(--azul); border-radius: 12px; cursor: pointer;
+    min-width: 46px; min-height: 46px; font: inherit; font-weight: 700; font-size: 0.9rem;
+    border: 0; background: transparent; color: var(--tinta); border-radius: 10px; cursor: pointer;
   }
-  .letra__boton--grande { font-size: 1.25rem; }
-  .letra__boton:hover { background: var(--azul-claro); }
-  .navegacion ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; list-style: none; margin: 0; padding: 0.2rem 0 0.7rem; }
+  .letra__boton--grande { font-size: 1.1rem; }
+  .letra__boton:hover { background: var(--azul-claro); color: var(--azul); }
+  .encabezado__cta { min-height: 52px; padding: 0.5rem 1.2rem; }
+  .navegacion > ul { display: flex; gap: 0.2rem; list-style: none; margin: 0; padding: 0; }
   .navegacion li { margin: 0; }
-  .navegacion a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 750; color: var(--texto); }
-  .navegacion a[aria-current='page'] { color: var(--azul); text-decoration-thickness: 4px; }
+  .navegacion > ul > li > a {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.8rem; border-radius: 10px;
+    font-weight: 600; font-size: 0.92rem; color: var(--tinta); text-decoration: none; transition: background-color 0.2s, color 0.2s;
+  }
+  .navegacion > ul > li > a:hover { background: rgb(255 255 255 / 0.8); color: var(--azul); }
+  .navegacion > ul > li > a[aria-current='page'] { color: var(--azul); box-shadow: inset 0 -3px 0 var(--marca-azul); border-radius: 10px 10px 0 0; }
+  .navegacion__cta, .menu-boton { display: none; }
+
+  /* Menú desplegable «Trámites» */
+  .desplegable { position: relative; }
+  .desplegable__boton {
+    display: inline-flex; align-items: center; gap: 0.3rem; min-height: 48px; padding: 0 0.8rem; border: 0; border-radius: 10px;
+    font: inherit; font-weight: 600; font-size: 0.92rem; color: var(--tinta); background: transparent; cursor: pointer;
+  }
+  .desplegable__boton :global(svg) { width: 1.05em; height: 1.05em; transition: transform 0.25s var(--curva); }
+  .desplegable__boton[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .desplegable__boton:hover, .desplegable__boton[aria-expanded='true'] { background: rgb(255 255 255 / 0.8); color: var(--azul); }
+  .desplegable__boton.es-actual { color: var(--azul); box-shadow: inset 0 -3px 0 var(--marca-azul); border-radius: 10px 10px 0 0; }
+  .desplegable__panel { display: none; }
+  .desplegable__boton[aria-expanded='true'] + .desplegable__panel { display: block; }
+  .desplegable__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .desplegable__lista li { margin: 0; }
+  .desplegable__item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.7rem; border-radius: 14px; color: var(--tinta); text-decoration: none; }
+  .desplegable__item:hover, .desplegable__item[aria-current='page'] { background: var(--fondo-suave); color: var(--tinta); }
+  .desplegable__item :global(.acceso__icono) { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; background: linear-gradient(135deg, rgb(35 163 216 / 0.16), rgb(79 203 180 / 0.2)); color: var(--azul); }
+  .desplegable__item :global(.acceso__icono svg) { width: 1.2rem; height: 1.2rem; }
+  .desplegable__texto { flex: 1; display: grid; line-height: 1.3; }
+  .desplegable__texto strong { font-weight: 650; font-size: 0.95rem; }
+  .desplegable__texto span { font-size: 0.82rem; color: var(--tinta-suave); }
+  .desplegable__todos { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.6rem 0.7rem 0.2rem; font-weight: 700; }
+  .desplegable__todos :global(svg) { width: 1em; height: 1em; }
+  @media (min-width: 1100px) {
+    /* El panel se centra en el encabezado (no en el botón) para que nunca se salga de la pantalla */
+    .encabezado__fila { position: relative; }
+    .desplegable { position: static; }
+    .desplegable__panel {
+      position: absolute; top: calc(100% - 0.2rem); left: 50%; translate: -50% 0; width: min(48rem, calc(100% - 2rem)); padding: 0.9rem;
+      background: #fff; border: 1px solid var(--borde-suave); border-radius: 22px; box-shadow: 0 30px 60px -30px rgb(19 38 58 / 0.55);
+    }
+    .desplegable__boton[aria-expanded='true'] + .desplegable__panel { display: block; animation: bajar 0.22s var(--curva); }
+    .desplegable__lista { grid-template-columns: 1fr 1fr; }
+  }
+  @keyframes bajar { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* Celular y tableta: menú desplegable con la palabra «Menú» (más claro que un ícono solo) */
+  @media (max-width: 1099px) {
+    .navegacion {
+      position: absolute; left: 0; right: 0; top: 100%; display: none; padding: 0.6rem 1rem 1.2rem;
+      background: #fff; box-shadow: 0 18px 30px -18px rgb(19 38 58 / 0.5); border-top: 1px solid var(--borde-suave);
+    }
+    .encabezado:global(.encabezado--abierto) .navegacion { display: block; }
+    .navegacion > ul { flex-direction: column; gap: 0; }
+    .navegacion > ul > li > a { width: 100%; min-height: 56px; font-size: 1.05rem; border-bottom: 1px solid var(--borde-suave); border-radius: 0; }
+    .navegacion > ul > li > a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--marca-azul); padding-left: 1rem; }
+    .navegacion__cta { display: flex; width: 100%; margin-top: 1rem; }
+    .navegacion { max-height: calc(100vh - var(--alto-encabezado)); overflow-y: auto; }
+    .desplegable__boton { width: 100%; justify-content: space-between; min-height: 56px; font-size: 1.05rem; border-bottom: 1px solid var(--borde-suave); border-radius: 0; padding: 0; }
+    .desplegable__panel { padding: 0.4rem 0 0.6rem; }
+    .desplegable__texto span { display: none; }
+    .desplegable__item { padding: 0.5rem 0.4rem; min-height: 56px; }
+    .encabezado__cta { display: none; }
+    .menu-boton {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 0.9rem;
+      font: inherit; font-weight: 700; font-size: 0.95rem; color: var(--tinta); cursor: pointer;
+      background: #fff; border: 2px solid var(--borde); border-radius: 14px;
+    }
+    .menu-boton__icono { position: relative; width: 18px; height: 14px; }
+    .menu-boton__icono::before, .menu-boton__icono::after, .menu-boton__icono span { content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.25s, opacity 0.25s; }
+    .menu-boton__icono::before { top: 0; }
+    .menu-boton__icono span { top: 6px; }
+    .menu-boton__icono::after { top: 12px; }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono::before { transform: translateY(6px) rotate(45deg); }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono span { opacity: 0; }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono::after { transform: translateY(-6px) rotate(-45deg); }
+  }
+  @media (max-width: 480px) {
+    .encabezado__fila { gap: 0.5rem; min-height: 68px; }
+    .encabezado__logo :global(.logo) { height: 32px; }
+    .letra__boton { min-width: 42px; }
+  }
 </style>

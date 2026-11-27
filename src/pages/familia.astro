@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
 // Versión del texto de autorización: se guarda junto con cada inscripción como prueba (Ley 1581 de 2012).
 const VERSION_AUTORIZACION = 'lista-espera-v1-2026-11';
 ---
 <Base titulo="Tramitia Familia: para quienes gestionan la salud de sus papás" descripcion="Estamos preparando Tramitia Familia: el control de los trámites de salud de varias personas y recordatorios de los plazos. Inscríbase a la lista de espera.">
+  <CabeceraPagina titulo="Tramitia Familia" bajada="Para hijas e hijos que terminan gestionando las citas, los medicamentos y las autorizaciones de sus papás." miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Para familias' }]} />
   <div class="contenedor">
-    <h1>Tramitia Familia</h1>
-    <p class="heroe__lead">Para hijas e hijos que terminan gestionando las citas, los medicamentos y las autorizaciones de sus papás.</p>
     <div class="texto">
       <h2>Lo que estamos preparando</h2>
       <ul>

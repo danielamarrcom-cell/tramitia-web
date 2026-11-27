@@ -55,3 +55,65 @@ try {
 } catch {
   /* nada */
 }
+
+// Encabezado: transparente arriba, blanco con sombra al bajar.
+const encabezado = document.querySelector<HTMLElement>('[data-encabezado]');
+if (encabezado) {
+  const actualizar = () => encabezado.classList.toggle('encabezado--desplazado', window.scrollY > 8);
+  actualizar();
+  window.addEventListener('scroll', actualizar, { passive: true });
+}
+
+// Menú en celular: botón «Menú» que abre y cierra la navegación.
+const botonMenu = document.querySelector<HTMLButtonElement>('[data-menu-boton]');
+const cerrarMenu = () => {
+  botonMenu?.setAttribute('aria-expanded', 'false');
+  encabezado?.classList.remove('encabezado--abierto');
+};
+botonMenu?.addEventListener('click', () => {
+  const abrir = botonMenu.getAttribute('aria-expanded') !== 'true';
+  botonMenu.setAttribute('aria-expanded', String(abrir));
+  encabezado?.classList.toggle('encabezado--abierto', abrir);
+  if (abrir) document.querySelector<HTMLAnchorElement>('[data-menu] a')?.focus();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && botonMenu?.getAttribute('aria-expanded') === 'true') {
+    cerrarMenu();
+    botonMenu.focus();
+  }
+});
+document.querySelectorAll<HTMLAnchorElement>('[data-menu] a').forEach((a) => a.addEventListener('click', cerrarMenu));
+
+// Aparición suave de las secciones al llegar a ellas (solo si no se pidió reducir el movimiento).
+const aparecer = document.querySelectorAll<HTMLElement>('[data-aparecer]');
+if (aparecer.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observador = new IntersectionObserver(
+    (entradas) => entradas.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observador.unobserve(e.target);
+      }
+    }),
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  aparecer.forEach((el) => observador.observe(el));
+} else {
+  aparecer.forEach((el) => el.classList.add('visible'));
+}
+
+// Menú desplegable «Trámites»: se abre con clic o teclado y se cierra con Escape o al hacer clic afuera.
+document.querySelectorAll<HTMLButtonElement>('[data-desplegable]').forEach((boton) => {
+  const contenedor = boton.parentElement;
+  const cerrar = () => boton.setAttribute('aria-expanded', 'false');
+  boton.addEventListener('click', () => boton.setAttribute('aria-expanded', String(boton.getAttribute('aria-expanded') !== 'true')));
+  document.addEventListener('click', (e) => {
+    if (contenedor && !contenedor.contains(e.target as Node)) cerrar();
+  });
+  contenedor?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') {
+      cerrar();
+      boton.focus();
+      e.stopPropagation();
+    }
+  });
+});

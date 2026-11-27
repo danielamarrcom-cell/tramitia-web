@@ -1,28 +1,112 @@
 ---
+// Landing del nicho salud: /salud/
 import Base from '../../layouts/Base.astro';
+import HeroConversacion from '../../components/HeroConversacion.astro';
+import Franja from '../../components/Franja.astro';
 import Escalera from '../../components/Escalera.astro';
 import AvisoUrgencias from '../../components/AvisoUrgencias.astro';
-import CajaPrivacidad from '../../components/CajaPrivacidad.astro';
-import { FLUJOS_SALUD } from '../../tramites/salud/index.ts';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/Icono.astro';
+import { FLUJOS_SALUD, ICONO_FLUJO } from '../../tramites/salud/index.ts';
+import { categoriaPorId } from '../../tramites/categorias.ts';
+
+const salud = categoriaPorId('salud')!;
+const ejemplos = ['La EPS no le entrega un medicamento a mi mamá', 'No me dan la cita con el especialista', 'Le negaron una cirugía a mi papá', 'Quiero poner una tutela'];
+const carriles = [
+  ['¿Hasta cuándo debe entregarme la EPS un medicamento?', 'No me dan cita con el especialista', '¿Cómo hago una tutela?', 'Me negaron una cirugía', '¿Puedo reclamar por mi mamá?'],
+  ['La EPS no me responde', '¿Qué hago si no autorizan un examen?', 'Quiero quejarme ante la Supersalud', 'Me entregaron solo una parte de las pastillas', '¿Necesito abogado para una tutela?'],
+  ['No hay agenda para medicina general', '¿Cuánto tarda la EPS en responder un reclamo?', 'Mi papá necesita una resonancia', 'Me piden hacer trámites a mí', '¿Qué es un agente oficioso?'],
+];
+const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Salud' }];
 ---
-<Base titulo="Trámites de salud con la EPS, paso a paso" descripcion="Citas, medicamentos, autorizaciones, cirugías, reclamos a la EPS, quejas ante la Supersalud y tutelas de salud explicadas en palabras sencillas.">
-  <div class="contenedor">
-    <nav class="miga" aria-label="Usted está en"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Salud</li></ol></nav>
-    <h1>Trámites de salud</h1>
-    <p class="heroe__lead">Elija lo que le está pasando. Le hacemos unas preguntas sencillas y le decimos qué hacer.</p>
-    <ul class="tarjetas">
-      {FLUJOS_SALUD.map((f) => (
-        <li>
-          <a class="tarjeta" href={`/salud/${f.id}/`}>
-            <span class="tarjeta__titulo">{f.titulo}</span>
-            <span class="tarjeta__texto">{f.resumen}</span>
-            <span class="tarjeta__accion">Empezar</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <Escalera />
-    <CajaPrivacidad controles={false} />
-    <AvisoUrgencias />
-  </div>
+<Base titulo="Trámites de salud con la EPS, paso a paso" descripcion={salud.descripcion}>
+  <HeroConversacion
+    miga={miga}
+    insignia="Trámites de salud"
+    titulo="Sus trámites de salud,"
+    resaltado="paso a paso y sin enredos"
+    bajada="Citas, medicamentos, autorizaciones, reclamos y tutelas. Cuéntenos qué pasa con sus palabras: le decimos qué hacer, hasta cuándo esperar y le preparamos el documento."
+    ejemplos={ejemplos}
+    carriles={carriles}
+    botones={[{ texto: 'Ver los trámites de salud', href: '#tramites-salud' }, { texto: 'La ruta para que la EPS le cumpla', href: '#ruta', secundario: true }]}
+  />
+  <Migas items={miga} />
+
+  <Franja />
+
+  <section class="seccion" id="tramites-salud" aria-labelledby="titulo-elegir">
+    <div class="contenedor">
+      <div class="seccion__cabeza" data-aparecer>
+        <p class="antetitulo">Trámites de salud</p>
+        <h2 id="titulo-elegir">Empiece por <span class="resaltado">lo que le está pasando</span></h2>
+        <p>Elija una opción y responda unas preguntas sencillas, una a la vez.</p>
+      </div>
+      <ul class="tarjetas" data-aparecer>
+        {FLUJOS_SALUD.map((f) => (
+          <li>
+            <a class="tarjeta" href={`/salud/${f.id}/`}>
+              <span class="icono-tile"><Icono nombre={ICONO_FLUJO[f.id as keyof typeof ICONO_FLUJO]} /></span>
+              <span class="tarjeta__titulo">{f.titulo}</span>
+              <span class="tarjeta__texto">{f.resumen}</span>
+              <span class="tarjeta__accion">Empezar <Icono nombre="flecha" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--suave" id="ruta" aria-labelledby="titulo-ruta">
+    <div class="contenedor">
+      <div class="seccion__cabeza" data-aparecer>
+        <p class="antetitulo">La ruta</p>
+        <h2 id="titulo-ruta">El camino para que <span class="resaltado">la EPS le cumpla</span></h2>
+        <p>Si la EPS no le da lo que necesita, hay pasos y plazos claros. Tramitia le acompaña en cada uno.</p>
+      </div>
+      <div data-aparecer><Escalera titulo={false} /></div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-palabras">
+    <div class="contenedor dos-columnas">
+      <div data-aparecer>
+        <p class="antetitulo">En sus palabras</p>
+        <h2 id="titulo-palabras">No necesita hablar en <span class="resaltado">lenguaje de oficina</span></h2>
+        <p class="heroe__lead">Cuéntele a Tramitia qué le pasa como se lo contaría a una persona de confianza.</p>
+        <ol class="lista-numerada">
+          <li><span aria-hidden="true">1</span>Entendemos su situación</li>
+          <li><span aria-hidden="true">2</span>Le explicamos qué puede hacer</li>
+          <li><span aria-hidden="true">3</span>Le preparamos el documento</li>
+          <li><span aria-hidden="true">4</span>Le decimos dónde presentarlo</li>
+        </ol>
+      </div>
+      <div class="tarjeta" aria-label="Ejemplo de conversación" data-aparecer>
+        <div class="chat">
+          <p class="burbuja burbuja--persona">«A mi mamá le entregaron solo la mitad de las pastillas de la presión y no sé qué hacer.»</p>
+          <p class="burbuja burbuja--tramitia">Entiendo. La EPS tiene máximo 48 horas para entregarle lo que falta.</p>
+          <p class="burbuja burbuja--tramitia">¿Qué día fue a reclamarlas? Así le digo hasta cuándo debe esperar.</p>
+          <p class="escribiendo">Tramitia está escribiendo…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--suave" aria-labelledby="titulo-cierre">
+    <div class="contenedor">
+      <AvisoUrgencias />
+      <div class="cta-final" data-aparecer>
+        <span class="insignia"><Icono nombre="escudo" />Gratis, sin registrarse y con canales oficiales</span>
+        <h2 id="titulo-cierre">¿Tiene un trámite de salud pendiente?</h2>
+        <p class="texto centrado">Cuéntenos qué necesita resolver con sus propias palabras. Le mostramos el camino: qué hacer, qué documentos tener listos y dónde presentarlos.</p>
+        <div class="botones">
+          <a class="boton boton--blanco" href="#titulo-inicio">Hablar con Tramitia <Icono nombre="flecha" /></a>
+          <a class="boton boton--contorno-blanco" href="/#tramites">Ver otros trámites</a>
+        </div>
+        <ul class="chips" aria-label="Trámites de salud">
+          {FLUJOS_SALUD.map((f) => <li><span class="chip">{f.tituloCorto}</span></li>)}
+        </ul>
+      </div>
+      <p class="revisado centrado">Información revisada el 26 de noviembre de 2026 con fuentes oficiales.</p>
+    </div>
+  </section>
 </Base>

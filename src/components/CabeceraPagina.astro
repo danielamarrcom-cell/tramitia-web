@@ -1,0 +1,19 @@
+---
+// Encabezado de páginas internas: banda con el degradado suave de la marca, miga de pan, título y bajada.
+import Migas from './Migas.astro';
+interface Props { titulo: string; bajada?: string; miga?: { texto: string; href?: string }[] }
+const { titulo, bajada, miga } = Astro.props;
+---
+<section class="banda">
+  <div class="contenedor cabecera-pagina">
+    {miga && (
+      <nav class="miga" aria-label="Usted está en">
+        <ol>{miga.map((m) => (m.href ? <li><a href={m.href}>{m.texto}</a></li> : <li aria-current="page">{m.texto}</li>))}</ol>
+      </nav>
+    )}
+    <h1 class="entrada">{titulo}</h1>
+    {bajada && <p class="heroe__lead entrada entrada--2">{bajada}</p>}
+    <slot />
+  </div>
+  {miga && <Migas items={miga} />}
+</section>

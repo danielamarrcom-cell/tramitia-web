@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
 ---
 <Base titulo="Términos de uso" descripcion="Términos de uso y descargo de responsabilidad de Tramitia." indexar={false}>
+  <CabeceraPagina titulo="Términos de uso" miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Legal' }]} />
   <div class="contenedor documento-legal">
     <div class="caja caja--aviso"><p class="caja__titulo">Borrador en revisión jurídica</p><p>Este texto todavía está en revisión. La versión definitiva se publicará antes del lanzamiento.</p></div>
-    <h1>Términos de uso</h1>
     <h2>Qué es Tramitia</h2>
     <p>Tramitia es una plataforma independiente que explica trámites en lenguaje sencillo y ayuda a preparar documentos (como reclamos y tutelas) a partir de la información que la propia persona escribe. Es un servicio gratuito, en fase de piloto.</p>
     <h2>Qué no es Tramitia</h2>

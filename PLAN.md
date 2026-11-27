@@ -174,20 +174,29 @@ Inicio: **«¿Qué te está pasando con la salud?»**, con botones grandes. Si l
 | Seguridad | CSP estricta, HSTS, `Referrer-Policy: no-referrer`, sin terceros, verificación en dos pasos en todas las cuentas, `npm audit` y Dependabot, y una **prueba automática de privacidad** que detiene el despliegue si detecta una fuga | Detalle en [SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md) |
 | Fase 2 | Cloudflare D1 (base de datos), inicio de sesión con enlace al correo, Cron Triggers para recordatorios, correo transaccional y pasarela de pagos colombiana (Wompi o Mercado Pago, a decidir) | Todo dentro de Cloudflare |
 
-**Estructura de URLs, pensada para crecer:**
+**Arquitectura de URLs para SEO (implementada el 27 de noviembre de 2026):**
 ```
-/                                   inicio: ¿qué necesitas resolver?
-/salud/                             inicio de salud
-/salud/cita-medica/
+/                                   Tramitia: «Sus trámites en Colombia, a un clic» (posiciona la marca)
+/salud/                             Landing del nicho salud (activo)
+/salud/cita-medica/                 Un trámite: asistente paso a paso + guía indexable
 /salud/medicamentos/
 /salud/autorizaciones-y-cirugias/
 /salud/reclamo-eps/
 /salud/queja-supersalud/
 /salud/tutela/
-/guias/…                            artículos SEO («Mi EPS no me entrega un medicamento: qué hacer»)
-/legal/privacidad/ …
-# más adelante: /pension/, /subsidios/ (Colombia Mayor), /documentos/ (cédula, pasaporte), /servicios-publicos/, /bancos/
+/pension/                           Landings «Próximamente», cada una con su nicho:
+/subsidios/                         qué incluirá, mientras tanto salud, y enlaces a las demás
+/documentos/
+/servicios-publicos/
+/bancos/
+/impuestos/
+/transito/
+/tu-privacidad/  /familia/  /legal/…
 ```
+- Las categorías viven en `src/tramites/categorias.ts`. Lanzar una = cambiar su `estado` a `activo` y crear sus trámites en `src/tramites/<categoria>/` (y registrar sus normas en FUENTES.md).
+- Cada página tiene título y descripción propios, un solo H1, miga de pan visible y en datos estructurados (BreadcrumbList); el inicio declara Organization y WebSite.
+- El buscador del inicio lleva lo que se escribe a su categoría (salud → trámite; otras → su landing) sin enviar el texto a ningún servidor.
+- Las visitas a cada landing «Próximamente» se cuentan de forma anónima: sirven para medir qué categoría lanzar después.
 
 ---
 

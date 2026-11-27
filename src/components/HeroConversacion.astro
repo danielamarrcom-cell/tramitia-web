@@ -1,0 +1,71 @@
+---
+// Hero con conversación (estructura inspirada en Alegra, colores de Tramitia):
+// insignia, título con frase destacada, tarjeta para escribir, ejemplos y preguntas que pasan difuminadas detrás.
+// Lo que se escribe se clasifica en el navegador (src/cliente/inicio.ts) y nunca se envía a ningún servidor.
+import Icono from './Icono.astro';
+import '../styles/heroe.css';
+
+interface Boton { texto: string; href: string; secundario?: boolean }
+interface Props {
+  insignia: string;
+  titulo: string;
+  resaltado: string;
+  bajada: string;
+  ejemplos: string[];
+  carriles: string[][];
+  botones?: Boton[];
+  miga?: { texto: string; href?: string }[];
+}
+const { insignia, titulo, resaltado, bajada, ejemplos, carriles, botones = [], miga } = Astro.props;
+---
+<section class="banda heroe-seccion" aria-labelledby="titulo-inicio">
+  <div class="carriles" aria-hidden="true">
+    {carriles.map((c, i) => <div class={`carril carril--${i + 1}`}>{[...c, ...c].map((t) => <span>{t}</span>)}</div>)}
+  </div>
+
+  <div class="contenedor heroe">
+    {miga && (
+      <nav class="miga miga--centrada entrada" aria-label="Usted está en">
+        <ol>{miga.map((m) => (m.href ? <li><a href={m.href}>{m.texto}</a></li> : <li aria-current="page">{m.texto}</li>))}</ol>
+      </nav>
+    )}
+    <span class="insignia entrada"><Icono nombre="chispa" />{insignia}</span>
+    <h1 id="titulo-inicio" class="entrada entrada--2">{titulo} <span class="resaltado">{resaltado}</span></h1>
+    <p class="heroe__lead entrada entrada--3">{bajada}</p>
+
+    <div class="conversacion entrada entrada--4">
+      <div class="conversacion__mensajes" aria-hidden="true">
+        <p class="burbuja burbuja--persona conversacion__vuela" data-rotar={JSON.stringify(ejemplos)}>«{ejemplos[0]}»</p>
+      </div>
+      <form id="buscador" novalidate>
+        <div class="conversacion__saludo">
+          <span class="avatar"><img src="/marca/icono-192.png" width="52" height="52" alt="" /></span>
+          <label for="que-necesita">Hola, soy Tramitia. ¿Qué le gustaría resolver hoy?</label>
+        </div>
+        <div class="conversacion__campo">
+          <textarea id="que-necesita" maxlength="500" autocomplete="off" rows="2" placeholder={`Por ejemplo: ${ejemplos[0].charAt(0).toLowerCase()}${ejemplos[0].slice(1)}`}></textarea>
+          <button type="submit" class="boton">Empezar <Icono nombre="flecha" /></button>
+        </div>
+        <p class="conversacion__nota"><Icono nombre="candado" /><span>Lo que escribe se queda en su celular. Tramitia no lo recibe ni lo guarda. <a href="/tu-privacidad/">¿Cómo lo sabemos?</a></span></p>
+      </form>
+      <ul class="chips sugerencias" aria-label="Ejemplos para empezar">
+        <li class="sugerencias__titulo" aria-hidden="true">O toque un ejemplo:</li>
+        {ejemplos.map((e) => <li><button type="button" class="chip" data-ejemplo={e}><Icono nombre="chispa" />{e}</button></li>)}
+      </ul>
+    </div>
+    <p id="buscador-mensaje" role="status" class="buscador__mensaje"></p>
+
+    <slot />
+
+    {botones.length > 0 && (
+      <div class="botones heroe__botones entrada entrada--5">
+        {botones.map((b) => (
+          <a class={b.secundario ? 'boton boton--secundario' : 'boton'} href={b.href}>{b.texto}{!b.secundario && <Icono nombre="flecha" />}</a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  import '../cliente/inicio.ts';
+</script>

@@ -74,7 +74,8 @@ const EVENTOS = new Set([
 ]);
 const FLUJOS = new Set(['cita-medica', 'medicamentos', 'autorizaciones-y-cirugias', 'reclamo-eps', 'queja-supersalud', 'tutela']);
 const ORIGENES = new Set(['directo', 'interno', 'google', 'bing', 'whatsapp', 'facebook', 'instagram', 'x', 'otro']);
-const RUTA = /^\/(?:|salud\/(?:[a-z-]{3,40}\/)?|tu-privacidad\/|familia\/|legal\/[a-z-]{3,40}\/)$/;
+const CATEGORIAS = new Set(['salud', 'pension', 'subsidios', 'documentos', 'servicios-publicos', 'bancos', 'impuestos', 'transito']);
+const RUTA = /^\/(?:|salud\/(?:[a-z-]{3,40}\/)?|(?:pension|subsidios|documentos|servicios-publicos|bancos|impuestos|transito)\/|tu-privacidad\/|familia\/|legal\/[a-z-]{3,40}\/)$/;
 const CORREO = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const VERSIONES_AUTORIZACION = new Set(['lista-espera-v1-2026-11']);
 
@@ -147,7 +148,7 @@ async function evento(request: Request, env: Env, url: URL): Promise<Response> {
   const p = texto(d.p, 80);
   const o = texto(d.o, 20);
   // Solo valores de las listas cerradas. Cualquier otra cosa se descarta.
-  const etiqueta = FLUJOS.has(f) ? f : RUTA.test(p) ? p : '';
+  const etiqueta = FLUJOS.has(f) || CATEGORIAS.has(f) ? f : RUTA.test(p) ? p : '';
   const origen = ORIGENES.has(o) ? o : '';
   const pais = String((request as Request & { cf?: { country?: string } }).cf?.country ?? '').slice(0, 2);
   env.METRICAS?.writeDataPoint({

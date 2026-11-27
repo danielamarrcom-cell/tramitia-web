@@ -1,0 +1,47 @@
+/* Piezas compartidas por varias páginas: accesos a categorías, etiquetas de estado y tarjetas de categoría. */
+/* Accesos rápidos a las categorías («trámites a un clic») */
+.accesos { margin: 1.6rem auto 0; max-width: 60rem; }
+.accesos__titulo { margin: 0 0 0.7rem; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-suave); }
+.accesos ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.accesos li { margin: 0; }
+.acceso {
+  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 52px; padding: 0.4rem 1rem 0.4rem 0.5rem;
+  border-radius: 999px; background: rgb(255 255 255 / 0.9); border: 1.5px solid var(--borde-suave);
+  color: var(--tinta); font-weight: 650; font-size: 0.92rem; text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s var(--curva), box-shadow 0.2s;
+}
+.acceso:hover { color: var(--tinta); border-color: var(--azul); transform: translateY(-2px); box-shadow: var(--sombra); }
+.acceso__icono { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: linear-gradient(135deg, rgb(35 163 216 / 0.16), rgb(79 203 180 / 0.2)); color: var(--azul); }
+.acceso__icono svg { width: 1.1rem; height: 1.1rem; }
+.acceso--activo { border-color: var(--azul); background: #fff; box-shadow: var(--sombra); }
+.acceso--activo .acceso__icono { background: var(--degradado-marca); color: #fff; }
+.estado { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.estado svg { width: 0.95em; height: 0.95em; }
+.estado--activo { background: var(--verde-claro); color: var(--verde); }
+.estado--pronto { background: #eef2f6; color: var(--tinta-suave); }
+
+/* Tarjetas de categoría */
+.categorias { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.categorias > li { margin: 0; }
+@media (min-width: 1100px) {
+  .categorias { grid-template-columns: repeat(4, 1fr); }
+  .categorias > .categorias__destacada { grid-column: span 2; grid-row: span 2; }
+}
+.tarjeta__cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+.tarjeta--destacada { background: linear-gradient(160deg, #ffffff 0%, #eef8fd 60%, #e6f7f3 100%); border-color: var(--borde-marca); }
+.tarjeta--destacada .tarjeta__titulo { font-size: 1.45rem; }
+.subtramites { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.15rem; }
+@media (min-width: 560px) { .subtramites { grid-template-columns: 1fr 1fr; gap: 0.15rem 1rem; } }
+.subtramites li { margin: 0; }
+.subtramites a { display: flex; align-items: center; gap: 0.45rem; min-height: 46px; font-weight: 600; color: var(--azul); text-decoration: none; border-bottom: 1px solid var(--borde-suave); }
+.subtramites a:hover { text-decoration: underline; }
+.subtramites svg { width: 1em; height: 1em; flex: none; }
+.tarjeta--pronto .icono-tile { background: #eef2f6; color: var(--tinta-suave); }
+.estado--grande { display: inline-flex; margin: 1rem 0 0; padding: 0.4rem 0.9rem; font-size: 0.88rem; background: #fff; border: 1px solid var(--borde-suave); }
+.proxima { position: relative; z-index: 2; margin-top: -1.6rem; align-items: start; }
+.proxima .tarjeta h2 { margin: 0.5rem 0 0.2rem; }
+a.tarjeta__titulo { text-decoration: none; }
+a.tarjeta__titulo:hover { text-decoration: underline; color: var(--azul); }
+.tarjeta--destacada .boton { align-self: flex-start; margin-top: 1.2rem; }
+.proxima h2 { margin-top: 0.3rem; }
+@media (min-width: 900px) { .proxima > section:last-child { padding-top: 2.6rem; } }

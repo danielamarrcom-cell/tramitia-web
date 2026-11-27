@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import CajaPrivacidad from '../components/CajaPrivacidad.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
 ---
 <Base titulo="Su privacidad en Tramitia, explicada en palabras sencillas" descripcion="Lo que usted escribe en Tramitia se queda en su celular o computador. Le explicamos qué datos recibimos, cuáles no y cómo borrar todo.">
+  <CabeceraPagina titulo="Su privacidad, en palabras sencillas" bajada="Lo que usted escribe sobre su salud se queda en su celular o computador. Tramitia no lo recibe ni lo guarda." miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Su privacidad' }]} />
   <div class="contenedor documento-legal">
-    <h1>Su privacidad, en palabras sencillas</h1>
-    <p class="heroe__lead"><strong>Lo que usted escribe sobre su salud se queda en su celular o computador. Tramitia no lo recibe ni lo guarda.</strong></p>
 
     <h2>¿Qué pasa con lo que escribo?</h2>
     <ul>

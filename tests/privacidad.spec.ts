@@ -83,7 +83,7 @@ test('inicio: lo que se escribe en el buscador no sale del navegador ni va en la
   const { revisar } = vigilar(page);
   await page.goto('/');
   await page.locator('#que-necesita').fill(`la EPS no le entrega la insulina a mi mamá ${TESTIGO}`);
-  await page.getByRole('button', { name: 'Buscar el camino' }).click();
+  await page.locator('#buscador').getByRole('button', { name: 'Empezar' }).click();
   await page.waitForURL('**/salud/medicamentos/');
   await expect(page.locator('.zona-asistente h2')).toBeVisible();
   revisar();
@@ -121,4 +121,39 @@ test('capturas en celular', async ({ page }) => {
   await page.screenshot({ path: `${CAPTURAS}/celular-inicio.png`, fullPage: true });
   await page.goto('/salud/medicamentos/');
   await page.screenshot({ path: `${CAPTURAS}/celular-paso.png` });
+});
+
+const LANDINGS = ['/', '/salud/', '/pension/', '/subsidios/', '/documentos/', '/servicios-publicos/', '/bancos/', '/impuestos/', '/transito/'];
+
+test('todas las landings cargan, tienen un solo H1 y no violan la política de seguridad', async ({ page }) => {
+  const { revisar } = vigilar(page);
+  for (const ruta of LANDINGS) {
+    const respuesta = await page.goto(ruta);
+    expect(respuesta?.status(), ruta).toBe(200);
+    await expect(page.locator('h1'), ruta).toHaveCount(1);
+    expect(await page.locator('script[type="application/ld+json"]').count(), `${ruta} sin datos estructurados`).toBeGreaterThan(0);
+  }
+  revisar();
+});
+
+test('inicio: un trámite de otra categoría lleva a su landing sin enviar lo escrito', async ({ page }) => {
+  const { revisar } = vigilar(page);
+  await page.goto('/');
+  await page.locator('#que-necesita').fill(`quiero saber de mi pensión ${TESTIGO}`);
+  await page.locator('#buscador').getByRole('button', { name: 'Empezar' }).click();
+  await page.waitForURL('**/pension/');
+  await expect(page.locator('h1')).toContainText('pensión');
+  const guardado = await page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }));
+  expect(guardado.toLowerCase()).not.toContain('testigo7731');
+  revisar();
+});
+
+test('menú «Trámites» se abre y lleva a cada categoría', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await page.locator('[data-desplegable]').click();
+  await expect(page.locator('#panel-tramites')).toBeVisible();
+  await page.locator('#panel-tramites a[href="/bancos/"]').click();
+  await page.waitForURL('**/bancos/');
+  await page.keyboard.press('Escape');
 });

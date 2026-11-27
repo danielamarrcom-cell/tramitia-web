@@ -33,13 +33,22 @@ for (const [texto, esperado] of casos) {
   });
 }
 
-test('temas que aún no son de salud', () => {
-  assert.equal(clasificar('necesito sacar el RUT').otroTema, 'RUT e impuestos');
-  assert.equal(clasificar('quiero saber de mi pensión en Colpensiones').otroTema, 'pensión');
-  assert.equal(clasificar('licencia de conducción vencida').otroTema, 'licencia de conducción');
-  assert.equal(clasificar('el procedimiento para sacar el RUT').otroTema, 'RUT e impuestos');
+test('temas que aún no son de salud van a su categoría', () => {
+  assert.equal(clasificar('necesito sacar el RUT').categoria, 'impuestos');
+  assert.equal(clasificar('quiero saber de mi pensión en Colpensiones').categoria, 'pension');
+  assert.equal(clasificar('licencia de conducción vencida').categoria, 'transito');
+  assert.equal(clasificar('el procedimiento para sacar el RUT').categoria, 'impuestos');
+  assert.equal(clasificar('me llegó muy cara la factura de la luz').categoria, 'servicios-publicos');
+  assert.equal(clasificar('perdí la cédula y necesito el duplicado').categoria, 'documentos');
+  assert.equal(clasificar('el banco me cobró algo que no reconozco').categoria, 'bancos');
+  assert.equal(clasificar('cómo me inscribo a Colombia Mayor').categoria, 'subsidios');
+  assert.equal(clasificar('tengo que hacer la declaración de renta').categoria, 'impuestos');
+});
+
+test('la salud gana cuando el texto es de salud', () => {
+  assert.equal(clasificar('la EPS no me entrega la insulina y soy pensionado').flujo, 'medicamentos');
 });
 
 test('«ruta» no se confunde con «rut»', () => {
-  assert.equal(clasificar('la ruta del bus').otroTema, null);
+  assert.equal(clasificar('la ruta del bus').categoria, null);
 });

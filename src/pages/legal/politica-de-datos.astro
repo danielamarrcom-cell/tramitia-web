@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
 // BORRADOR. Debe revisarlo un abogado en protección de datos antes de publicar el piloto.
 // Faltan los datos del Responsable (marcados «[POR DEFINIR]»).
 const VIGENCIA = '[POR DEFINIR: fecha de publicación]';
 ---
 <Base titulo="Política de tratamiento de datos personales" descripcion="Política de tratamiento de datos personales de Tramitia, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013." indexar={false}>
+  <CabeceraPagina titulo="Política de tratamiento de datos personales" miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Legal' }]} />
   <div class="contenedor documento-legal">
     <div class="caja caja--aviso"><p class="caja__titulo">Borrador en revisión jurídica</p><p>Este texto todavía está en revisión. La versión definitiva se publicará antes del lanzamiento.</p></div>
-    <h1>Política de tratamiento de datos personales</h1>
     <p>Esta política explica cómo Tramitia trata los datos personales, en cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y las instrucciones de la Superintendencia de Industria y Comercio.</p>
 
     <h2>1. Responsable del tratamiento</h2>

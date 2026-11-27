@@ -22,7 +22,10 @@ const ANTES: Record<string, string> = {
 /** Quita el punto final para poder seguir la frase. */
 const sinPunto = (t: string) => t.trim().replace(/[.\s]+$/, '');
 /** «Que se autorice…» → «que se autorice…» para usarlo dentro de una frase. */
-const enFrase = (t: string) => { const x = sinPunto(t); return x.charAt(0).toLowerCase() + x.slice(1); };
+const enFrase = (t: string) => {
+  const x = sinPunto(t);
+  return x.charAt(0).toLowerCase() + x.slice(1);
+};
 
 const documento = (r: Respuestas): Bloque[] => {
   const agente = esAgente(r);
