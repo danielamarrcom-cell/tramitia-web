@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+const ruta = Astro.url.pathname;
+const enlaces = [
+  { href: '/salud/', texto: 'Salud' },
+  { href: '/tu-privacidad/', texto: 'Su privacidad' },
+  { href: '/familia/', texto: 'Para familias' },
+];
+---
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a href="/" class="encabezado__logo" aria-label="Tramitia, ir al inicio"><Logo /></a>
+    <div class="letra" role="group" aria-label="Tamaño de la letra">
+      <button type="button" class="letra__boton" data-letra="menos" aria-label="Letra más pequeña">A−</button>
+      <button type="button" class="letra__boton letra__boton--grande" data-letra="mas" aria-label="Letra más grande">A+</button>
+      <span class="sr" role="status" data-tamano-estado></span>
+    </div>
+  </div>
+  <nav class="contenedor navegacion" aria-label="Principal">
+    <ul>
+      {enlaces.map((e) => (
+        <li><a href={e.href} aria-current={ruta.startsWith(e.href) ? 'page' : undefined}>{e.texto}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<style>
+  .encabezado { border-bottom: 3px solid var(--borde-suave); background: #fff; }
+  .encabezado__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.8rem; padding-bottom: 0.4rem; }
+  .encabezado__logo { text-decoration: none; display: inline-flex; min-height: 48px; align-items: center; }
+  .letra { display: flex; gap: 0.4rem; }
+  .letra__boton {
+    min-width: 52px; min-height: 52px; font: inherit; font-weight: 800; font-size: 1rem;
+    border: 3px solid var(--azul); background: #fff; color: var(--azul); border-radius: 12px; cursor: pointer;
+  }
+  .letra__boton--grande { font-size: 1.25rem; }
+  .letra__boton:hover { background: var(--azul-claro); }
+  .navegacion ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; list-style: none; margin: 0; padding: 0.2rem 0 0.7rem; }
+  .navegacion li { margin: 0; }
+  .navegacion a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 750; color: var(--texto); }
+  .navegacion a[aria-current='page'] { color: var(--azul); text-decoration-thickness: 4px; }
+</style>

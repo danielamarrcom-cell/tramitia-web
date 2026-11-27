@@ -1,0 +1,43 @@
+{
+  // Tramitia en Cloudflare Workers: sitio estático + una API mínima (/api/*).
+  // Se despliega desde GitHub con Cloudflare Workers Builds (ver README.md).
+  "name": "tramitia-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Solo se publica en el dominio propio; sin subdominio workers.dev ni URLs de vista previa públicas.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "tramitia.org", "custom_domain": true },
+    { "pattern": "www.tramitia.org", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // Todo pasa por el Worker: redirige www, atiende /api/* y agrega las cabeceras de seguridad.
+    "run_worker_first": true
+  },
+  // Privacidad: sin registros persistentes de las peticiones (Workers Logs apagado).
+  "observability": { "enabled": false },
+  // Lista de espera de Tramitia Familia (el único dato personal que se guarda en el piloto; nada de salud).
+  // Crear con:  npx wrangler d1 create tramitia-lista-espera   y pegar aquí el database_id.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tramitia-lista-espera",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Contadores anónimos de uso (sin texto, sin identificadores, sin IP).
+  "analytics_engine_datasets": [{ "binding": "METRICAS", "dataset": "tramitia_eventos" }],
+  // Límite de envíos por minuto para la lista de espera (la IP se usa solo en memoria, no se guarda).
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "4401", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    "ENTORNO": "produccion",
+    // La lista de espera se activa ("1") solo cuando la política de datos esté revisada y el responsable definido.
+    "LISTA_ESPERA_ACTIVA": "0"
+  }
+}

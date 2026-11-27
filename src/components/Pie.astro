@@ -1,0 +1,27 @@
+---
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor">
+    <p class="pie__promesa"><strong>Tramitia</strong> le ayuda a entender y preparar sus trámites. Gratis y sin registrarse.</p>
+    <ul class="pie__enlaces">
+      <li><a href="/salud/">Trámites de salud</a></li>
+      <li><a href="/tu-privacidad/">Su privacidad</a></li>
+      <li><a href="/legal/politica-de-datos/">Política de tratamiento de datos</a></li>
+      <li><a href="/legal/terminos/">Términos de uso</a></li>
+      <li><a href="/familia/">Para familias</a></li>
+      <li><a href="mailto:hola@tramitia.org">hola@tramitia.org</a></li>
+    </ul>
+    <p class="pie__aviso">
+      Tramitia es una plataforma independiente. No es una entidad del Estado, no es una EPS ni un prestador de salud, y no presta asesoría
+      jurídica ni médica. Siempre revise la información en los canales oficiales. Si su vida está en riesgo, vaya a urgencias.
+    </p>
+    <p class="pie__aviso">© {anio} Tramitia · Hecho en Colombia · Piloto</p>
+  </div>
+</footer>
+<style>
+  .pie { margin-top: 4rem; padding: 2rem 0 3rem; background: var(--fondo-suave); border-top: 3px solid var(--borde-suave); }
+  .pie__enlaces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+  .pie__enlaces a { display: inline-flex; min-height: 48px; align-items: center; }
+  .pie__aviso { color: var(--texto-suave); max-width: var(--ancho-texto); }
+</style>

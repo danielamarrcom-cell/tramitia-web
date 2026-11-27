@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import CajaPrivacidad from '../components/CajaPrivacidad.astro';
+import Escalera from '../components/Escalera.astro';
+import AvisoUrgencias from '../components/AvisoUrgencias.astro';
+import { FLUJOS_SALUD } from '../tramites/salud/index.ts';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Tramitia',
+  url: 'https://tramitia.org/',
+  inLanguage: 'es-CO',
+  description: 'Guía paso a paso de trámites de salud en Colombia para personas de 50 años en adelante y sus familias.',
+};
+---
+<Base
+  titulo="Tramitia: trámites de salud paso a paso, para usted y su familia"
+  descripcion="Le ayudamos con citas, medicamentos, autorizaciones, reclamos a la EPS, quejas ante la Supersalud y tutelas. Gratis, sin registrarse y en palabras sencillas."
+  jsonLd={jsonLd}
+>
+  <div class="contenedor">
+    <section class="heroe" aria-labelledby="titulo-inicio">
+      <h1 id="titulo-inicio">Le ayudamos con sus trámites de salud, paso a paso</h1>
+      <p class="heroe__lead">Para usted o para su mamá, su papá u otro familiar. Le explicamos qué hacer, hasta cuándo esperar y le preparamos los documentos. Gratis y sin registrarse.</p>
+
+      <form class="buscador" id="buscador" novalidate>
+        <label for="que-necesita">Cuéntenos con sus palabras qué le está pasando</label>
+        <p class="ayuda" id="que-necesita-ayuda">Por ejemplo: «La EPS no le entrega la insulina a mi mamá».</p>
+        <textarea id="que-necesita" maxlength="500" autocomplete="off" aria-describedby="que-necesita-ayuda"></textarea>
+        <div class="botones"><button type="submit" class="boton">Buscar el camino</button></div>
+        <p id="buscador-mensaje" role="status" class="ayuda"></p>
+      </form>
+      <CajaPrivacidad controles={false} />
+    </section>
+
+    <section aria-labelledby="titulo-elegir">
+      <h2 id="titulo-elegir">O elija lo que le está pasando</h2>
+      <ul class="tarjetas">
+        {FLUJOS_SALUD.map((f) => (
+          <li>
+            <a class="tarjeta" href={`/salud/${f.id}/`}>
+              <span class="tarjeta__titulo">{f.titulo}</span>
+              <span class="tarjeta__texto">{f.resumen}</span>
+              <span class="tarjeta__accion">Empezar</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-ruta">
+      <h2 id="titulo-ruta">La ruta para que la EPS le cumpla</h2>
+      <p class="texto">Si la EPS no le da lo que necesita, hay un camino con pasos y plazos claros. Tramitia le acompaña en cada uno.</p>
+      <Escalera />
+    </section>
+
+    <section aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Cómo funciona</h2>
+      <ol class="pasos-como">
+        <li><strong>1. Cuéntenos qué pasa</strong>Responda unas preguntas sencillas, una a la vez.</li>
+        <li><strong>2. Sepa qué dice la norma</strong>Le explicamos sus derechos, los plazos y qué hacer, con la fuente oficial.</li>
+        <li><strong>3. Lleve su documento listo</strong>Descargue o imprima su reclamo o su tutela y preséntelo en el canal oficial.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="titulo-familias">
+      <h2 id="titulo-familias">¿Ayuda a sus papás con estos trámites?</h2>
+      <p class="texto">Tramitia está pensada también para hijos e hijas que gestionan la salud de su familia. Cada trámite tiene la opción «Para otra persona» y los documentos se ajustan.</p>
+      <p class="texto">Estamos preparando <strong>Tramitia Familia</strong>: para llevar el control de los trámites de varias personas y recibir recordatorios de los plazos.</p>
+      <div class="botones"><a class="boton boton--secundario" href="/familia/">Conocer Tramitia Familia</a></div>
+    </section>
+
+    <AvisoUrgencias />
+    <p class="revisado">Información revisada el 26 de noviembre de 2026 con fuentes oficiales. Tramitia no es una entidad del Estado.</p>
+  </div>
+  <script>
+    import '../cliente/inicio.ts';
+  </script>
+</Base>

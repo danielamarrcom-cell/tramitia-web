@@ -1,0 +1,35 @@
+---
+import { ESCALERA } from '../tramites/salud/index.ts';
+interface Props { actual?: number; enlaces?: boolean }
+const { actual, enlaces = true } = Astro.props;
+---
+<nav class="escalera" aria-label="La ruta para que la EPS le cumpla">
+  <p class="escalera__titulo">La ruta para que la EPS le cumpla</p>
+  <ol>
+    {ESCALERA.map((e) => (
+      <li class={e.n === actual ? 'escalera__paso escalera__paso--actual' : 'escalera__paso'} aria-current={e.n === actual ? 'step' : undefined}>
+        <span class="escalera__numero" aria-hidden="true">{e.n}</span>
+        <span>
+          {enlaces ? <a href={`/salud/${e.flujo}/`}>{e.titulo}</a> : <strong>{e.titulo}</strong>}
+          <span class="escalera__texto">{e.texto}</span>
+          {e.n === actual && <span class="escalera__aqui">Usted está aquí</span>}
+        </span>
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .escalera { margin: 1.5rem 0; padding: 1rem 1.2rem; border: 3px solid var(--borde-suave); border-radius: var(--radio); background: #fff; }
+  .escalera__titulo { font-weight: 800; margin: 0 0 0.6rem; }
+  .escalera ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  @media (min-width: 900px) { .escalera ol { grid-template-columns: repeat(4, 1fr); } }
+  .escalera__paso { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0; padding: 0.6rem; border-radius: 10px; }
+  .escalera__paso--actual { background: var(--azul-claro); outline: 3px solid var(--azul); }
+  .escalera__numero {
+    flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    background: var(--azul); color: #fff; font-weight: 800;
+  }
+  .escalera a, .escalera strong { font-weight: 800; }
+  .escalera__texto { display: block; color: var(--texto-suave); }
+  .escalera__aqui { display: inline-block; margin-top: 0.2rem; font-weight: 800; color: var(--azul); }
+</style>

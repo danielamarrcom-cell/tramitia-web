@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Escalera from '../../components/Escalera.astro';
+import AvisoUrgencias from '../../components/AvisoUrgencias.astro';
+import CajaPrivacidad from '../../components/CajaPrivacidad.astro';
+import { FLUJOS_SALUD } from '../../tramites/salud/index.ts';
+---
+<Base titulo="Trámites de salud con la EPS, paso a paso" descripcion="Citas, medicamentos, autorizaciones, cirugías, reclamos a la EPS, quejas ante la Supersalud y tutelas de salud explicadas en palabras sencillas.">
+  <div class="contenedor">
+    <nav class="miga" aria-label="Usted está en"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Salud</li></ol></nav>
+    <h1>Trámites de salud</h1>
+    <p class="heroe__lead">Elija lo que le está pasando. Le hacemos unas preguntas sencillas y le decimos qué hacer.</p>
+    <ul class="tarjetas">
+      {FLUJOS_SALUD.map((f) => (
+        <li>
+          <a class="tarjeta" href={`/salud/${f.id}/`}>
+            <span class="tarjeta__titulo">{f.titulo}</span>
+            <span class="tarjeta__texto">{f.resumen}</span>
+            <span class="tarjeta__accion">Empezar</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <Escalera />
+    <CajaPrivacidad controles={false} />
+    <AvisoUrgencias />
+  </div>
+</Base>

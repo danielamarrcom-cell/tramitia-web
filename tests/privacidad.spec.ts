@@ -1,0 +1,124 @@
+// PRUEBA DE PRIVACIDAD: recorre cada trámite escribiendo un texto testigo en TODOS los campos y revisa cada petición
+// de red. Si el texto testigo aparece en alguna dirección o cuerpo enviado, o si la página se comunica con otro sitio,
+// la prueba falla y la versión no se publica.
+import { test, expect, type Page, type Request } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+const TESTIGO = 'testigo7731';
+const FLUJOS = ['cita-medica', 'medicamentos', 'autorizaciones-y-cirugias', 'reclamo-eps', 'queja-supersalud', 'tutela'];
+const CAPTURAS = 'test-results/capturas';
+
+function vigilar(page: Page) {
+  const peticiones: { url: string; cuerpo: string }[] = [];
+  const violacionesCsp: string[] = [];
+  page.on('request', (r: Request) => peticiones.push({ url: r.url(), cuerpo: r.postData() ?? '' }));
+  page.on('console', (m) => {
+    if (/Content Security Policy|Refused to/i.test(m.text())) violacionesCsp.push(m.text());
+  });
+  const revisar = () => {
+    const origen = new URL(page.url()).origin;
+    for (const p of peticiones) {
+      expect(p.url.toLowerCase(), `La dirección contiene el texto testigo: ${p.url}`).not.toContain(TESTIGO);
+      expect(p.cuerpo.toLowerCase(), `Un envío contiene el texto testigo: ${p.url}`).not.toContain(TESTIGO);
+      if (!p.url.startsWith('data:') && !p.url.startsWith('blob:')) {
+        expect(new URL(p.url).origin, `Petición a otro sitio: ${p.url}`).toBe(origen);
+      }
+    }
+    expect(violacionesCsp, 'Violaciones de la política de seguridad de contenido').toEqual([]);
+    expect(page.url().toLowerCase()).not.toContain(TESTIGO);
+  };
+  return { peticiones, revisar };
+}
+
+async function responderTodo(page: Page, id: string) {
+  for (let i = 0; i < 40; i++) {
+    const zona = page.locator('.zona-asistente');
+    if (await zona.locator('.resultado').count()) return;
+    for (const campo of await zona.locator('textarea:visible, input[type="text"]:visible, input[type="tel"]:visible').all()) {
+      await campo.fill(`${TESTIGO} ${id}`);
+    }
+    for (const campo of await zona.locator('input[type="email"]:visible').all()) await campo.fill(`${TESTIGO}@ejemplo.com`);
+    for (const campo of await zona.locator('input[type="date"]:visible').all()) await campo.fill('2026-11-20');
+    const radios = zona.locator('.opcion input[type="radio"]');
+    if (await radios.count()) await zona.locator('.opcion label').first().click();
+    await zona.locator('[data-accion="continuar"]').click();
+  }
+  throw new Error(`El trámite ${id} no llegó al resultado`);
+}
+
+test.beforeAll(async () => {
+  await mkdir(CAPTURAS, { recursive: true });
+});
+
+for (const id of FLUJOS) {
+  test(`${id}: nada de lo escrito sale del navegador`, async ({ page }) => {
+    const { revisar } = vigilar(page);
+    await page.goto(`/salud/${id}/`);
+    await expect(page.locator('.zona-asistente h2')).toBeVisible();
+    await responderTodo(page, id);
+    const zona = page.locator('.zona-asistente');
+    await expect(zona.locator('.resultado h2')).toBeVisible();
+
+    for (const fecha of await zona.locator('.plazo input[type="date"]').all()) await fecha.fill('2026-11-20');
+    if (await zona.locator('[data-accion="pdf"]').count()) {
+      const descarga = page.waitForEvent('download');
+      await zona.locator('[data-accion="pdf"]').click();
+      const archivo = await descarga;
+      expect(archivo.suggestedFilename()).toMatch(/^[a-z-]+-tramitia\.pdf$/);
+      expect(archivo.suggestedFilename()).not.toContain(TESTIGO);
+    }
+    if (await zona.locator('[data-accion="copiar"]').count()) await zona.locator('[data-accion="copiar"]').click();
+    await zona.locator('[data-accion="util-si"]').click();
+    await page.waitForTimeout(400);
+
+    // Por defecto el caso NO se guarda de forma persistente (solo en la pestaña).
+    const enLocal = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('tramitia:caso:')));
+    expect(enLocal).toEqual([]);
+    revisar();
+    await page.screenshot({ path: `${CAPTURAS}/${id}-resultado.png`, fullPage: true });
+  });
+}
+
+test('inicio: lo que se escribe en el buscador no sale del navegador ni va en la dirección', async ({ page }) => {
+  const { revisar } = vigilar(page);
+  await page.goto('/');
+  await page.locator('#que-necesita').fill(`la EPS no le entrega la insulina a mi mamá ${TESTIGO}`);
+  await page.getByRole('button', { name: 'Buscar el camino' }).click();
+  await page.waitForURL('**/salud/medicamentos/');
+  await expect(page.locator('.zona-asistente h2')).toBeVisible();
+  revisar();
+});
+
+test('borrar mis datos elimina el caso del dispositivo', async ({ page }) => {
+  await page.goto('/salud/reclamo-eps/');
+  await page.locator('[data-guardar]').first().check();
+  await page.locator('.opcion label').first().click();
+  await page.locator('[data-accion="continuar"]').click();
+  const antes = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('tramitia:')));
+  expect(antes.length).toBeGreaterThan(0);
+  await page.locator('[data-borrar]').first().click();
+  await page.waitForLoadState('load');
+  const despues = await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter((k) => k.startsWith('tramitia:caso') || k === 'tramitia:guardar'));
+  expect(despues).toEqual([]);
+});
+
+test('lista de espera: solo envía correo, nombre, ciudad y la autorización', async ({ page }) => {
+  const { peticiones, revisar } = vigilar(page);
+  await page.goto('/familia/');
+  await page.locator('#le-correo').fill(`prueba-${Date.now()}@ejemplo.com`);
+  await page.locator('[name="autoriza"]').check();
+  await page.getByRole('button', { name: 'Inscribirme' }).click();
+  await expect(page.locator('#le-mensaje')).toContainText(/Listo|abrirá muy pronto/);
+  const envio = peticiones.find((p) => p.url.endsWith('/api/lista-espera'));
+  expect(envio).toBeTruthy();
+  expect(Object.keys(JSON.parse(envio!.cuerpo)).sort()).toEqual(['autoriza', 'ciudad', 'correo', 'nombre', 'sitio_web', 'version']);
+  revisar();
+});
+
+test('capturas en celular', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.screenshot({ path: `${CAPTURAS}/celular-inicio.png`, fullPage: true });
+  await page.goto('/salud/medicamentos/');
+  await page.screenshot({ path: `${CAPTURAS}/celular-paso.png` });
+});

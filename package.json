@@ -1,0 +1,33 @@
+{
+  "name": "tramitia-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tramitia: guía paso a paso de trámites de salud para personas de 50+ y sus familias. Piloto.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verificar-dist.mjs",
+    "preview": "npm run build && wrangler dev --port 8790 --local",
+    "test": "node --test tests/*.test.ts",
+    "test:privacidad": "playwright test",
+    "verificar": "npm run tipos && npm test && npm run build && npm run test:privacidad",
+    "db:local": "wrangler d1 migrations apply tramitia-lista-espera --local",
+    "deploy": "npm run build && wrangler deploy",
+    "local": "wrangler dev --port 8790 --local",
+    "tipos": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.0",
+    "astro": "7.4.13",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "typescript": "^7.0.2",
+    "wrangler": "4.168.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

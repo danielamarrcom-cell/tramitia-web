@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+// Versión del texto de autorización: se guarda junto con cada inscripción como prueba (Ley 1581 de 2012).
+const VERSION_AUTORIZACION = 'lista-espera-v1-2026-11';
+---
+<Base titulo="Tramitia Familia: para quienes gestionan la salud de sus papás" descripcion="Estamos preparando Tramitia Familia: el control de los trámites de salud de varias personas y recordatorios de los plazos. Inscríbase a la lista de espera.">
+  <div class="contenedor">
+    <h1>Tramitia Familia</h1>
+    <p class="heroe__lead">Para hijas e hijos que terminan gestionando las citas, los medicamentos y las autorizaciones de sus papás.</p>
+    <div class="texto">
+      <h2>Lo que estamos preparando</h2>
+      <ul>
+        <li>Llevar en un solo lugar los trámites de varias personas: mamá, papá, abuela.</li>
+        <li>Saber qué se radicó, cuándo y con qué número.</li>
+        <li>Recibir un recordatorio cuando se vence el plazo de la EPS, con el siguiente paso.</li>
+        <li>Pasar de un reclamo a una queja o a una tutela sin volver a escribir todo.</li>
+      </ul>
+      <p>Todo con el mismo cuidado por su privacidad: los datos de salud solo se guardarán con su autorización expresa, cifrados y con la opción de borrarlos cuando quiera.</p>
+
+      <h2 id="titulo-lista">Inscríbase a la lista de espera</h2>
+      <p>Le avisaremos cuando esté lista. <strong>No le pedimos ningún dato de salud.</strong></p>
+      <form id="lista-espera" class="buscador" novalidate aria-labelledby="titulo-lista" data-version={VERSION_AUTORIZACION}>
+        <div class="campo">
+          <label for="le-correo">Correo electrónico</label>
+          <input type="email" id="le-correo" name="correo" autocomplete="email" required maxlength="200" />
+        </div>
+        <div class="campo">
+          <label for="le-nombre">Nombre (opcional)</label>
+          <input type="text" id="le-nombre" name="nombre" autocomplete="given-name" maxlength="100" />
+        </div>
+        <div class="campo">
+          <label for="le-ciudad">Ciudad o municipio (opcional)</label>
+          <input type="text" id="le-ciudad" name="ciudad" autocomplete="address-level2" maxlength="100" />
+        </div>
+        <div class="campo trampa" aria-hidden="true">
+          <label for="le-web">No llene este campo</label>
+          <input type="text" id="le-web" name="sitio_web" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="campo">
+          <label class="casilla">
+            <input type="checkbox" name="autoriza" required />
+            <span>
+              Autorizo a Tramitia a tratar mi correo, mi nombre y mi ciudad para avisarme del lanzamiento de Tramitia Familia y pedirme mi
+              opinión sobre el servicio. Sé que puedo pedir que me saquen de la lista en cualquier momento escribiendo a hola@tramitia.org.
+              Leí la <a href="/legal/politica-de-datos/">política de tratamiento de datos</a>.
+            </span>
+          </label>
+        </div>
+        <div class="botones"><button type="submit" class="boton">Inscribirme</button></div>
+        <p id="le-mensaje" role="status" class="ayuda"></p>
+      </form>
+    </div>
+  </div>
+  <script>
+    import '../cliente/lista-espera.ts';
+  </script>
+</Base>
+<style>
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

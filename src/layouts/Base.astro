@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import '../styles/asistente.css';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** false para páginas que no deben aparecer en Google (por ejemplo, textos legales en revisión). */
+  indexar?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { titulo, descripcion, indexar = true, jsonLd } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).toString();
+const tituloCompleto = titulo.includes('Tramitia') ? titulo : `${titulo} | Tramitia`;
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b4f7c" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tramitia" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <script src="/js/preferencias.js" is:inline></script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Encabezado />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+    <script>
+      import '../cliente/pagina.ts';
+    </script>
+  </body>
+</html>

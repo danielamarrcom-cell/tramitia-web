@@ -1,0 +1,26 @@
+---
+import type { Item } from '../tramites/tipos.ts';
+interface Props { items: Item[]; numerada?: boolean }
+const { items, numerada = false } = Astro.props;
+const Etiqueta = numerada ? 'ol' : 'ul';
+---
+<Etiqueta class="lista-resultado">
+  {items.map((item) =>
+    typeof item === 'string' ? (
+      <li>{item}</li>
+    ) : (
+      <li>
+        <span>{item.texto}</span>
+        {item.enlace && (
+          <>
+            {' '}
+            <a href={item.enlace.href} target="_blank" rel="noopener noreferrer" class="enlace-externo">
+              {item.enlace.texto}<span class="sr"> (se abre en otra pestaña)</span>
+            </a>
+          </>
+        )}
+        {item.fuente && <span class="fuente">Norma: {item.fuente}</span>}
+      </li>
+    ),
+  )}
+</Etiqueta>

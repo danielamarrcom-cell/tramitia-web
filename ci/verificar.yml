@@ -1,0 +1,37 @@
+# Verificación obligatoria antes de publicar: pruebas, compilación con revisión de privacidad
+# y prueba de extremo a extremo de que nada de lo escrito sale del navegador.
+# PENDIENTE DE ACTIVAR: mover este archivo a .github/workflows/verificar.yml (necesita el permiso «workflow» en GitHub)
+# y luego configurar en GitHub una regla de protección de la rama main que exija este chequeo para poder fusionar.
+name: verificar
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  privacidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tipos de TypeScript
+        run: npm run tipos
+      - name: Pruebas (festivos y clasificador)
+        run: npm test
+      - name: Compilar y revisar privacidad del sitio
+        run: npm run build
+      - name: Base de datos local para la lista de espera
+        run: |
+          printf 'LISTA_ESPERA_ACTIVA=1\nENTORNO=local\n' > .dev.vars
+          npx wrangler d1 migrations apply tramitia-lista-espera --local
+      - run: npx playwright install --with-deps chromium
+      - name: Prueba de privacidad de extremo a extremo
+        run: npx playwright test
