@@ -37,9 +37,10 @@
   "ratelimits": [{ "name": "LIMITE", "namespace_id": "4401", "simple": { "limit": 5, "period": 60 } }],
   "vars": {
     "ENTORNO": "produccion",
-    // Piloto cerrado: toda la web pide usuario «piloto» y la clave guardada como secreto CLAVE_PILOTO.
-    // Cambiar a "publico" solo cuando se cumpla la lista de verificación de SEGURIDAD-Y-DATOS.md.
-    "ACCESO": "clave",
+    // "publico": abierta a todos (desde el 27 de noviembre de 2026, para empezar a posicionar en Google).
+    // "clave": piloto cerrado con usuario «piloto» y el secreto CLAVE_PILOTO.
+    // Con "publico", la compilación falla si alguna página tiene «[POR DEFINIR]» (scripts/verificar-dist.mjs).
+    "ACCESO": "publico",
     // La lista de espera se activa ("1") solo cuando la política de datos esté revisada y el responsable definido.
     "LISTA_ESPERA_ACTIVA": "0"
   }

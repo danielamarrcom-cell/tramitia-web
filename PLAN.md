@@ -166,7 +166,7 @@ Inicio: **«¿Qué te está pasando con la salud?»**, con botones grandes. Si l
 | Hosting | **Cloudflare Workers** (static assets) | Gratis en esta escala; tu dominio ya está en Cloudflare |
 | Despliegue | **GitHub → Cloudflare Workers Builds**: cada push a `main` despliega a tramitia.org y cada rama tiene su vista previa | Lo que pediste: desplegar desde git |
 | Dominio | `tramitia.org`, con `www` redirigido al dominio sin www | — |
-| Correo | `hola@tramitia.org` con Cloudflare Email Routing (reenvía a tu correo) | Gratis |
+| Correo | `info@tramitia.org` con Cloudflare Email Routing (reenvía a tu correo) | Gratis |
 | Flujos y contenido | Archivos de datos (colecciones de Astro): cada trámite es un archivo con preguntas, rutas, plazos y fuentes | **Agregar trámites nuevos sin tocar código**: así crece después de salud |
 | PDF | Se genera en el navegador (pdf-lib) | Los datos de salud **nunca salen del dispositivo** en la fase 1 |
 | Analítica | Solo contadores anónimos propios con una lista cerrada de eventos en Workers Analytics Engine (nunca texto ni identificadores); sin script de terceros | Mide tracción para el fellowship sin datos personales y sin banner de cookies |
@@ -218,7 +218,7 @@ El detalle completo está en **[SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md)**. E
 
 | Fase | Qué incluye | Resultado |
 |---|---|---|
-| **0 · Preparación** | Repo en GitHub, proyecto en Cloudflare conectado al repo, correo `hola@`, verificación en dos pasos, verificación de normas y plazos, responsable de los datos definido | Infraestructura lista |
+| **0 · Preparación** | Repo en GitHub, proyecto en Cloudflare conectado al repo, correo `info@`, verificación en dos pasos, verificación de normas y plazos, responsable de los datos definido | Infraestructura lista |
 | **1 · Piloto de salud** | 6 flujos de salud, escalera, PDF, calculadora de plazos, modo familiar, 6 guías SEO, páginas legales y de privacidad, analítica anónima, lista de espera, prueba automática de privacidad, revisión del abogado | **tramitia.org en vivo** |
 | **1.5 · Medir tracción** | 4–8 semanas midiendo; pruebas con tus papás y 5–10 personas de 50+ con consentimiento firmado; testimonios autorizados | **Evidencia para el fellowship** y datos para decidir la fase 2 |
 | **2 · Tramitia Familia** | Cuentas, personas a cargo, casos guardados, recordatorios, pagos ($15.000 al mes) | Primeros ingresos |

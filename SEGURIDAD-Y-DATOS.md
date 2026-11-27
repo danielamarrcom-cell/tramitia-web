@@ -61,7 +61,7 @@ Lo que sí recibe Tramitia en el piloto es poco y no sensible: estadísticas an�
 | Estadísticas de visitas (páginas, país, tipo de dispositivo) | Agregadas, **sin cookies ni identificadores**, dentro de los mismos contadores anónimos (no se usa el script de Cloudflare Web Analytics) | Cloudflare Workers Analytics Engine | 3 meses | Se informa en la política |
 | Eventos anónimos (flujo iniciado o terminado, PDF descargado, «¿Te sirvió? Sí/No») | Solo **contadores**, nunca texto | Cloudflare Workers Analytics Engine | 3 meses | Se informa en la política |
 | Registros técnicos (dirección IP, página, navegador) | Los procesa Cloudflare para entregar la web | Cloudflare | Mínimo posible; sin registros persistentes de las peticiones | Se informa en la política |
-| Correo a `hola@tramitia.org` | Sí, si la persona escribe | Buzón de Tramitia | **6 meses**, luego se borra | Conducta inequívoca de quien escribe, más aviso |
+| Correo a `info@tramitia.org` | Sí, si la persona escribe | Buzón de Tramitia | **6 meses**, luego se borra | Conducta inequívoca de quien escribe, más aviso |
 | **Lista de espera** de Tramitia Familia (correo, nombre opcional, ciudad) | Sí, **con casilla de autorización** | Base de datos propia en Cloudflare (D1) | Hasta que se lance la fase 2 o la persona pida salir | Autorización expresa. **Nunca se piden datos de salud aquí** |
 | Entrevistas y pruebas con usuarios (para el fellowship) | Sí, con **consentimiento informado firmado** | Notas **anonimizadas** | Lo que dure el piloto | Consentimiento escrito; grabación solo si se autoriza aparte |
 | Testimonios | Sí, con **autorización específica de uso** | Web y postulaciones | Mientras la persona no la retire | Autorización expresa, **sin detalles de salud** |
@@ -105,7 +105,7 @@ Cada regla se comprueba con código o con una prueba automática, no solo con bu
 18. **No hay secretos en el repositorio.** Se revisa automáticamente en cada cambio.
 19. **Pocas dependencias, con versiones fijas**, y `npm audit` y Dependabot en cada build.
 20. Cloudflare: se acepta su **contrato de tratamiento de datos (DPA)** y no se guardan registros persistentes de las peticiones de los Workers.
-21. El correo `hola@` responde automáticamente: «No nos envíes datos de salud ni documentos por correo. Si lo hiciste, borraremos el mensaje después de responderte». Los mensajes se borran a los 6 meses.
+21. El correo `info@` responde automáticamente: «No nos envíes datos de salud ni documentos por correo. Si lo hiciste, borraremos el mensaje después de responderte». Los mensajes se borran a los 6 meses.
 
 ---
 
@@ -137,7 +137,7 @@ Cada regla se comprueba con código o con una prueba automática, no solo con bu
 
 ## 7. Plan de respuesta a incidentes
 
-1. **Detectar**: alertas de Cloudflare y GitHub, y reportes de usuarios en `hola@`.
+1. **Detectar**: alertas de Cloudflare y GitHub, y reportes de usuarios en `info@`.
 2. **Contener en horas**: revocar credenciales, quitar el despliegue afectado y volver a la versión anterior (Cloudflare permite revertir en un clic).
 3. **Evaluar**: qué datos, de cuántas personas y qué riesgo. En el piloto, lo único que podría verse afectado son los correos de la lista de espera y del buzón.
 4. **Reportar a la SIC** dentro de los **15 días hábiles** siguientes a la detección, por su aplicativo ([SIC](https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/cumplimiento-de-la-obligacion-del-reporte-de-incidentes-de-seguridad), [Guía SIC de incidentes](https://www.sic.gov.co/sites/default/files/files/Publicaciones/Guia_gestion_incidentes_dic21_2020.pdf)).
@@ -168,7 +168,9 @@ La fase 2 (cuentas, casos guardados y recordatorios) **no se lanza** hasta cumpl
 
 ## 9. Lista de verificación antes de publicar el piloto
 
-> **Estado (2026-11-27):** tramitia.org funciona como **piloto cerrado con usuario y clave** (`ACCESO = "clave"`). Solo entran las personas a quienes se les da la clave (pruebas con familia y jurados del fellowship). Google no lo indexa. Si la clave no está configurada, la web queda cerrada. Abrirla al público (`ACCESO = "publico"`) exige completar esta lista.
+> **Pendiente legal (2026-11-27):** la política se publicó sin el **teléfono del responsable**, que exige el Decreto 1377 de 2013 (art. 13), por decisión de la responsable. Completarlo apenas haya un número.
+>
+> **Estado (2026-11-27):** tramitia.org se abrió al público (`ACCESO = "publico"`) para empezar a posicionar en Google, con la política completa salvo el teléfono. Siguen pendientes de esta lista: revisión del abogado, verificación obligatoria en GitHub y teléfono del responsable.
 
 - [ ] El abogado de protección de datos revisó la política, los avisos, las autorizaciones, los términos y las plantillas de reclamo, queja y tutela
 - [ ] Está definido el responsable de los datos (persona natural o SAS) y sus datos de contacto están en la política
@@ -178,7 +180,7 @@ La fase 2 (cuentas, casos guardados y recordatorios) **no se lanza** hasta cumpl
 - [ ] La CSP y las cabeceras de seguridad están activas (verificadas con securityheaders.com: nota A o A+)
 - [ ] No hay terceros en la página (revisado en la pestaña de red del navegador)
 - [ ] Guardar en el dispositivo está desmarcado por defecto y el botón de borrar funciona
-- [ ] La respuesta automática de `hola@` está activa
+- [ ] La respuesta automática de `info@` está activa
 - [ ] La verificación en dos pasos está activa en GitHub, Cloudflare y el correo
 - [ ] El DPA de Cloudflare está aceptado
 - [ ] El plan de incidentes está escrito y se sabe cómo reportar a la SIC

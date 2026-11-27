@@ -1,23 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
-// BORRADOR. Debe revisarlo un abogado en protección de datos antes de publicar el piloto.
-// Faltan los datos del Responsable (marcados «[POR DEFINIR]»).
-const VIGENCIA = '[POR DEFINIR: fecha de publicación]';
+// Versión 1 (27 de noviembre de 2026). Pendiente: revisión por un abogado en protección de datos.
+// PENDIENTE: el Decreto 1377 de 2013 (art. 13) exige el teléfono del Responsable. Daniela decidió publicar sin él
+// el 27 de noviembre de 2026; completarlo apenas haya un número de contacto.
+const VIGENCIA = '27 de noviembre de 2026';
+const TELEFONO = 'pendiente. Mientras tanto, atendemos todas las solicitudes en info@tramitia.org';
 ---
-<Base titulo="Política de tratamiento de datos personales" descripcion="Política de tratamiento de datos personales de Tramitia, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013." indexar={false}>
+<Base titulo="Política de tratamiento de datos personales" descripcion="Política de tratamiento de datos personales de Tramitia, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013." >
   <CabeceraPagina titulo="Política de tratamiento de datos personales" miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Legal' }]} />
   <div class="contenedor documento-legal">
-    <div class="caja caja--aviso"><p class="caja__titulo">Borrador en revisión jurídica</p><p>Este texto todavía está en revisión. La versión definitiva se publicará antes del lanzamiento.</p></div>
     <p>Esta política explica cómo Tramitia trata los datos personales, en cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y las instrucciones de la Superintendencia de Industria y Comercio.</p>
 
     <h2>1. Responsable del tratamiento</h2>
     <ul>
-      <li>Nombre o razón social: [POR DEFINIR]</li>
-      <li>Identificación (cédula o NIT): [POR DEFINIR]</li>
-      <li>Domicilio y dirección: [POR DEFINIR]</li>
-      <li>Correo electrónico: hola@tramitia.org</li>
-      <li>Teléfono: [POR DEFINIR]</li>
+      <li>Nombre: Daniela Marín Ramírez (persona natural)</li>
+      <li>Domicilio: Itagüí, Antioquia, Colombia</li>
+      <li>Dirección: Carrera 55 n.° 53A-35, Itagüí, Antioquia</li>
+      <li>Correo electrónico: info@tramitia.org</li>
+      <li>Teléfono: {TELEFONO}</li>
     </ul>
 
     <h2>2. Principio de diseño: no recibimos datos de salud</h2>
@@ -29,7 +30,7 @@ const VIGENCIA = '[POR DEFINIR: fecha de publicación]';
         <thead><tr><th scope="col">Datos</th><th scope="col">Finalidad</th><th scope="col">Conservación</th></tr></thead>
         <tbody>
           <tr><td>Correo electrónico, nombre (opcional) y ciudad (opcional) de quien se inscribe en la lista de espera de Tramitia Familia</td><td>Informarle del lanzamiento de Tramitia Familia y pedirle su opinión sobre el servicio</td><td>Hasta el lanzamiento de Tramitia Familia o hasta que la persona pida salir de la lista</td></tr>
-          <tr><td>Mensajes enviados a hola@tramitia.org</td><td>Responder la consulta</td><td>6 meses</td></tr>
+          <tr><td>Mensajes enviados a info@tramitia.org</td><td>Responder la consulta</td><td>6 meses</td></tr>
           <tr><td>Contadores anónimos de uso (página vista, trámite iniciado o terminado, PDF descargado, valoración sí/no, origen general de la visita)</td><td>Medir y mejorar el servicio</td><td>3 meses. No identifican a la persona</td></tr>
           <tr><td>Datos técnicos de navegación (dirección IP, navegador), procesados por el proveedor de alojamiento</td><td>Entregar la página de forma segura y limitar abusos</td><td>No los almacena Tramitia</td></tr>
           <tr><td>Datos de personas que participan en entrevistas o pruebas del piloto</td><td>Mejorar el servicio, con consentimiento informado y escrito</td><td>Durante el piloto; las notas se anonimizan</td></tr>
@@ -46,16 +47,16 @@ const VIGENCIA = '[POR DEFINIR: fecha de publicación]';
 
     <h2>6. Cómo ejercer sus derechos</h2>
     <ul>
-      <li>Escriba a <a href="mailto:hola@tramitia.org">hola@tramitia.org</a> indicando su nombre, lo que solicita y un medio para responderle.</li>
+      <li>Escriba a <a href="mailto:info@tramitia.org">info@tramitia.org</a> indicando su nombre, lo que solicita y un medio para responderle.</li>
       <li>Consultas: se responden en máximo 10 días hábiles, prorrogables por 5 días hábiles informando el motivo (Ley 1581 de 2012, artículo 14).</li>
       <li>Reclamos: se responden en máximo 15 días hábiles, prorrogables por 8 días hábiles informando el motivo (Ley 1581 de 2012, artículo 15).</li>
-      <li>Área responsable de atender las solicitudes: [POR DEFINIR].</li>
+      <li>Persona responsable de atender las solicitudes: Daniela Marín Ramírez, a través de info@tramitia.org.</li>
     </ul>
 
     <h2>7. Seguridad</h2>
     <p>Tramitia aplica medidas técnicas para proteger la información: conexión cifrada, política de seguridad de contenido que impide enviar datos a otros sitios, ausencia de servicios de terceros en la página, verificación en dos pasos en sus cuentas, pruebas automáticas de privacidad y un plan de respuesta a incidentes que incluye el reporte a la Superintendencia de Industria y Comercio.</p>
 
-    <h2>8. Vigencia</h2>
-    <p>Esta política rige desde {VIGENCIA}. Cualquier cambio sustancial se informará en esta página.</p>
+    <h2>8. Vigencia y versión</h2>
+    <p>Versión 1. Esta política rige desde el {VIGENCIA}. Cualquier cambio sustancial se informará en esta página y, a quienes estén en la lista de espera, por correo.</p>
   </div>
 </Base>

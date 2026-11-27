@@ -7,8 +7,7 @@ export default defineConfig({
   site: 'https://tramitia.org',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
-  // Las páginas legales quedan fuera del mapa del sitio mientras estén en revisión jurídica.
-  integrations: [sitemap({ filter: (pagina) => !pagina.includes('/legal/') })],
+  integrations: [sitemap()],
   vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 });

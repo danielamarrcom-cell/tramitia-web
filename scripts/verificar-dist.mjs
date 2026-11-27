@@ -59,6 +59,17 @@ for await (const ruta of archivos(DIST)) {
 }
 
 if (paginas === 0) errores.push('No se encontraron páginas en dist/. ¿Corrió astro build?');
+
+// 7. Si la web está abierta al público, ninguna página puede tener datos pendientes («[POR DEFINIR]»),
+//    por ejemplo los datos del responsable que exige el Decreto 1377 de 2013 en la política de datos.
+const wrangler = await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+if (/"ACCESO"\s*:\s*"publico"/.test(wrangler)) {
+  for await (const ruta of archivos(DIST)) {
+    if (extname(ruta) === '.html' && (await readFile(ruta, 'utf8')).includes('[POR DEFINIR]')) {
+      errores.push(`${ruta.slice(DIST.length)}: tiene datos «[POR DEFINIR]» y la web está abierta al público`);
+    }
+  }
+}
 if (errores.length) {
   console.error(`\n✗ Verificación de privacidad: ${errores.length} problema(s)\n  - ${[...new Set(errores)].join('\n  - ')}\n`);
   process.exit(1);

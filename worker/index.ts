@@ -41,7 +41,7 @@ function iguales(a: string, b: string): boolean {
   return diferencia === 0;
 }
 
-const PAGINA_CERRADA = (mensaje: string) => `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tramitia · piloto privado</title></head><body><main><h1>Tramitia está en piloto privado</h1><p>${mensaje}</p><p>Si quiere participar, escriba a hola@tramitia.org.</p></main></body></html>`;
+const PAGINA_CERRADA = (mensaje: string) => `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tramitia · piloto privado</title></head><body><main><h1>Tramitia está en piloto privado</h1><p>${mensaje}</p><p>Si quiere participar, escriba a info@tramitia.org.</p></main></body></html>`;
 
 /**
  * Piloto cerrado: mientras ACCESO sea 'clave', toda la web pide usuario y clave (autenticación básica sobre HTTPS).
