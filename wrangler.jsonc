@@ -22,12 +22,12 @@
   // Privacidad: sin registros persistentes de las peticiones (Workers Logs apagado).
   "observability": { "enabled": false },
   // Lista de espera de Tramitia Familia (el único dato personal que se guarda en el piloto; nada de salud).
-  // Crear con:  npx wrangler d1 create tramitia-lista-espera   y pegar aquí el database_id.
+  // Creada el 2026-11-27 en la región ENAM (este de Norteamérica).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "tramitia-lista-espera",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f8cdd928-e5e9-4135-8f48-02cfc0d26e94",
       "migrations_dir": "migrations"
     }
   ],
@@ -37,6 +37,9 @@
   "ratelimits": [{ "name": "LIMITE", "namespace_id": "4401", "simple": { "limit": 5, "period": 60 } }],
   "vars": {
     "ENTORNO": "produccion",
+    // Piloto cerrado: toda la web pide usuario «piloto» y la clave guardada como secreto CLAVE_PILOTO.
+    // Cambiar a "publico" solo cuando se cumpla la lista de verificación de SEGURIDAD-Y-DATOS.md.
+    "ACCESO": "clave",
     // La lista de espera se activa ("1") solo cuando la política de datos esté revisada y el responsable definido.
     "LISTA_ESPERA_ACTIVA": "0"
   }

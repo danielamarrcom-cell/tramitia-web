@@ -168,6 +168,8 @@ La fase 2 (cuentas, casos guardados y recordatorios) **no se lanza** hasta cumpl
 
 ## 9. Lista de verificación antes de publicar el piloto
 
+> **Estado (2026-11-27):** tramitia.org funciona como **piloto cerrado con usuario y clave** (`ACCESO = "clave"`). Solo entran las personas a quienes se les da la clave (pruebas con familia y jurados del fellowship). Google no lo indexa. Si la clave no está configurada, la web queda cerrada. Abrirla al público (`ACCESO = "publico"`) exige completar esta lista.
+
 - [ ] El abogado de protección de datos revisó la política, los avisos, las autorizaciones, los términos y las plantillas de reclamo, queja y tutela
 - [ ] Está definido el responsable de los datos (persona natural o SAS) y sus datos de contacto están en la política
 - [ ] La prueba automática de «ningún dato del caso sale del navegador» pasa en todos los flujos (`npm run verificar`)

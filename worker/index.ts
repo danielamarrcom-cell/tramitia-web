@@ -24,6 +24,46 @@ interface Env {
   LISTA_ESPERA_ACTIVA?: string;
   /** 'produccion' en Cloudflare; 'local' en .dev.vars. */
   ENTORNO?: string;
+  /** 'clave' = piloto cerrado con usuario y clave; 'publico' = abierto a todos. */
+  ACCESO?: string;
+  /** Clave del piloto cerrado (secreto: npx wrangler secret put CLAVE_PILOTO). */
+  CLAVE_PILOTO?: string;
+}
+
+const USUARIO_PILOTO = 'piloto';
+
+/** Comparación en tiempo constante para no dar pistas sobre la clave. */
+function iguales(a: string, b: string): boolean {
+  const ca = new TextEncoder().encode(a);
+  const cb = new TextEncoder().encode(b);
+  let diferencia = ca.length ^ cb.length;
+  for (let i = 0; i < Math.max(ca.length, cb.length); i++) diferencia |= (ca[i] ?? 0) ^ (cb[i] ?? 0);
+  return diferencia === 0;
+}
+
+const PAGINA_CERRADA = (mensaje: string) => `<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tramitia · piloto privado</title></head><body><main><h1>Tramitia está en piloto privado</h1><p>${mensaje}</p><p>Si quiere participar, escriba a hola@tramitia.org.</p></main></body></html>`;
+
+/**
+ * Piloto cerrado: mientras ACCESO sea 'clave', toda la web pide usuario y clave (autenticación básica sobre HTTPS).
+ * Si la clave no está configurada, la web queda CERRADA (falla segura), nunca abierta.
+ */
+function accesoPiloto(request: Request, env: Env): Response | null {
+  if (env.ACCESO !== 'clave') return null;
+  const cabeceras = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
+  if (!env.CLAVE_PILOTO) return new Response(PAGINA_CERRADA('La web todavía no está abierta.'), { status: 503, headers: cabeceras });
+  const auth = request.headers.get('authorization') ?? '';
+  if (auth.startsWith('Basic ')) {
+    try {
+      const [usuario, ...resto] = atob(auth.slice(6)).split(':');
+      if (iguales(usuario, USUARIO_PILOTO) && iguales(resto.join(':'), env.CLAVE_PILOTO)) return null;
+    } catch {
+      /* cabecera mal formada: se pide de nuevo */
+    }
+  }
+  return new Response(PAGINA_CERRADA('Para entrar necesita el usuario y la clave del piloto.'), {
+    status: 401,
+    headers: { ...cabeceras, 'www-authenticate': 'Basic realm="Tramitia piloto", charset="UTF-8"' },
+  });
 }
 
 const DOMINIO = 'tramitia.org';
@@ -131,11 +171,16 @@ async function listaEspera(request: Request, env: Env, url: URL): Promise<Respon
   const version = texto(d.version, 60);
   if (!CORREO.test(correo) || d.autoriza !== true || !VERSIONES_AUTORIZACION.has(version)) return json({ error: 'datos' }, 400);
   const ahora = new Date().toISOString();
-  await env.DB.prepare(
-    'INSERT OR IGNORE INTO lista_espera (correo, nombre, ciudad, autorizacion_version, autorizacion_fecha, creado) VALUES (?, ?, ?, ?, ?, ?)',
-  )
-    .bind(correo, texto(d.nombre, 100) || null, texto(d.ciudad, 100) || null, version, ahora, ahora)
-    .run();
+  try {
+    await env.DB.prepare(
+      'INSERT OR IGNORE INTO lista_espera (correo, nombre, ciudad, autorizacion_version, autorizacion_fecha, creado) VALUES (?, ?, ?, ?, ?, ?)',
+    )
+      .bind(correo, texto(d.nombre, 100) || null, texto(d.ciudad, 100) || null, version, ahora, ahora)
+      .run();
+  } catch {
+    // Sin registrar el correo ni los datos en los registros del servidor.
+    return json({ error: 'servidor' }, 500);
+  }
   // Misma respuesta si el correo ya existía: no revela quién está inscrito.
   return json({ ok: true }, 201);
 }
@@ -148,6 +193,8 @@ export default {
     if (env.ENTORNO === 'produccion' && (url.hostname === `www.${DOMINIO}` || (url.hostname === DOMINIO && !https))) {
       return Response.redirect(`https://${DOMINIO}${url.pathname}${url.search}`, 301);
     }
+    const cerrada = accesoPiloto(request, env);
+    if (cerrada) return cabecerasSeguridad(cerrada, https);
     let respuesta: Response;
     if (url.pathname === '/api/evento') respuesta = request.method === 'POST' ? await evento(request, env, url) : vacio(405);
     else if (url.pathname === '/api/lista-espera') respuesta = request.method === 'POST' ? await listaEspera(request, env, url) : json({ error: 'metodo' }, 405);

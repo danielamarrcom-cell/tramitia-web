@@ -27,7 +27,7 @@ form?.addEventListener('submit', async (ev) => {
     const respuesta = await fetch('/api/lista-espera', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      credentials: 'omit',
+      credentials: 'same-origin',
       body: JSON.stringify({
         correo,
         nombre: String(datos.get('nombre') ?? '').trim(),

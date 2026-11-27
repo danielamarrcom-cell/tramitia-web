@@ -28,6 +28,7 @@ Para probar la lista de espera en local, cree un archivo `.dev.vars` (no se sube
 ```
 LISTA_ESPERA_ACTIVA=1
 ENTORNO=local
+ACCESO=publico
 ```
 
 ## Agregar un trámite
@@ -39,8 +40,8 @@ y registre cada norma nueva en `FUENTES.md` antes de publicarla.
 ## Desplegar (GitHub → Cloudflare)
 
 1. Cree el repositorio en GitHub (privado o público) y suba este proyecto.
-2. Cree la base de datos de la lista de espera y pegue su `database_id` en `wrangler.jsonc`:
-   `npx wrangler d1 create tramitia-lista-espera` y luego `npx wrangler d1 migrations apply tramitia-lista-espera --remote`.
+2. ~~Base de datos de la lista de espera~~: **creada el 2026-11-27** (`tramitia-lista-espera`, región ENAM) y con la tabla aplicada.
+   Si se agrega otra migración: `npx wrangler d1 migrations apply tramitia-lista-espera --remote`.
 3. En Cloudflare: **Workers & Pages → Create → Import a repository**, elija el repositorio.
    - Comando de compilación: `npm run build`
    - Comando de despliegue: `npx wrangler deploy`
@@ -55,5 +56,17 @@ y registre cada norma nueva en `FUENTES.md` antes de publicarla.
 5. Active la verificación en dos pasos en GitHub y Cloudflare, y acepte el DPA de Cloudflare.
 6. La lista de espera queda **apagada** (`LISTA_ESPERA_ACTIVA = "0"`) hasta que la política de datos esté revisada
    por el abogado y el responsable esté definido. Para activarla, cambie la variable a `"1"` en `wrangler.jsonc`.
+
+## Piloto cerrado con clave
+
+Mientras `ACCESO` sea `"clave"` en `wrangler.jsonc`, **toda la web pide usuario y clave** (usuario: `piloto`).
+La clave es un secreto de Cloudflare que define la dueña del proyecto (no está en el código):
+
+```bash
+npx wrangler secret put CLAVE_PILOTO
+```
+
+Si la clave no está configurada, la web queda **cerrada** (falla segura). Para abrirla a todo el público, cambie
+`ACCESO` a `"publico"`, pero solo después de completar la lista de verificación.
 
 Antes de publicar, complete la **lista de verificación** de [SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md#9-lista-de-verificación-antes-de-publicar-el-piloto).

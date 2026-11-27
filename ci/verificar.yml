@@ -30,7 +30,7 @@ jobs:
         run: npm run build
       - name: Base de datos local para la lista de espera
         run: |
-          printf 'LISTA_ESPERA_ACTIVA=1\nENTORNO=local\n' > .dev.vars
+          printf 'LISTA_ESPERA_ACTIVA=1\nENTORNO=local\nACCESO=publico\n' > .dev.vars
           npx wrangler d1 migrations apply tramitia-lista-espera --local
       - run: npx playwright install --with-deps chromium
       - name: Prueba de privacidad de extremo a extremo

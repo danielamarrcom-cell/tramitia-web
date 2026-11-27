@@ -36,7 +36,7 @@ export function enviar(e: Evento, datos: Datos = {}): void {
     if (noRastrear()) return;
     const cuerpo = JSON.stringify({ e, ...datos });
     if (!navigator.sendBeacon?.('/api/evento', cuerpo)) {
-      void fetch('/api/evento', { method: 'POST', body: cuerpo, keepalive: true, credentials: 'omit' }).catch(() => {});
+      void fetch('/api/evento', { method: 'POST', body: cuerpo, keepalive: true, credentials: 'same-origin' }).catch(() => {});
     }
   } catch {
     /* la analítica nunca debe romper la página */
