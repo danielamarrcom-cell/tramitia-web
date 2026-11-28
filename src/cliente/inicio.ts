@@ -48,7 +48,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-ejemplo]').forEach((boton) =
 const enfocarCuadro = () => {
   if (location.hash === '#hablar') campo?.focus({ preventScroll: true });
 };
-enfocarCuadro();
+// Al llegar desde otra página, el navegador termina de ubicar #hablar después de cargar: se enfoca al final.
+if (document.readyState === 'complete') setTimeout(enfocarCuadro, 60);
+else window.addEventListener('load', () => setTimeout(enfocarCuadro, 60), { once: true });
 window.addEventListener('hashchange', enfocarCuadro);
 document.querySelectorAll<HTMLAnchorElement>('a[href$="#hablar"]').forEach((a) =>
   a.addEventListener('click', () => {
