@@ -23,6 +23,11 @@ fuentes:
     url: "https://superargo.supersalud.gov.co/2/formularioWeb/pqrd.php"
   - texto: "Supersalud: preguntas frecuentes"
     url: "https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes"
+claves:
+  - "Primero, el reclamo a la EPS."
+  - "Línea gratuita de la Supersalud: 01 8000 513 700."
+  - "Tenga a mano el radicado de su reclamo."
+  - "Si es urgente, puede presentar una tutela."
 relacionados:
   - "como-hacer-un-reclamo-a-la-eps"
   - "derechos-del-paciente-frente-a-la-eps"
@@ -66,3 +71,9 @@ Tramitia le hace estas preguntas y le deja el texto listo para **copiar y pegar*
 ## Si la situación es urgente
 
 La queja no reemplaza a la tutela. Si la vida o la salud del paciente están en riesgo y la EPS no responde, puede presentar una **tutela**, que no necesita abogado. Y si es una urgencia médica, vaya directamente al servicio de urgencias: allí no le pueden exigir autorización (Ley 1751 de 2015, artículo 14).
+
+## Errores comunes
+
+- **Ir a la Supersalud sin haber reclamado a la EPS.** Lo primero que le van a pedir es el radicado del reclamo.
+- **No confirmar los canales.** A veces están en mantenimiento: revise la página oficial antes de ir.
+- **Contar el caso sin fechas.** Diga cuándo reclamó y cuándo venció el plazo de respuesta.

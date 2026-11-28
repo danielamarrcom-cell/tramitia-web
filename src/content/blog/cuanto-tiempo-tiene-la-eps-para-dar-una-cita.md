@@ -21,6 +21,12 @@ fuentes:
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53131"
   - texto: "Ley 1751 de 2015, ley estatutaria de salud (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=60733"
+calculadora: "cita"
+claves:
+  - "Medicina general y odontología: máximo 3 días hábiles."
+  - "Especialista: la EPS no puede negarse a fijar la fecha."
+  - "Si necesita autorización: respuesta en máximo 5 días hábiles."
+  - "Puede pedir la cita por teléfono o internet."
 relacionados:
   - "derechos-del-paciente-frente-a-la-eps"
   - "como-hacer-un-reclamo-a-la-eps"
@@ -59,3 +65,9 @@ Las EPS deben tener **canales no presenciales** para pedir citas, como el teléf
 4. Si no hay respuesta, **acuda a la Supersalud**.
 
 Si quiere ver todos sus derechos en un solo lugar, lea la [guía de derechos del paciente frente a la EPS](/blog/derechos-del-paciente-frente-a-la-eps/).
+
+## Errores comunes
+
+- **No anotar el día en que pidió la cita.** El plazo corre desde ese momento.
+- **Colgar cuando le dicen que no hay agenda.** Pida que le asignen la fecha y anote el nombre de quien le atendió.
+- **Contar sábados o festivos.** Los días hábiles van de lunes a viernes, sin festivos. La calculadora de arriba ya los tiene en cuenta.

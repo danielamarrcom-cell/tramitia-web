@@ -17,6 +17,7 @@ faqs:
 fuentes:
   - texto: "Resolución 1552 de 2013, artículos 1 y 2 (Alcaldía de Bogotá, texto de la norma)"
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53131"
+calculadora: "cita"
 relacionados:
   - "cuanto-tiempo-tiene-la-eps-para-dar-una-cita"
   - "cita-con-especialista-la-eps-no-tiene-agenda"

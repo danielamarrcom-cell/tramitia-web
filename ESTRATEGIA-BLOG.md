@@ -48,6 +48,13 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | `fuentes` | Las fuentes oficiales leídas |
 | `tramite` | El trámite de Tramitia al que lleva (botón «Empezar») |
 | `relacionados` | 2 o 3 guías anteriores o del mismo día |
+| `claves` | 3 a 5 puntos clave («Lo que debe saber en 30 segundos») |
+| `calculadora` | `cita`, `autorizacion`, `medicamento` o `reclamo`: calculadora de plazo dentro de la guía |
+| Final del cuerpo | Sección «Errores comunes» (consejos prácticos, sin datos nuevos) |
+
+**Lo que cada guía suma para posicionar a Tramitia (plantilla, automático):** respuesta corta, puntos clave, calculadora de plazos (en el navegador), bloque «Resuélvalo con Tramitia» con el trámite, «Cómo hacemos esta guía» (confianza para Google), fuentes oficiales, «¿Le sirvió esta guía?» y compartir por WhatsApp (contadores anónimos `guia_util_si`, `guia_util_no`, `compartir`, `calculadora` con la página), barra de lectura e índice que marca la sección actual.
+
+**Portada del blog:** guía para empezar, buscador y filtros por tema (en el navegador: lo buscado no se envía), cuenta por tema, «Nuevo» en las guías de los últimos 3 días y mensaje cuando no hay resultados.
 
 **Datos estructurados de cada guía:** `BlogPosting` (titular, descripción, fechas, autor «Equipo Tramitia», editor con logo, palabra clave, sección, número de palabras, citas de las fuentes), `WebPage`, `BreadcrumbList` y `FAQPage`. El blog tiene `Blog`. Todas las páginas indexables tienen `WebPage`.
 

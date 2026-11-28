@@ -1,0 +1,41 @@
+---
+// Calculadora de plazos dentro de una guía del blog. Todo se calcula en el navegador (src/cliente/blog.ts):
+// la fecha que escribe la persona no se envía a ningún lado. Solo usa plazos registrados en FUENTES.md.
+import Icono from './Icono.astro';
+interface Props { tipo: 'cita' | 'autorizacion' | 'medicamento' | 'reclamo' }
+const { tipo } = Astro.props;
+const TEXTOS = {
+  cita: { titulo: 'Calcule hasta cuándo deben darle la cita', pregunta: '¿Qué día pidió la cita de medicina general?', norma: 'Plazo: máximo 3 días hábiles (Resolución 1552 de 2013, artículo 1).', hora: false, riesgo: false },
+  autorizacion: { titulo: 'Calcule hasta cuándo deben responder la autorización', pregunta: '¿Qué día se pidió la autorización de la cita con el especialista?', norma: 'Plazo: máximo 5 días hábiles (Resolución 1552 de 2013, artículo 1, parágrafo 1).', hora: false, riesgo: false },
+  medicamento: { titulo: 'Calcule hasta cuándo deben entregarle el medicamento', pregunta: '¿Qué día fue a reclamarlo?', norma: 'Plazo: máximo 48 horas desde que lo reclamó (Decreto-ley 019 de 2012, artículo 131).', hora: true, riesgo: false },
+  reclamo: { titulo: 'Calcule hasta cuándo deben responder su reclamo', pregunta: '¿Qué día radicó el reclamo?', norma: 'Plazo: 24, 48 o 72 horas corridas según el riesgo (Supersalud, Circular Externa 2023151000000010-5).', hora: true, riesgo: true },
+} as const;
+const t = TEXTOS[tipo];
+---
+<section class="calculadora solo-js" data-calculadora={tipo} aria-labelledby="calc-titulo">
+  <p class="calculadora__titulo" id="calc-titulo"><span class="calculadora__icono"><Icono nombre="calendario" /></span>{t.titulo}</p>
+  <div class="calculadora__campos">
+    <div class="campo">
+      <label for="calc-fecha">{t.pregunta}</label>
+      <input type="date" id="calc-fecha" data-calc-fecha />
+    </div>
+    {t.hora && (
+      <div class="campo">
+        <label for="calc-hora">¿A qué hora?</label>
+        <input type="time" id="calc-hora" value="08:00" data-calc-hora />
+      </div>
+    )}
+    {t.riesgo && (
+      <div class="campo">
+        <label for="calc-riesgo">Riesgo del caso</label>
+        <select id="calc-riesgo" data-calc-riesgo>
+          <option value="72">Simple: 72 horas</option>
+          <option value="48">Priorizado: 48 horas</option>
+          <option value="24">Vital: 24 horas</option>
+        </select>
+      </div>
+    )}
+  </div>
+  <p class="calculadora__resultado" data-calc-resultado aria-live="polite">Escriba la fecha y le decimos hasta cuándo tienen plazo.</p>
+  <p class="calculadora__nota"><Icono nombre="candado" /><span>El cálculo se hace en su celular: no se envía nada. {t.norma} Los días hábiles no cuentan sábados, domingos ni festivos de Colombia.</span></p>
+</section>

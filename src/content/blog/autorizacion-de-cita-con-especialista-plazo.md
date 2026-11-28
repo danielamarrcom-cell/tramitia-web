@@ -19,6 +19,7 @@ fuentes:
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53131"
   - texto: "Decreto-ley 019 de 2012, artículo 120 (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45322"
+calculadora: "autorizacion"
 relacionados:
   - "cita-con-especialista-la-eps-no-tiene-agenda"
   - "la-eps-no-autoriza-una-cirugia-que-hacer"

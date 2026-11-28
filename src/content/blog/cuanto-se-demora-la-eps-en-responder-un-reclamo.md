@@ -19,6 +19,7 @@ fuentes:
     url: "https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes"
   - texto: "Supersalud: Concepto 20231600001323481 de 2023"
     url: "https://normograma.supersalud.gov.co/compilacion/docs/concepto_supersalud_1323481_2023.htm"
+calculadora: "reclamo"
 relacionados:
   - "como-hacer-un-reclamo-a-la-eps"
   - "como-poner-una-queja-ante-la-supersalud"

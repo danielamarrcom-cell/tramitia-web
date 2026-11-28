@@ -23,6 +23,12 @@ fuentes:
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53191"
   - texto: "Defensoría del Pueblo: tutelas en salud de 2023 (medicamentos, 12,23 %)"
     url: "https://www.defensoria.gov.co/es/w/por-vulneraci%C3%B3n-del-derecho-a-la-salud-los-colombianos-presentaron-cerca-de-198.000-tutelas-durante-el-2023"
+calculadora: "medicamento"
+claves:
+  - "La EPS tiene máximo 48 horas para entregar lo pendiente."
+  - "Las 48 horas cuentan desde que fue a reclamarlo."
+  - "Si lo autoriza, se lo llevan a su casa o trabajo."
+  - "Pida que registren lo que no le entregaron."
 relacionados:
   - "derechos-del-paciente-frente-a-la-eps"
   - "como-hacer-un-reclamo-a-la-eps"
@@ -59,3 +65,10 @@ La farmacia debe **registrar la cantidad formulada y la entregada** (Resolución
 ## Si el medicamento es para su mamá o su papá
 
 Usted puede reclamar por su familiar. En Tramitia elija «Para otra persona» y la guía y el reclamo se ajustan. Si quiere conocer todos los plazos que la EPS debe cumplir, lea la [guía de derechos del paciente](/blog/derechos-del-paciente-frente-a-la-eps/).
+
+## Errores comunes
+
+- **Irse de la farmacia sin que registren lo pendiente.** Ese registro es su prueba.
+- **No decir que autoriza la entrega a domicilio.** Si no lo dice, le tocará volver.
+- **Esperar semanas sin reclamar.** Pasadas las 48 horas, ya puede hacer el reclamo.
+- **No decir que el medicamento no se puede suspender.** Eso hace el caso más urgente.

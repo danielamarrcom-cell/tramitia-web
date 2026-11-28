@@ -19,6 +19,7 @@ fuentes:
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45322"
   - texto: "Resolución 1604 de 2013 (Alcaldía de Bogotá, texto de la norma)"
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53191"
+calculadora: "medicamento"
 relacionados:
   - "eps-no-entrega-medicamentos-que-hacer"
   - "derechos-en-salud-del-adulto-mayor"

@@ -21,6 +21,12 @@ fuentes:
     url: "https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes"
   - texto: "Supersalud: Concepto 20231600001323481 de 2023 sobre los plazos de respuesta"
     url: "https://normograma.supersalud.gov.co/compilacion/docs/concepto_supersalud_1323481_2023.htm"
+calculadora: "reclamo"
+claves:
+  - "Preséntelo en la oficina, la página web (PQR) o la línea de la EPS."
+  - "Pida siempre el número de radicado."
+  - "Respuesta en 24, 48 o 72 horas corridas, según el riesgo."
+  - "No necesita abogado."
 relacionados:
   - "derechos-del-paciente-frente-a-la-eps"
   - "eps-no-entrega-medicamentos-que-hacer"
@@ -68,3 +74,10 @@ Tramitia le hace estas preguntas una por una y le arma el reclamo en PDF, listo 
 Si pasó el plazo y no hay respuesta, o la respuesta no resuelve, el siguiente paso es **la Superintendencia Nacional de Salud**. Lleve el número de radicado del reclamo: es lo primero que le van a pedir.
 
 Para ver la ruta completa, lea la [guía de derechos del paciente frente a la EPS](/blog/derechos-del-paciente-frente-a-la-eps/). Si su reclamo es por un medicamento, lea [qué hacer si la EPS no entrega medicamentos](/blog/eps-no-entrega-medicamentos-que-hacer/).
+
+## Errores comunes
+
+- **Reclamar solo por teléfono y sin radicado.** Pida siempre el número.
+- **Escribir mucho sin decir qué pide.** Termine con una petición concreta.
+- **No decir que es urgente.** El plazo de respuesta depende del riesgo.
+- **No adjuntar la orden médica o la fórmula.** Son la base del reclamo.

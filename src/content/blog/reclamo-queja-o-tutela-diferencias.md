@@ -22,6 +22,11 @@ fuentes:
     url: "https://www.supersalud.gov.co/es-co/atencion-ciudadano/contactenos"
   - texto: "Decreto 2591 de 1991, acción de tutela (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
+claves:
+  - "Reclamo: ante la EPS, es el primer paso."
+  - "Queja: ante la Supersalud, si la EPS no responde o no resuelve."
+  - "Tutela: ante un juez, si es urgente o nada funcionó."
+  - "Ninguno de los tres necesita abogado."
 relacionados:
   - "como-hacer-un-reclamo-a-la-eps"
   - "como-poner-una-queja-ante-la-supersalud"
@@ -56,3 +61,9 @@ La tutela se presenta ante un **juez** y protege derechos fundamentales, como la
 ## ¿Y si es una urgencia médica?
 
 Ninguno de los tres pasos reemplaza a urgencias. Si la vida o la salud de la persona están en peligro ahora mismo, **vaya directamente al servicio de urgencias**: allí no le pueden exigir autorización (Ley 1751 de 2015, artículo 14).
+
+## Errores comunes al elegir
+
+- **Esperar sin límite.** Si el plazo de respuesta ya pasó, suba al siguiente paso.
+- **Ir a la Supersalud sin el radicado del reclamo.** Es lo primero que le piden.
+- **Dejar una urgencia en manos de un trámite.** Si la vida está en riesgo, vaya a urgencias.

@@ -26,6 +26,10 @@ const blog = defineCollection({
     tramite: z.enum(['cita-medica', 'medicamentos', 'autorizaciones-y-cirugias', 'reclamo-eps', 'queja-supersalud', 'tutela']).optional(),
     faqs: z.array(z.object({ p: z.string(), r: z.string() })).min(3),
     fuentes: z.array(z.object({ texto: z.string(), url: z.url() })).min(1),
+    /** 3 a 5 puntos clave que se ven en una caja al inicio de la guía. */
+    claves: z.array(z.string()).max(5).default([]),
+    /** Calculadora de plazo dentro de la guía (se calcula en el navegador, no se envía nada). */
+    calculadora: z.enum(['cita', 'autorizacion', 'medicamento', 'reclamo']).optional(),
     /** Otras guías (slugs) con fecha igual o anterior. */
     relacionados: z.array(z.string()).default([]),
   }),

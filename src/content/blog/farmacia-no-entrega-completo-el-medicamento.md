@@ -19,6 +19,7 @@ fuentes:
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53191"
   - texto: "Decreto-ley 019 de 2012, artículo 131 (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45322"
+calculadora: "medicamento"
 relacionados:
   - "eps-no-entrega-medicamentos-que-hacer"
   - "medicamentos-a-domicilio-de-la-eps"

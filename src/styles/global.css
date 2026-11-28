@@ -128,6 +128,8 @@ a:hover { color: var(--azul-oscuro); text-decoration-thickness: 2px; }
 @media (min-width: 768px) { .contenedor { padding-left: 2.5rem; padding-right: 2.5rem; } }
 .texto { max-width: var(--ancho-texto); }
 .centrado { text-align: center; margin-left: auto; margin-right: auto; }
+/* Piezas que solo funcionan con JavaScript (buscador, filtros, calculadora): no se muestran sin él */
+html:not(.js) .solo-js { display: none !important; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ── Secciones: mucho aire ── */
@@ -225,7 +227,7 @@ button.chip:hover { border-color: var(--azul); color: var(--azul); box-shadow: v
 /* ── Formularios ── */
 label, .etiqueta { display: block; font-weight: 600; margin-bottom: 0.35rem; }
 .ayuda { color: var(--tinta-suave); margin: 0.2rem 0 0.7rem; }
-input[type='text'], input[type='email'], input[type='tel'], input[type='date'], textarea, select {
+input[type='text'], input[type='email'], input[type='tel'], input[type='date'], input[type='time'], input[type='search'], textarea, select {
   width: 100%; font: inherit; color: var(--tinta); background: #fff;
   border: 1.5px solid var(--borde); border-radius: 14px; padding: 0.75rem 1rem; min-height: 54px;
   transition: border-color var(--rapido), box-shadow var(--rapido), background-color var(--rapido);

@@ -158,11 +158,13 @@ const DOMINIO = 'tramitia.org';
 const EVENTOS = new Set([
   'vista', 'llegada', 'flujo_inicio', 'flujo_fin', 'pdf', 'imprimir', 'copiar', 'util_si', 'util_no', 'siguiente',
   'clasificar_ok', 'clasificar_no', 'lista_espera',
+  // Blog: guía útil o no, compartir y uso de la calculadora de plazos (solo el nombre y la página)
+  'guia_util_si', 'guia_util_no', 'compartir', 'calculadora',
 ]);
 const FLUJOS = new Set(['cita-medica', 'medicamentos', 'autorizaciones-y-cirugias', 'reclamo-eps', 'queja-supersalud', 'tutela']);
 const ORIGENES = new Set(['directo', 'interno', 'google', 'bing', 'whatsapp', 'facebook', 'instagram', 'x', 'otro']);
 const CATEGORIAS = new Set(['salud', 'pension', 'subsidios', 'documentos', 'servicios-publicos', 'bancos', 'impuestos', 'transito']);
-const RUTA = /^\/(?:|salud\/(?:[a-z-]{3,40}\/)?|(?:pension|subsidios|documentos|servicios-publicos|bancos|impuestos|transito)\/|tu-privacidad\/|familia\/|legal\/[a-z-]{3,40}\/)$/;
+const RUTA = /^\/(?:|salud\/(?:[a-z-]{3,40}\/)?|(?:pension|subsidios|documentos|servicios-publicos|bancos|impuestos|transito)\/|tu-privacidad\/|familia\/|legal\/[a-z-]{3,40}\/|blog\/(?:[a-z0-9-]{3,70}\/)?)$/;
 const CORREO = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 // v1: correo, nombre y ciudad. v2 (desde el 2026-11-28): además el celular opcional.
 const VERSIONES_AUTORIZACION = new Set(['lista-espera-v1-2026-11', 'lista-espera-v2-2026-11']);

@@ -15,7 +15,11 @@ export type Evento =
   | 'siguiente'
   | 'clasificar_ok'
   | 'clasificar_no'
-  | 'lista_espera';
+  | 'lista_espera'
+  | 'guia_util_si'
+  | 'guia_util_no'
+  | 'compartir'
+  | 'calculadora';
 
 interface Datos {
   /** Id del trámite (de la lista de trámites). */

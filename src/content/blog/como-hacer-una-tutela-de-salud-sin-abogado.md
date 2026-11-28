@@ -23,6 +23,11 @@ fuentes:
     url: "https://procesojudicial.ramajudicial.gov.co/TutelaEnLinea"
   - texto: "Defensoría del Pueblo: tutelas en salud de 2024 y 2025"
     url: "https://www.defensoria.gov.co/es/w/tutelas-para-invocar-la-protecci%C3%B3n-del-derecho-a-la-salud-tuvieron-un-aumento-cercano-al-18-en-el-pa%C3%ADs"
+claves:
+  - "No necesita abogado ni formalidades."
+  - "Se puede presentar en línea o, si es urgente, de forma verbal."
+  - "El juez decide dentro de los 10 días siguientes."
+  - "La EPS debe cumplir el fallo en máximo 48 horas."
 relacionados:
   - "derechos-del-paciente-frente-a-la-eps"
   - "como-poner-una-queja-ante-la-supersalud"
@@ -69,3 +74,10 @@ Incumplir el fallo de tutela es **desacato**, que se castiga con arresto hasta d
 ## Tramitia le ayuda a escribirla
 
 Tramitia le hace preguntas sencillas y arma la tutela en PDF, lista para presentar. Si la tutela es para su mamá o su papá y ellos no pueden presentarla, usted puede hacerlo como **agente oficioso** (artículo 10). Antes de la tutela, si no es urgente, conviene haber hecho el reclamo a la EPS y, si hace falta, [la queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/).
+
+## Errores comunes
+
+- **Creer que necesita abogado.** La tutela se presenta sin formalidades.
+- **Contar los hechos sin fechas.** Las fechas muestran cuánto ha esperado.
+- **No decir que actúa como agente oficioso** cuando la presenta por un familiar.
+- **Presentar dos tutelas por lo mismo.** En la tutela se declara bajo juramento que no hay otra por los mismos hechos.

@@ -28,6 +28,12 @@ fuentes:
     url: "https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes"
   - texto: "Decreto 2591 de 1991, acción de tutela (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
+claves:
+  - "Cita de medicina general: máximo 3 días hábiles."
+  - "Medicamento pendiente: máximo 48 horas, en su casa si lo autoriza."
+  - "Las autorizaciones las tramita la clínica, no usted."
+  - "En urgencias no le pueden pedir autorización."
+  - "Si no cumplen: reclamo, Supersalud y tutela, sin abogado."
 relacionados:
   - "cuanto-tiempo-tiene-la-eps-para-dar-una-cita"
   - "eps-no-entrega-medicamentos-que-hacer"
@@ -74,3 +80,10 @@ Hay una ruta con pasos claros. No tiene que saltar directo a la tutela, pero tam
 4. **Presente una tutela** si es urgente o si nada funcionó. No necesita abogado (Decreto 2591 de 1991, artículo 14).
 
 > Consejo: guarde todo por escrito. La fórmula, las órdenes médicas, los números de radicado y las fechas son su mejor prueba en cualquier paso de la ruta.
+
+## Errores comunes que le hacen perder tiempo
+
+- **No pedir el número de radicado.** Sin él es muy difícil probar que reclamó y desde cuándo corre el plazo.
+- **Aceptar «no hay agenda» sin más.** Pida que le fijen la fecha: la EPS no puede negarse.
+- **Ir de oficina en oficina por una autorización.** Ese trámite lo debe hacer la clínica con la EPS.
+- **Esperar en urgencias a que llegue una autorización.** En una urgencia no se requiere.

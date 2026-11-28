@@ -20,6 +20,11 @@ fuentes:
     url: "https://www.defensoria.gov.co/es/w/por-vulneraci%C3%B3n-del-derecho-a-la-salud-los-colombianos-presentaron-cerca-de-198.000-tutelas-durante-el-2023"
   - texto: "Defensoría del Pueblo: tutelas en salud de 2024 y 2025 (23 de abril de 2026)"
     url: "https://www.defensoria.gov.co/es/w/tutelas-para-invocar-la-protecci%C3%B3n-del-derecho-a-la-salud-tuvieron-un-aumento-cercano-al-18-en-el-pa%C3%ADs"
+claves:
+  - "Nueva EPS fue la más tutelada en 2023: 44.323 tutelas."
+  - "Por cada 10.000 afiliados, la más alta fue Savia Salud: 85."
+  - "Las tutelas en salud llegaron a cerca de 312.500 en 2025."
+  - "Los jueces conceden cerca del 74,3 %."
 relacionados:
   - "como-hacer-una-tutela-de-salud-sin-abogado"
   - "derechos-del-paciente-frente-a-la-eps"
@@ -81,3 +86,9 @@ Y los departamentos con más tutelas fueron Antioquia (18,79 %), Valle del Cauca
 No importa en qué puesto esté su EPS: si no le da lo que necesita, tiene derechos y una ruta para exigirlos. Puede [presentar una tutela sin abogado](/blog/como-hacer-una-tutela-de-salud-sin-abogado/) y, antes, hacer el reclamo a la EPS. Repase todos sus derechos en la [guía del paciente frente a la EPS](/blog/derechos-del-paciente-frente-a-la-eps/).
 
 > Datos tomados de los informes oficiales de la Defensoría del Pueblo. El ranking por EPS más reciente publicado es el de 2023; los de 2024 y 2025 se publicaron solo con totales nacionales. Actualizaremos esta guía cuando haya un ranking nuevo.
+
+## Cómo usar estos datos a su favor
+
+- **Los plazos son los mismos para todas las EPS.** Esté en la que esté, puede exigirlos.
+- **Su queja cuenta.** Las quejas radicadas ante la Supersalud entran en sus estadísticas de reclamos.
+- **Compare tasas, no solo totales,** si está pensando en su EPS frente a otras.

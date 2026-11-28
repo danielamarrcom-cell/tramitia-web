@@ -7,6 +7,7 @@ import Migas from '../../components/Migas.astro';
 import Icono from '../../components/Icono.astro';
 import Preguntas from '../../components/Preguntas.astro';
 import AvisoUrgencias from '../../components/AvisoUrgencias.astro';
+import CalculadoraPlazo from '../../components/CalculadoraPlazo.astro';
 import { guias, urlGuia, minutosLectura, fechaLegible, CATEGORIAS_BLOG, type Guia } from '../../lib/blog.ts';
 import { FLUJOS_SALUD } from '../../tramites/salud/index.ts';
 import '../../styles/blog.css';
@@ -52,6 +53,7 @@ const articulo = {
 };
 ---
 <Base titulo={d.tituloSeo} descripcion={d.descripcion} palabraClave={d.palabraClave} revisado={d.actualizado ?? d.publicado} jsonLd={articulo}>
+  <div class="progreso-lectura" aria-hidden="true" data-progreso-lectura></div>
   <section class="banda articulo-cabeza">
     <div class="contenedor">
       <nav class="miga" aria-label="Usted está en">
@@ -76,6 +78,15 @@ const articulo = {
         <p>{d.respuesta}</p>
       </aside>
 
+      {d.claves.length > 0 && (
+        <aside class="claves" aria-labelledby="titulo-claves">
+          <p class="claves__titulo" id="titulo-claves">Lo que debe saber en 30 segundos</p>
+          <ul>{d.claves.map((c) => <li><Icono nombre="check" /><span>{c}</span></li>)}</ul>
+        </aside>
+      )}
+
+      {d.calculadora && <CalculadoraPlazo tipo={d.calculadora} />}
+
       {indice.length > 2 && (
         <details class="indice indice--movil">
           <summary>En esta guía</summary>
@@ -87,23 +98,47 @@ const articulo = {
         <Content />
       </div>
 
-      {tramite && (
-        <div class="cta-tramite">
-          <span class="icono-tile icono-tile--marca"><Icono nombre="flecha" /></span>
-          <div>
-            <p class="cta-tramite__titulo">Hágalo ahora con Tramitia: {tramite.tituloCorto.toLowerCase()}</p>
-            <p>{tramite.resumen} Gratis, sin registrarse y lo que escribe se queda en su celular.</p>
-          </div>
-          <a class="boton" href={`/salud/${tramite.id}/`}>Empezar <Icono nombre="flecha" /></a>
+      <section class="resuelva" aria-labelledby="titulo-resuelva">
+        <div class="resuelva__texto">
+          <p class="antetitulo">Resuélvalo con Tramitia</p>
+          <h2 id="titulo-resuelva" class="resuelva__titulo">{tramite ? `${tramite.titulo}: le guiamos paso a paso` : 'Cuéntenos qué pasa y le decimos qué hacer'}</h2>
+          <ul class="resuelva__lista">
+            <li><Icono nombre="check" />Le decimos qué dice la norma y hasta cuándo debe esperar, con festivos incluidos.</li>
+            <li><Icono nombre="documento" />{tramite && ['reclamo-eps', 'tutela'].includes(tramite.id) ? 'Le preparamos el documento en PDF, listo para presentar.' : 'Si no le cumplen, le preparamos el reclamo o la tutela en PDF.'}</li>
+            <li><Icono nombre="candado" />Gratis, sin registrarse, y lo que escribe se queda en su celular.</li>
+          </ul>
         </div>
-      )}
+        <a class="boton boton--blanco" href={tramite ? `/salud/${tramite.id}/` : '/salud/#hablar'}>{tramite ? 'Empezar ahora' : 'Hablar con Tramitia'} <Icono nombre="flecha" /></a>
+      </section>
 
       <section class="fuentes" aria-labelledby="titulo-fuentes">
         <h2 id="titulo-fuentes">Fuentes oficiales</h2>
         <ol>
           {d.fuentes.map((f) => <li><a href={f.url} target="_blank" rel="noopener noreferrer" class="enlace-externo">{f.texto}<span class="sr"> (se abre en otra pestaña)</span></a></li>)}
         </ol>
+        <div class="como-hacemos">
+          <p class="como-hacemos__titulo"><Icono nombre="escudo" />Cómo hacemos esta guía</p>
+          <p>La escribe el equipo de Tramitia en palabras sencillas. Cada norma, plazo y cifra sale de una fuente oficial que leímos y enlazamos arriba, y llevamos un registro con la fecha en que verificamos cada dato. Publicada el {fechaLegible(d.publicado)}{d.actualizado ? `, actualizada el ${fechaLegible(d.actualizado)}` : ''}. ¿Encontró un error? Escríbanos a <a href="mailto:info@tramitia.org">info@tramitia.org</a> y lo corregimos.</p>
+        </div>
         <p class="aviso-informativo">Esta guía es informativa y no reemplaza la asesoría de un abogado ni de un profesional de la salud. Tramitia no es una entidad del Estado ni una EPS. Las normas pueden cambiar: confirme siempre en el canal oficial.</p>
+      </section>
+
+      <section class="compartir-util" aria-label="¿Le sirvió esta guía?">
+        <div class="util-guia solo-js" data-util-guia>
+          <p class="util-guia__titulo">¿Le sirvió esta guía?</p>
+          <div class="botones">
+            <button type="button" class="boton boton--secundario" data-util="si">Sí, me sirvió</button>
+            <button type="button" class="boton boton--secundario" data-util="no">No del todo</button>
+          </div>
+          <p class="util-guia__gracias" role="status" data-util-gracias></p>
+        </div>
+        <div class="compartir">
+          <p class="util-guia__titulo">¿Conoce a alguien con este problema?</p>
+          <div class="botones">
+            <a class="boton boton--whatsapp" href={`https://wa.me/?text=${encodeURIComponent(`${d.titulo} ${canonica}`)}`} target="_blank" rel="noopener noreferrer" data-compartir><Icono nombre="habla" />Compartir por WhatsApp</a>
+            <button type="button" class="boton boton--secundario solo-js" data-copiar-enlace data-url={canonica}>Copiar enlace</button>
+          </div>
+        </div>
       </section>
     </article>
 
@@ -148,4 +183,8 @@ const articulo = {
   )}
 
   <div class="contenedor"><AvisoUrgencias /></div>
+
+  <script>
+    import '../../cliente/blog.ts';
+  </script>
 </Base>

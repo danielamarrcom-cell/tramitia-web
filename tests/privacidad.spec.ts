@@ -204,3 +204,18 @@ test('blog: solo muestra guías publicadas, con sus datos estructurados', async 
   const tipos = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((e) => JSON.parse(e.textContent ?? '{}')['@type']));
   expect(tipos).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage', 'WebPage']));
 });
+
+test('blog: el buscador y la calculadora funcionan sin enviar lo escrito', async ({ page }) => {
+  const { revisar } = vigilar(page);
+  await page.goto('/blog/');
+  await page.locator('#buscar-guia').fill(`tutela ${TESTIGO}`);
+  await expect(page.locator('[data-vacio]')).toBeVisible();
+  await page.locator('#buscar-guia').fill('tutela');
+  await expect(page.locator('[data-guia]:visible').first()).toBeVisible();
+  await page.locator('[data-filtro="comparativas"]').click();
+  await expect(page.locator('[data-filtro="comparativas"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/blog/cuanto-tiempo-tiene-la-eps-para-dar-una-cita/');
+  await page.locator('[data-calc-fecha]').fill('2026-11-23');
+  await expect(page.locator('[data-calc-resultado]')).toContainText('jueves 26 de noviembre de 2026');
+  revisar();
+});

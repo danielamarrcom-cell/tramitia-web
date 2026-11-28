@@ -1,15 +1,22 @@
 ---
-// Blog de Tramitia: guías de salud con la EPS. Lista todas las guías con data-publica; el Worker quita las que
-// todavía no llegan a su fecha (hora de Colombia), así cada guía aparece sola el día que le toca.
+// Blog de Tramitia: guías de salud con la EPS.
+// Interactivo (src/cliente/blog.ts): buscador y filtros por tema que funcionan en el navegador (lo buscado no se envía).
+// Todas las guías llevan data-publica: el Worker quita las que todavía no llegan a su fecha (hora de Colombia).
 import Base from '../../layouts/Base.astro';
-import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import Migas from '../../components/Migas.astro';
 import Icono from '../../components/Icono.astro';
 import Preguntas from '../../components/Preguntas.astro';
 import { guias, urlGuia, fechaLegible, minutosLectura, CATEGORIAS_BLOG } from '../../lib/blog.ts';
+import '../../styles/heroe.css';
 import '../../styles/blog.css';
 
 const todas = await guias();
+const PILAR = 'derechos-del-paciente-frente-a-la-eps';
+const pilar = todas.find((g) => g.id === PILAR);
 const categorias = Object.entries(CATEGORIAS_BLOG) as [keyof typeof CATEGORIAS_BLOG, string][];
+const ICONO_CATEGORIA = { derechos: 'escudo', tramites: 'reclamo', tutela: 'balanza', comparativas: 'libro', familia: 'familia' } as const;
+const sinTildes = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Blog' }];
 const blog = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
@@ -20,59 +27,92 @@ const blog = {
   publisher: { '@id': 'https://tramitia.org/#organizacion' },
 };
 const preguntas = [
-  { p: '¿Quién escribe las guías de Tramitia?', r: 'El equipo de Tramitia. Cada dato de una norma o de un plazo sale de una fuente oficial que está enlazada al final de la guía, y la fecha de revisión aparece al inicio.' },
+  { p: '¿Quién escribe las guías de Tramitia?', r: 'El equipo de Tramitia. Cada dato de una norma o de un plazo sale de una fuente oficial que está enlazada al final de la guía, y la fecha de publicación aparece al inicio.' },
   { p: '¿Las guías reemplazan a un abogado?', r: 'No. Son guías informativas en palabras sencillas para que usted sepa qué hacer y a dónde ir. Tramitia no es una entidad del Estado ni una EPS, y no presta asesoría jurídica ni médica.' },
   { p: '¿Cada cuánto publican guías nuevas?', r: 'Publicamos una guía nueva cada día sobre los trámites de salud que más dudas generan: citas, medicamentos, autorizaciones, reclamos, quejas ante la Supersalud y tutelas.' },
+  { p: '¿Lo que busco en el blog se guarda?', r: 'No. El buscador funciona en su celular o computador: lo que escribe no se envía a ningún lado.' },
 ];
 ---
 <Base titulo="Blog de salud: guías para resolver problemas con la EPS" descripcion="Guías sencillas para resolver problemas con la EPS: citas, medicamentos, autorizaciones, reclamos, quejas ante la Supersalud y tutelas, con fuentes oficiales." palabraClave="guías de salud EPS" jsonLd={blog}>
-  <CabeceraPagina titulo="Blog de salud: guías para resolver problemas con la EPS" bajada="Respuestas claras a las preguntas más comunes sobre citas, medicamentos, autorizaciones, reclamos, quejas y tutelas. Cada dato con su fuente oficial." miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog' }]}>
-    <nav class="filtros" aria-label="Temas del blog">
-      {categorias.map(([id, nombre]) => <a class="chip" href={`#${id}`}>{nombre}</a>)}
-    </nav>
-  </CabeceraPagina>
+  <section class="banda blog-heroe" aria-labelledby="titulo-blog" data-luz-zona>
+    <div class="heroe__fondo" aria-hidden="true" data-luz><span class="heroe__puntos"></span><span class="heroe__brillo"></span></div>
+    <div class="contenedor blog-heroe__contenido">
+      <nav class="miga" aria-label="Usted está en">
+        <ol>{miga.map((m) => (m.href ? <li><a href={m.href}>{m.texto}</a></li> : <li aria-current="page">{m.texto}</li>))}</ol>
+      </nav>
+      <span class="insignia entrada"><Icono nombre="libro" />Una guía nueva cada día</span>
+      <h1 id="titulo-blog" class="entrada entrada--2">Blog de salud: guías para resolver <span class="resaltado">problemas con la EPS</span></h1>
+      <p class="heroe__lead entrada entrada--3">Respuestas claras a las preguntas más comunes sobre citas, medicamentos, autorizaciones, reclamos, quejas y tutelas. Cada dato con su fuente oficial.</p>
 
-  <section class="seccion seccion--compacta" aria-labelledby="titulo-recientes">
+      <div class="blog-buscador solo-js entrada entrada--4">
+        <label for="buscar-guia" class="sr">Buscar una guía</label>
+        <span class="blog-buscador__icono" aria-hidden="true"><Icono nombre="buscar" /></span>
+        <input type="search" id="buscar-guia" autocomplete="off" placeholder="Busque: tutela, medicamentos, cita…" />
+      </div>
+      <p class="blog-buscador__nota solo-js"><Icono nombre="candado" />Lo que busca no sale de su celular.</p>
+    </div>
+  </section>
+  <Migas items={miga} />
+
+  {pilar && (
+    <section class="seccion seccion--compacta" aria-labelledby="titulo-empiece" data-publica={pilar.data.publicado}>
+      <div class="contenedor">
+        <a class="guia-pilar" href={urlGuia(pilar)}>
+          <span class="guia-pilar__etiqueta"><Icono nombre="chispa" />Empiece aquí</span>
+          <h2 id="titulo-empiece" class="guia-pilar__titulo">{pilar.data.titulo}</h2>
+          <p class="guia-pilar__texto">{pilar.data.respuesta}</p>
+          <span class="tarjeta__accion">Leer la guía completa <Icono nombre="flecha" /></span>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <section class="seccion seccion--compacta" aria-labelledby="titulo-todas">
     <div class="contenedor">
-      <h2 id="titulo-recientes" class="titulo-bloque">Guías recientes</h2>
-      <ul class="tarjetas guias-lista guias-lista--recientes">
+      <div class="blog-barra">
+        <h2 id="titulo-todas" class="titulo-bloque">Todas las guías <span class="blog-barra__cuenta solo-js" data-resultado aria-live="polite"></span></h2>
+        <div class="filtros solo-js" role="group" aria-label="Filtrar por tema">
+          <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas <span class="filtro__n" data-cuenta></span></button>
+          {categorias.map(([id, nombre]) => (
+            <button type="button" class="filtro" data-filtro={id} aria-pressed="false"><Icono nombre={ICONO_CATEGORIA[id]} />{nombre} <span class="filtro__n" data-cuenta></span></button>
+          ))}
+        </div>
+      </div>
+
+      <ul class="tarjetas guias-lista" data-guias>
         {todas.map((g) => (
-          <li data-publica={g.data.publicado}>
+          <li data-publica={g.data.publicado} data-guia data-fecha={g.data.publicado} data-categoria={g.data.categoria}
+            data-buscar={sinTildes(`${g.data.titulo} ${g.data.descripcion} ${g.data.palabraClave} ${CATEGORIAS_BLOG[g.data.categoria]}`)}>
             <a class="tarjeta tarjeta-guia" href={urlGuia(g)}>
-              <span class="etiqueta-cat">{CATEGORIAS_BLOG[g.data.categoria]}</span>
+              <span class="tarjeta-guia__cabeza">
+                <span class="etiqueta-cat"><Icono nombre={ICONO_CATEGORIA[g.data.categoria]} />{CATEGORIAS_BLOG[g.data.categoria]}</span>
+                <span class="etiqueta-nuevo" data-nuevo hidden>Nuevo</span>
+              </span>
               <h3 class="tarjeta__titulo">{g.data.titulo}</h3>
               <span class="tarjeta__texto">{g.data.descripcion}</span>
-              <span class="tarjeta-guia__meta"><time datetime={g.data.publicado}>{fechaLegible(g.data.publicado)}</time> · {minutosLectura(g.body)} min</span>
+              <span class="tarjeta-guia__pie">
+                <span class="tarjeta-guia__meta"><time datetime={g.data.publicado}>{fechaLegible(g.data.publicado)}</time> · {minutosLectura(g.body)} min</span>
+                <span class="tarjeta-guia__flecha" aria-hidden="true"><Icono nombre="flecha" /></span>
+              </span>
             </a>
           </li>
         ))}
       </ul>
+
+      <div class="blog-vacio" data-vacio hidden>
+        <p class="blog-vacio__titulo">No encontramos guías con esa búsqueda</p>
+        <p>Pruebe con otra palabra, o cuéntele a Tramitia qué le pasa y le decimos qué hacer.</p>
+        <div class="botones">
+          <button type="button" class="boton boton--secundario" data-limpiar>Ver todas las guías</button>
+          <a class="boton" href="/salud/#hablar">Hablar con Tramitia <Icono nombre="flecha" /></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  {categorias.map(([id, nombre], i) => {
-    const deCategoria = todas.filter((g) => g.data.categoria === id);
-    // El tema aparece el día de su primera guía (el Worker quita la sección antes de esa fecha)
-    const primera = deCategoria.map((g) => g.data.publicado).sort()[0];
-    return deCategoria.length > 0 && (
-      <section class:list={['seccion', 'seccion--compacta', { 'seccion--suave': i % 2 === 0 }]} id={id} aria-labelledby={`titulo-${id}`} data-publica={primera}>
-        <div class="contenedor">
-          <h2 id={`titulo-${id}`} class="titulo-bloque">{nombre}</h2>
-          <ul class="guias-filas">
-            {deCategoria.map((g) => (
-              <li data-publica={g.data.publicado}>
-                <a href={urlGuia(g)}>
-                  <span class="guias-filas__titulo">{g.data.titulo}</span>
-                  <span class="guias-filas__fecha"><time datetime={g.data.publicado}>{fechaLegible(g.data.publicado)}</time></span>
-                  <Icono nombre="flecha" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    );
-  })}
+  <Preguntas titulo="Sobre el" resaltado="blog de Tramitia" preguntas={preguntas} suave />
 
-  <Preguntas titulo="Sobre el" resaltado="blog de Tramitia" preguntas={preguntas} />
+  <script>
+    import '../../cliente/blog.ts';
+  </script>
 </Base>
