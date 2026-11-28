@@ -57,3 +57,4 @@ document.querySelectorAll<HTMLAnchorElement>('a[href$="#hablar"]').forEach((a) =
     if (a.pathname === location.pathname) setTimeout(() => campo?.focus({ preventScroll: true }), 0);
   }),
 );
+

@@ -5,11 +5,8 @@ import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { CATEGORIAS } from '../tramites/categorias.ts';
 const ruta = Astro.url.pathname;
-const enlaces = [
-  { href: '/#como-funciona', texto: 'Cómo funciona' },
-  { href: '/tu-privacidad/', texto: 'Su privacidad' },
-  { href: '/familia/', texto: 'Para familias' },
-];
+// «Su privacidad» y «Para familias» viven en el pie de página para que el encabezado sea más sencillo.
+const enlaces = [{ href: '/#como-funciona', texto: 'Cómo funciona' }];
 const enCategoria = CATEGORIAS.some((c) => ruta.startsWith(`/${c.id}/`));
 const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWith(href));
 // «Hablar con Tramitia» lleva al cuadro para escribir: el de salud dentro de /salud/, el del inicio en el resto.
@@ -83,10 +80,10 @@ const tamanos = [
     border-bottom: 1px solid var(--borde-suave);
     transition: box-shadow var(--medio), background-color var(--medio);
   }
-  .encabezado:global(.encabezado--desplazado), .encabezado:global(.encabezado--abierto) { background: rgb(255 255 255 / 0.95); box-shadow: 0 8px 24px -16px rgb(30 41 59 / 0.25); }
+  .encabezado:global(.encabezado--desplazado), .encabezado:global(.encabezado--abierto) { background: #fff; box-shadow: 0 8px 24px -16px rgb(30 41 59 / 0.25); }
   .encabezado__fila { position: relative; display: flex; align-items: center; gap: 1rem; min-height: var(--alto-encabezado); }
   .encabezado__logo { display: inline-flex; align-items: center; min-height: 48px; margin-right: auto; text-decoration: none; }
-  .encabezado__logo :global(.logo) { height: 38px; width: auto; }
+  .encabezado__logo :global(.logo) { height: 40px; width: auto; }
   .encabezado__acciones { display: flex; align-items: center; gap: 0.6rem; }
 
   /* Enlaces: gris tranquilo, se oscurecen al pasar el cursor */
@@ -159,7 +156,7 @@ const tamanos = [
 
   @keyframes bajar { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
 
-  @media (min-width: 1180px) {
+  @media (min-width: 960px) {
     /* El panel se centra en el encabezado (no en el botón) para que nunca se salga de la pantalla */
     .desplegable:not(.letra) { position: static; }
     .desplegable__panel {
@@ -171,7 +168,7 @@ const tamanos = [
   }
 
   /* Celular y tableta: menú con la palabra «Menú» (más claro que un ícono solo) */
-  @media (max-width: 1179px) {
+  @media (max-width: 959px) {
     .navegacion {
       position: absolute; left: 0; right: 0; top: 100%; display: none; padding: 0.5rem 1.25rem 1.4rem;
       background: #fff; border-bottom: 1px solid var(--borde-suave); box-shadow: 0 24px 40px -24px rgb(30 41 59 / 0.35);

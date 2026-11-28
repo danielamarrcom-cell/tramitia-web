@@ -121,3 +121,49 @@ document.querySelectorAll<HTMLButtonElement>('[data-desplegable]').forEach((boto
     }
   });
 });
+
+// Luces que siguen al cursor (hero y pie de página). La zona [data-luz-zona] recibe --x y --y; la capa [data-luz]
+// se mueve sola despacio cuando no hay cursor. Solo con mouse y si no se pidió reducir el movimiento.
+// Es solo decoración: no se guarda ni se envía nada.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll<HTMLElement>('[data-luz-zona]').forEach((zona) => {
+    const capa = zona.querySelector<HTMLElement>('[data-luz]');
+    if (!capa) return;
+    let x = 50;
+    let y = 30;
+    let destinoX = 50;
+    let destinoY = 30;
+    let cuadro = 0;
+    const fijar = () => {
+      zona.style.setProperty('--x', `${x.toFixed(2)}%`);
+      zona.style.setProperty('--y', `${y.toFixed(2)}%`);
+    };
+    const pintar = () => {
+      x += (destinoX - x) * 0.1;
+      y += (destinoY - y) * 0.1;
+      fijar();
+      cuadro = Math.abs(destinoX - x) + Math.abs(destinoY - y) > 0.1 ? requestAnimationFrame(pintar) : 0;
+    };
+    zona.addEventListener('pointermove', (e) => {
+      const r = zona.getBoundingClientRect();
+      destinoX = ((e.clientX - r.left) / r.width) * 100;
+      destinoY = ((e.clientY - r.top) / r.height) * 100;
+      if (!zona.classList.contains('luz-activa')) {
+        // Arranca desde donde iba la luz que se movía sola, sin saltos
+        const actual = getComputedStyle(capa);
+        x = parseFloat(actual.getPropertyValue('--x')) || 50;
+        y = parseFloat(actual.getPropertyValue('--y')) || 30;
+        fijar();
+        zona.classList.add('luz-activa');
+      }
+      if (!cuadro) cuadro = requestAnimationFrame(pintar);
+    });
+    zona.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(cuadro);
+      cuadro = 0;
+      zona.classList.remove('luz-activa');
+      zona.style.removeProperty('--x');
+      zona.style.removeProperty('--y');
+    });
+  });
+}

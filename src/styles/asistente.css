@@ -33,15 +33,48 @@
 .error-campo { margin: 0.8rem 0 0; padding: 0.7rem 1rem; border-radius: 12px; background: var(--alerta-claro); border: 1px solid #f2caca; color: var(--alerta); font-weight: 600; }
 .aviso-asistente { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
 .aviso-asistente p { margin: 0; }
-.fuente { display: block; margin-top: 0.25rem; font-size: 0.85rem; color: var(--tinta-suave); }
-.lista-resultado { padding-left: 1.4rem; }
-.lista-resultado li { margin-bottom: 0.8rem; }
-.enlace-externo { font-weight: 600; }
-.enlace-externo::after { content: ' ↗'; }
+/* Norma de donde sale cada punto: etiqueta pequeña con un libro */
+.fuente {
+  display: flex; width: fit-content; max-width: 100%; align-items: flex-start; gap: 0.45rem; margin-top: 0.65rem; padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+  border-radius: 10px; background: var(--fondo-suave); border: 1px solid var(--borde-suave); font-size: 0.8rem; line-height: 1.45; color: var(--tinta-suave);
+}
+.fuente::before { content: ''; flex: none; width: 0.95rem; height: 0.95rem; margin-top: 0.12rem; background: var(--azul); -webkit-mask: var(--i-libro) center / contain no-repeat; mask: var(--i-libro) center / contain no-repeat; }
+.caja .fuente { background: rgb(255 255 255 / 0.75); }
+
+/* Listas de información (guía y resultados): cada punto es una tarjeta con su ícono o su número */
+.lista-resultado { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; counter-reset: punto; }
+.lista-resultado > li {
+  position: relative; margin: 0; padding: 1rem 1.25rem 1.05rem 3.7rem;
+  background: #fff; border: 1px solid var(--borde-suave); border-radius: var(--radio);
+  box-shadow: 0 1px 2px rgb(30 41 59 / 0.04);
+  transition: border-color var(--rapido), box-shadow var(--medio) var(--curva), transform var(--medio) var(--curva);
+}
+.lista-resultado > li:hover { border-color: var(--borde-marca); box-shadow: var(--sombra); }
+.lista-resultado > li::before {
+  content: ''; position: absolute; left: 1rem; top: 1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  display: grid; place-items: center; background: rgb(35 163 216 / 0.12);
+}
+ul.lista-resultado > li::after {
+  content: ''; position: absolute; left: calc(1rem + 0.4rem); top: calc(1rem + 0.4rem); width: 1rem; height: 1rem;
+  background: var(--azul); -webkit-mask: var(--i-check) center / contain no-repeat; mask: var(--i-check) center / contain no-repeat;
+}
+ol.lista-resultado > li { counter-increment: punto; }
+ol.lista-resultado > li::before { content: counter(punto); background: var(--degradado-boton); color: #fff; font-size: 0.85rem; font-weight: 700; }
+.caja--urgente ul.lista-resultado > li::after { background: var(--alerta); }
+.caja--urgente .lista-resultado > li::before { background: #fde1de; }
+.caja .lista-resultado > li { box-shadow: none; }
+@media (max-width: 560px) { .lista-resultado > li { padding-left: 3.3rem; } .lista-resultado > li::before { left: 0.8rem; } ul.lista-resultado > li::after { left: calc(0.8rem + 0.4rem); } }
+
+/* Enlaces a sitios oficiales: con una flecha que indica que se abren afuera */
+.enlace-externo { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; }
+.enlace-externo::after { content: ''; width: 0.85em; height: 0.85em; background: currentColor; -webkit-mask: var(--i-externo) center / contain no-repeat; mask: var(--i-externo) center / contain no-repeat; transition: transform var(--rapido) var(--curva); }
+.enlace-externo:hover::after { transform: translate(2px, -2px); }
 .resultado > h2 { margin-bottom: 0.4rem; }
-.seccion-resultado h3, .siguientes h3, .util h3, .resultado > h3 { margin-top: 1.9rem; }
+.seccion-resultado h3, .siguientes h3, .util h3, .resultado > h3 { margin-top: 2.2rem; }
+.seccion-resultado > h3, .guia__bloque > h3 { display: flex; align-items: center; gap: 0.6rem; }
+.seccion-resultado > h3::before, .guia__bloque > h3::before { content: ''; width: 4px; height: 1.1em; border-radius: 4px; background: var(--degradado-marca); flex: none; }
 .resultado__intro { font-size: 1.08rem; color: var(--tinta-suave); }
-.plazo { background: var(--aviso-claro); border-color: #f0dca6; }
+.plazo .campo { margin: 0.8rem 0 0.4rem; }
 .plazo .plazo__resultado { font-weight: 600; font-size: 1.15rem; margin: 0.4rem 0; color: var(--tinta); }
 .siguiente { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 1rem 1.1rem; margin-bottom: 0.8rem; border-radius: var(--radio); background: var(--fondo-suave); border: 1px solid var(--borde-suave); }
 .siguiente p { margin: 0; flex: 1 1 14rem; }
@@ -72,8 +105,22 @@
 .heroe__lead, .lead { font-size: 1.15rem; max-width: var(--ancho-texto); color: var(--tinta-suave); }
 .promesa { display: inline-flex; gap: 0.5rem; align-items: flex-start; margin: 0.6rem 0 0; padding: 0.6rem 1.1rem; border-radius: 999px; background: #fff; border: 1px solid var(--borde-suave); box-shadow: var(--sombra); font-size: 0.9rem; }
 .promesa svg { width: 1.25em; height: 1.25em; flex: none; color: var(--verde); margin-top: 0.15em; }
-.guia { max-width: var(--ancho-texto); }
+/* «Lo que debe saber»: cabeza centrada y cada sección como un bloque con sus tarjetas */
+.guia { max-width: 60rem; margin: 4.5rem auto 1rem; }
+.guia__cabeza { max-width: 40rem; margin: 0 auto 2rem; text-align: center; }
+.guia__cabeza h2 { margin: 0; }
+.guia__cabeza .lead { margin: 0.9rem auto 0; font-size: 1.05rem; }
+.guia__bloques { display: grid; gap: 2rem; }
+.guia__bloque { padding: 1.6rem; border-radius: var(--radio-grande); background: var(--fondo-suave); border: 1px solid var(--borde-suave); }
+@media (min-width: 768px) { .guia__bloque { padding: 2rem 2.2rem; } }
+.guia__bloque > h3 { margin: 0; }
+.sello {
+  display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 0.5rem; margin: 1.6rem auto 0; padding: 0.5rem 1rem;
+  border-radius: 999px; background: #fff; border: 1px solid var(--borde-suave); box-shadow: var(--sombra); font-size: 0.86rem; color: var(--tinta-suave); text-align: center;
+}
+.sello svg { width: 1.05em; height: 1.05em; flex: none; color: var(--verde); }
 .revisado { color: var(--tinta-suave); font-size: 0.9rem; }
+.revisado--cierre { margin-top: 2.5rem; }
 
 /* Formulario en tarjeta (lista de espera) */
 .buscador {

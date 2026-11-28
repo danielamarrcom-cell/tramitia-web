@@ -1,7 +1,9 @@
 ---
-// Logo oficial de Tramitia (versión horizontal del manual de marca).
-interface Props { alto?: number }
-const { alto = 42 } = Astro.props;
-const ancho = Math.round((465 / 154) * alto);
+// Logo oficial de Tramitia (versión horizontal). Desde 2026-11-27 la palabra «tramitia» va 1,5 veces más grande
+// que en la versión de Canva, tomada del archivo de marca en alta resolución.
+// «blanco»: logo completo en blanco (corazón y palabra), para fondos oscuros (pie de página).
+interface Props { alto?: number; blanco?: boolean }
+const { alto = 42, blanco = false } = Astro.props;
+const ancho = Math.round((615 / 154) * alto);
 ---
-<img class="logo" src="/marca/tramitia-horizontal.png" width={ancho} height={alto} alt="Tramitia" decoding="async" />
+<img class="logo" src={blanco ? '/marca/tramitia-horizontal-blanco.png' : '/marca/tramitia-horizontal.png'} width={ancho} height={alto} alt="Tramitia" decoding="async" />

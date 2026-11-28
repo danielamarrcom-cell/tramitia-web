@@ -30,14 +30,20 @@ const { flujo } = Astro.props as { flujo: Flujo };
     <Escalera actual={flujo.escalon} />
 
     <section class="guia" aria-labelledby="titulo-guia">
-      <h2 id="titulo-guia">Lo que debe saber</h2>
-      {flujo.guia.map((s) => (
-        <>
-          <h3>{s.titulo}</h3>
-          <Lista items={s.items} numerada={s.numerada} />
-        </>
-      ))}
-      <p class="revisado">Información revisada el 26 de noviembre de 2026 con fuentes oficiales. Las normas pueden cambiar: confirme en el canal oficial.</p>
+      <div class="guia__cabeza">
+        <p class="antetitulo">Guía rápida</p>
+        <h2 id="titulo-guia">Lo que debe saber</h2>
+        <p class="lead">Lo más importante de este trámite, con la norma de donde sale cada punto.</p>
+      </div>
+      <div class="guia__bloques">
+        {flujo.guia.map((s) => (
+          <div class="guia__bloque">
+            <h3>{s.titulo}</h3>
+            <Lista items={s.items} numerada={s.numerada} />
+          </div>
+        ))}
+      </div>
+      <p class="sello"><Icono nombre="check" />Información revisada el 26 de noviembre de 2026 con fuentes oficiales. Las normas pueden cambiar: confirme en el canal oficial.</p>
     </section>
 
     <AvisoUrgencias />

@@ -1,52 +1,163 @@
 ---
-// Pie al estilo de Lovable: fondo gris muy claro, columnas sencillas y enlaces sin subrayado.
+// Pie de página: fondo azul noche de la marca con luces azul y verde que siguen al cursor,
+// invitación a «Hablar con Tramitia», columnas de enlaces sin subrayado (se iluminan al pasar el cursor)
+// y la palabra «tramitia» en grande con el degradado de la marca.
+// Colores sobre el fondo oscuro: blanco 16,7:1; enlaces #C6D3DF 11:1; azul y verde de la marca ≥ 4,9:1.
 import Logo from './Logo.astro';
+import Icono from './Icono.astro';
 import { FLUJOS_SALUD } from '../tramites/salud/index.ts';
 import { CATEGORIAS } from '../tramites/categorias.ts';
 const anio = new Date().getFullYear();
+const ruta = Astro.url.pathname;
+const hablar = ruta.startsWith('/salud/') ? '/salud/#hablar' : '/#hablar';
 const columnas = [
-  { titulo: 'Trámites', enlaces: CATEGORIAS.map((c) => [c.nombre, `/${c.id}/`, c.estado === 'activo' ? '' : 'pronto']) },
+  { titulo: 'Trámites', enlaces: CATEGORIAS.map((c) => [c.nombre, `/${c.id}/`, c.estado === 'activo' ? '' : 'Pronto']) },
   { titulo: 'Salud', enlaces: FLUJOS_SALUD.map((f) => [f.tituloCorto, `/salud/${f.id}/`, '']) },
   { titulo: 'Tramitia', enlaces: [['Cómo funciona', '/#como-funciona', ''], ['Para familias', '/familia/', ''], ['Su privacidad', '/tu-privacidad/', ''], ['Política de tratamiento de datos', '/legal/politica-de-datos/', ''], ['Términos de uso', '/legal/terminos/', '']] },
 ];
+const garantias = [
+  { icono: 'candado', texto: 'Lo que escribe se queda en su celular' },
+  { icono: 'libro', texto: 'Con fuentes oficiales' },
+  { icono: 'escudo', texto: 'Gratis y sin registrarse' },
+] as const;
 ---
-<footer class="pie">
-  <div class="contenedor pie__rejilla">
-    <div class="pie__marca">
-      <Logo alto={36} />
-      <p class="pie__lema">Sus trámites en Colombia, a un clic. Gratis y sin registrarse.</p>
-      <a class="pie__correo" href="mailto:info@tramitia.org">info@tramitia.org</a>
+<footer class="pie" data-luz-zona>
+  <div class="pie__fondo" aria-hidden="true" data-luz></div>
+  <div class="contenedor pie__contenido">
+    <div class="pie__cta">
+      <div>
+        <p class="pie__cta-titulo">¿Tiene un trámite pendiente?</p>
+        <p class="pie__cta-texto">Cuéntenos qué le pasa con sus propias palabras. Le mostramos el camino y le preparamos el documento.</p>
+      </div>
+      <a class="boton boton--blanco pie__cta-boton" href={hablar}><Icono nombre="habla" />Hablar con Tramitia <Icono nombre="flecha" /></a>
     </div>
-    {columnas.map((c) => (
-      <nav aria-label={c.titulo}>
-        <p class="pie__titulo">{c.titulo}</p>
-        <ul>{c.enlaces.map(([texto, href, nota]) => <li><a href={href}>{texto}{nota && <span class="pie__nota">{nota}</span>}</a></li>)}</ul>
-      </nav>
-    ))}
-  </div>
-  <div class="contenedor pie__legal">
-    <p>Tramitia es una plataforma independiente. No es una entidad del Estado, no es una EPS ni un prestador de salud, y no presta asesoría jurídica ni médica. Siempre revise la información en los canales oficiales. Si su vida está en riesgo, vaya a urgencias.</p>
-    <p>© {anio} Tramitia · Hecho en Colombia · Piloto</p>
+
+    <div class="pie__rejilla">
+      <div class="pie__marca">
+        <a href="/" class="pie__logo" aria-label="Tramitia, ir al inicio"><Logo alto={40} blanco /></a>
+        <p class="pie__lema">Sus trámites en Colombia, a un clic. Para usted o para su familia.</p>
+        <a class="pie__correo" href="mailto:info@tramitia.org"><Icono nombre="correo" />info@tramitia.org</a>
+        <ul class="pie__garantias">
+          {garantias.map((g) => <li><Icono nombre={g.icono} />{g.texto}</li>)}
+        </ul>
+      </div>
+      {columnas.map((c) => (
+        <nav aria-label={c.titulo}>
+          <p class="pie__titulo">{c.titulo}</p>
+          <ul class="pie__enlaces">
+            {c.enlaces.map(([texto, href, nota]) => (
+              <li><a href={href}><Icono nombre="flecha" class="pie__flecha" /><span>{texto}</span>{nota && <span class="pie__nota">{nota}</span>}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="pie__palabra" aria-hidden="true"></div>
+
+    <div class="pie__legal">
+      <p>Tramitia es una plataforma independiente. No es una entidad del Estado, no es una EPS ni un prestador de salud, y no presta asesoría jurídica ni médica. Siempre revise la información en los canales oficiales. Si su vida está en riesgo, vaya a urgencias.</p>
+      <div class="pie__final">
+        <p>© {anio} Tramitia · Hecho en Colombia · Piloto</p>
+        <a class="pie__arriba" href="#contenido">Volver arriba <span class="pie__arriba-icono"><Icono nombre="arriba" /></span></a>
+      </div>
+    </div>
   </div>
 </footer>
 <style>
-  .pie { margin-top: 5rem; padding: 4rem 0 2.5rem; background: var(--fondo-suave); border-top: 1px solid var(--borde-suave); }
-  .pie__rejilla { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
-  @media (min-width: 900px) { .pie__rejilla { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+  .pie {
+    position: relative; overflow: hidden; margin-top: 5rem; padding: 3.5rem 0 2.2rem;
+    background: #0e1f2e; color: #c6d3df; border-radius: 2rem 2rem 0 0;
+  }
+  @media (min-width: 768px) { .pie { padding-top: 4.5rem; border-radius: 2.5rem 2.5rem 0 0; } }
+  /* Luces de la marca: siguen al cursor (pagina.ts) o se mueven solas despacio */
+  .pie__fondo {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(36rem circle at var(--x) var(--y), rgb(35 163 216 / 0.2), transparent 60%),
+      radial-gradient(30rem circle at calc(100% - var(--x)) calc(100% - var(--y)), rgb(79 203 180 / 0.16), transparent 60%),
+      radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.6px) 0 0 / 26px 26px;
+  }
+  .pie__contenido { position: relative; z-index: 1; }
+
+  /* Invitación */
+  .pie__cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem;
+    padding: 1.8rem; border-radius: var(--radio-grande);
+    background: linear-gradient(120deg, rgb(35 163 216 / 0.22), rgb(79 203 180 / 0.16)); border: 1px solid rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transition: border-color var(--medio), transform var(--medio) var(--curva);
+  }
+  .pie__cta:hover { border-color: rgb(255 255 255 / 0.22); }
+  @media (min-width: 768px) { .pie__cta { padding: 2.2rem 2.6rem; } }
+  .pie__cta-titulo { margin: 0 0 0.3rem; font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #fff; }
+  .pie__cta-texto { margin: 0; max-width: 34rem; color: #c6d3df; }
+  .pie__cta-boton :global(svg) { width: 1.1em; height: 1.1em; }
+  @media (max-width: 560px) { .pie__cta-boton { width: 100%; } }
+
+  /* Columnas */
+  .pie__rejilla { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-top: 3.5rem; }
+  @media (min-width: 960px) { .pie__rejilla { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
   .pie__marca { grid-column: 1 / -1; }
-  @media (min-width: 900px) { .pie__marca { grid-column: auto; } }
-  .pie :global(.logo) { height: 36px; width: auto; mix-blend-mode: multiply; }
-  .pie__lema { color: var(--tinta-suave); max-width: 20rem; margin: 0.8rem 0 0.6rem; font-size: 0.94rem; }
-  .pie__titulo { font-weight: 600; font-size: 0.94rem; margin-bottom: 0.6rem; }
-  .pie ul { list-style: none; padding: 0; margin: 0; }
-  .pie li { margin: 0; }
-  /* Enlaces sin subrayado: se distinguen por estar en listas de navegación y cambian de color al pasar el cursor */
+  @media (min-width: 960px) { .pie__marca { grid-column: auto; } }
+  .pie__logo { display: inline-flex; border-radius: 10px; }
+  .pie__logo :global(.logo) { height: 40px; width: auto; transition: transform var(--medio) var(--curva); }
+  .pie__logo:hover :global(.logo) { transform: scale(1.04); }
+  .pie__lema { margin: 0.9rem 0 0.8rem; max-width: 20rem; font-size: 0.94rem; color: #a9bccc; }
   .pie a { text-decoration: none; }
-  .pie li a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; font-size: 0.92rem; color: var(--tinta-suave); transition: color var(--rapido); }
-  .pie a:hover { color: var(--azul); text-decoration: none; }
-  .pie__correo { font-weight: 600; font-size: 0.94rem; color: var(--azul); }
-  .pie__nota { padding: 0.05rem 0.5rem; border-radius: 999px; background: #e9eef4; font-size: 0.72rem; font-weight: 500; color: var(--tinta-suave); }
-  .pie__legal { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--borde-suave); color: var(--tinta-suave); font-size: 0.84rem; }
+  .pie__correo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; color: #4fcbb4; transition: color var(--rapido); }
+  .pie__correo :global(svg) { width: 1.1em; height: 1.1em; }
+  .pie__correo:hover { color: #fff; }
+  .pie__garantias { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.86rem; color: #a9bccc; }
+  .pie__garantias li { display: flex; align-items: center; gap: 0.55rem; margin: 0; }
+  .pie__garantias :global(svg) { width: 1.05em; height: 1.05em; flex: none; color: #5cc2ec; }
+
+  .pie__titulo { margin: 0 0 0.8rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+  .pie__enlaces { list-style: none; padding: 0; margin: 0; }
+  .pie__enlaces li { margin: 0; }
+  /* Enlaces sin subrayado: al pasar el cursor se iluminan, entra una flecha y el texto se corre un poco */
+  .pie__enlaces a {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 42px; font-size: 0.94rem; color: #c6d3df;
+    transition: color var(--rapido), transform var(--medio) var(--curva);
+  }
+  .pie__enlaces :global(.pie__flecha) { width: 0; height: 1em; flex: none; opacity: 0; color: #4fcbb4; margin-right: -0.5rem; transition: width var(--medio) var(--curva), opacity var(--rapido), margin var(--medio) var(--curva); }
+  .pie__enlaces a:hover, .pie__enlaces a:focus-visible { color: #fff; }
+  .pie__enlaces a:hover :global(.pie__flecha), .pie__enlaces a:focus-visible :global(.pie__flecha) { width: 1em; opacity: 1; margin-right: 0; }
+  .pie__nota { padding: 0.08rem 0.55rem; border-radius: 999px; background: rgb(255 255 255 / 0.08); font-size: 0.72rem; font-weight: 600; color: #a9bccc; }
+  .pie :focus-visible { outline-color: #5cc2ec; }
+
+  /* La palabra «tramitia» en grande, con el degradado de la marca que se mueve con el cursor */
+  .pie__palabra {
+    height: clamp(4.2rem, 17vw, 12.5rem); margin: 3.5rem 0 0;
+    background: linear-gradient(100deg, #23a3d8 0%, #4fcbb4 35%, #23a3d8 70%, #4fcbb4 100%) var(--x) 50% / 250% 100%;
+    -webkit-mask: url('/marca/palabra.png') center / contain no-repeat;
+    mask: url('/marca/palabra.png') center / contain no-repeat;
+    opacity: 0.85; transition: opacity var(--medio);
+  }
+  .pie:hover .pie__palabra { opacity: 1; }
+
+  .pie__legal { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.84rem; color: #9fb2c3; }
   .pie__legal p { max-width: 52rem; }
-  .pie__legal p:last-child { margin-bottom: 0; }
+  .pie__final { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; }
+  .pie__final p { margin: 0; }
+  .pie__arriba { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; color: #c6d3df; transition: color var(--rapido); }
+  .pie__arriba-icono {
+    display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.14);
+    transition: background var(--medio), transform var(--medio) var(--curva), border-color var(--medio);
+  }
+  .pie__arriba-icono :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .pie__arriba:hover { color: #fff; }
+  .pie__arriba:hover .pie__arriba-icono { background: var(--degradado-marca); border-color: transparent; color: #fff; transform: translateY(-3px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pie__fondo { animation: deriva-pie 18s ease-in-out infinite alternate; }
+    :global(.luz-activa) > .pie__fondo { animation: none; }
+    .pie__enlaces a:hover { transform: translateX(2px); }
+    @keyframes deriva-pie {
+      0% { --x: 20%; --y: 20%; }
+      50% { --x: 70%; --y: 40%; }
+      100% { --x: 40%; --y: 80%; }
+    }
+  }
 </style>

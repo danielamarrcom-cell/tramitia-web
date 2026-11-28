@@ -1,24 +1,28 @@
 ---
-// Hero al estilo de Lovable: insignia, título con frase en degradado, una frase corta y la tarjeta para escribir.
-// Debajo, ejemplos para tocar y tres garantías. Nada se mueve detrás: la página transmite calma.
+// Hero al estilo de Lovable: insignia, título que aparece palabra por palabra, frase en degradado con un brillo lento,
+// una frase corta y la tarjeta para escribir. El fondo reacciona al cursor: una luz suave y una trama de puntos que
+// se difuminan alrededor del puntero (solo con mouse y si no se pidió reducir el movimiento).
 // Lo que se escribe se clasifica en el navegador (src/cliente/inicio.ts) y nunca se envía a ningún servidor.
 import Icono from './Icono.astro';
 import '../styles/heroe.css';
 
-interface Boton { texto: string; href: string; secundario?: boolean }
 interface Props {
   insignia: string;
   titulo: string;
   resaltado: string;
   bajada: string;
   ejemplos: string[];
-  botones?: Boton[];
   miga?: { texto: string; href?: string }[];
 }
-const { insignia, titulo, resaltado, bajada, ejemplos, botones = [], miga } = Astro.props;
+const { insignia, titulo, resaltado, bajada, ejemplos, miga } = Astro.props;
+const palabras = titulo.split(' ');
 const garantias = ['Gratis', 'Sin registrarse', 'Con fuentes oficiales'];
 ---
-<section class="banda heroe-seccion" aria-labelledby="titulo-inicio">
+<section class="banda heroe-seccion" aria-labelledby="titulo-inicio" data-luz-zona>
+  <div class="heroe__fondo" aria-hidden="true" data-luz>
+    <span class="heroe__puntos"></span>
+    <span class="heroe__brillo"></span>
+  </div>
   <div class="contenedor heroe">
     {miga && (
       <nav class="miga miga--centrada entrada" aria-label="Usted está en">
@@ -26,10 +30,12 @@ const garantias = ['Gratis', 'Sin registrarse', 'Con fuentes oficiales'];
       </nav>
     )}
     <span class="insignia entrada"><Icono nombre="chispa" />{insignia}</span>
-    <h1 id="titulo-inicio" class="entrada entrada--2">{titulo} <span class="resaltado">{resaltado}</span></h1>
-    <p class="heroe__lead entrada entrada--3">{bajada}</p>
+    <h1 id="titulo-inicio" class="heroe__titulo">
+      {palabras.map((p) => <><span class="palabra">{p}</span>{' '}</>)}<span class="resaltado heroe__resaltado">{resaltado}</span>
+    </h1>
+    <p class="heroe__lead entrada--difuso">{bajada}</p>
 
-    <div class="conversacion entrada entrada--4" id="hablar">
+    <div class="conversacion" id="hablar">
       <form id="buscador" novalidate>
         <div class="conversacion__saludo">
           <span class="avatar"><img src="/marca/icono-192.png" width="52" height="52" alt="" /></span>
@@ -43,23 +49,14 @@ const garantias = ['Gratis', 'Sin registrarse', 'Con fuentes oficiales'];
       </form>
     </div>
     <p id="buscador-mensaje" role="status" class="buscador__mensaje"></p>
-    <p class="heroe__ayuda entrada entrada--5">No necesita saber cómo se llama el trámite. Cuéntenos qué le pasa o toque un ejemplo:</p>
-    <ul class="chips sugerencias entrada entrada--5" aria-label="Ejemplos para empezar">
+    <p class="heroe__ayuda">No necesita saber cómo se llama el trámite. Cuéntenos qué le pasa o toque un ejemplo:</p>
+    <ul class="chips sugerencias" aria-label="Ejemplos para empezar">
       {ejemplos.map((e) => <li><button type="button" class="chip" data-ejemplo={e}>«{e}»</button></li>)}
     </ul>
-    <ul class="garantias entrada entrada--5" aria-label="Lo que Tramitia le garantiza">
+    <ul class="garantias" aria-label="Lo que Tramitia le garantiza">
       {garantias.map((g) => <li><Icono nombre="check" />{g}</li>)}
     </ul>
-
     <slot />
-
-    {botones.length > 0 && (
-      <div class="botones heroe__botones entrada entrada--5">
-        {botones.map((b) => (
-          <a class={b.secundario ? 'boton boton--secundario' : 'boton'} href={b.href}>{b.texto}{!b.secundario && <Icono nombre="flecha" />}</a>
-        ))}
-      </div>
-    )}
   </div>
 </section>
 <script>

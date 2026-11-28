@@ -5,7 +5,6 @@ const { controles = true } = Astro.props;
 ---
 <aside class="caja caja--privacidad privacidad" aria-labelledby="privacidad-titulo">
   <p class="caja__titulo privacidad__titulo" id="privacidad-titulo">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 22 4 21.3 4 20.5v-9C4 10.7 4.7 10 5.5 10H7zm2 0h6V7a3 3 0 0 0-6 0v3z" fill="currentColor"></path></svg>
     Lo que escribe aquí se queda en su celular o computador.
   </p>
   <p>Tramitia no lo recibe ni lo guarda. <a href="/tu-privacidad/">¿Cómo lo sabemos?</a></p>
@@ -21,8 +20,6 @@ const { controles = true } = Astro.props;
   )}
 </aside>
 <style>
-  .privacidad__titulo { display: flex; gap: 0.5rem; align-items: flex-start; }
-  .privacidad__titulo svg { width: 1.4em; height: 1.4em; flex: none; color: var(--verde); margin-top: 0.05em; }
   .privacidad__controles { display: grid; gap: 0.8rem; margin-top: 0.6rem; }
   .privacidad__controles .boton { justify-self: start; }
 </style>
