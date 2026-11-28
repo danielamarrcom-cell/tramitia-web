@@ -44,25 +44,14 @@ document.querySelectorAll<HTMLButtonElement>('[data-ejemplo]').forEach((boton) =
   }),
 );
 
-// La burbuja de la conversación muestra ejemplos que van cambiando (se queda quieta si se pidió reducir el movimiento).
-const burbuja = document.querySelector<HTMLElement>('[data-rotar]');
-if (burbuja && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let lista: string[] = [];
-  try {
-    lista = JSON.parse(burbuja.dataset.rotar ?? '[]');
-  } catch {
-    lista = [];
-  }
-  let i = 0;
-  if (lista.length > 1) {
-    setInterval(() => {
-      if (document.hidden) return;
-      burbuja.classList.add('cambiando');
-      setTimeout(() => {
-        i = (i + 1) % lista.length;
-        burbuja.textContent = `«${lista[i]}»`;
-        burbuja.classList.remove('cambiando');
-      }, 350);
-    }, 4500);
-  }
-}
+// «Hablar con Tramitia» (encabezado y botones) lleva a #hablar: el cursor queda listo en el cuadro para escribir.
+const enfocarCuadro = () => {
+  if (location.hash === '#hablar') campo?.focus({ preventScroll: true });
+};
+enfocarCuadro();
+window.addEventListener('hashchange', enfocarCuadro);
+document.querySelectorAll<HTMLAnchorElement>('a[href$="#hablar"]').forEach((a) =>
+  a.addEventListener('click', () => {
+    if (a.pathname === location.pathname) setTimeout(() => campo?.focus({ preventScroll: true }), 0);
+  }),
+);

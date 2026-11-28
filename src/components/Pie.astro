@@ -1,26 +1,26 @@
 ---
+// Pie al estilo de Lovable: fondo gris muy claro, columnas sencillas y enlaces sin subrayado.
 import Logo from './Logo.astro';
 import { FLUJOS_SALUD } from '../tramites/salud/index.ts';
 import { CATEGORIAS } from '../tramites/categorias.ts';
 const anio = new Date().getFullYear();
 const columnas = [
-  { titulo: 'Trámites', enlaces: CATEGORIAS.map((c) => [c.estado === 'activo' ? c.nombre : `${c.nombre} (pronto)`, `/${c.id}/`]) },
-  { titulo: 'Salud', enlaces: FLUJOS_SALUD.map((f) => [f.tituloCorto, `/salud/${f.id}/`]) },
-  { titulo: 'Tramitia', enlaces: [['Cómo funciona', '/#como-funciona'], ['Para familias', '/familia/'], ['Su privacidad', '/tu-privacidad/']] },
-  { titulo: 'Legal', enlaces: [['Política de tratamiento de datos', '/legal/politica-de-datos/'], ['Términos de uso', '/legal/terminos/']] },
+  { titulo: 'Trámites', enlaces: CATEGORIAS.map((c) => [c.nombre, `/${c.id}/`, c.estado === 'activo' ? '' : 'pronto']) },
+  { titulo: 'Salud', enlaces: FLUJOS_SALUD.map((f) => [f.tituloCorto, `/salud/${f.id}/`, '']) },
+  { titulo: 'Tramitia', enlaces: [['Cómo funciona', '/#como-funciona', ''], ['Para familias', '/familia/', ''], ['Su privacidad', '/tu-privacidad/', ''], ['Política de tratamiento de datos', '/legal/politica-de-datos/', ''], ['Términos de uso', '/legal/terminos/', '']] },
 ];
 ---
 <footer class="pie">
   <div class="contenedor pie__rejilla">
-    <div>
-      <Logo alto={40} />
-      <p class="pie__lema">Sus trámites en Colombia, a un clic. Le explicamos paso a paso y le preparamos los documentos. Gratis y sin registrarse.</p>
-      <a href="mailto:info@tramitia.org">info@tramitia.org</a>
+    <div class="pie__marca">
+      <Logo alto={36} />
+      <p class="pie__lema">Sus trámites en Colombia, a un clic. Gratis y sin registrarse.</p>
+      <a class="pie__correo" href="mailto:info@tramitia.org">info@tramitia.org</a>
     </div>
     {columnas.map((c) => (
       <nav aria-label={c.titulo}>
         <p class="pie__titulo">{c.titulo}</p>
-        <ul>{c.enlaces.map(([texto, href]) => <li><a href={href}>{texto}</a></li>)}</ul>
+        <ul>{c.enlaces.map(([texto, href, nota]) => <li><a href={href}>{texto}{nota && <span class="pie__nota">{nota}</span>}</a></li>)}</ul>
       </nav>
     ))}
   </div>
@@ -30,16 +30,23 @@ const columnas = [
   </div>
 </footer>
 <style>
-  .pie { margin-top: 4rem; padding: 3rem 0 2.5rem; background: var(--fondo-suave); border-top: 1px solid var(--borde-suave); }
-  .pie__rejilla { display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .pie__rejilla { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; } }
-  .pie :global(.logo) { height: 40px; width: auto; mix-blend-mode: multiply; }
-  .pie__lema { color: var(--tinta-suave); max-width: 22rem; margin-top: 0.6rem; }
-  .pie__titulo { font-weight: 600; margin-bottom: 0.5rem; }
+  .pie { margin-top: 5rem; padding: 4rem 0 2.5rem; background: var(--fondo-suave); border-top: 1px solid var(--borde-suave); }
+  .pie__rejilla { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  @media (min-width: 900px) { .pie__rejilla { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+  .pie__marca { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .pie__marca { grid-column: auto; } }
+  .pie :global(.logo) { height: 36px; width: auto; mix-blend-mode: multiply; }
+  .pie__lema { color: var(--tinta-suave); max-width: 20rem; margin: 0.8rem 0 0.6rem; font-size: 0.94rem; }
+  .pie__titulo { font-weight: 600; font-size: 0.94rem; margin-bottom: 0.6rem; }
   .pie ul { list-style: none; padding: 0; margin: 0; }
   .pie li { margin: 0; }
-  .pie li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta-suave); }
-  .pie li a:hover { color: var(--azul); }
-  .pie__legal { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--borde-suave); color: var(--tinta-suave); font-size: 0.9rem; }
+  /* Enlaces sin subrayado: se distinguen por estar en listas de navegación y cambian de color al pasar el cursor */
+  .pie a { text-decoration: none; }
+  .pie li a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; font-size: 0.92rem; color: var(--tinta-suave); transition: color var(--rapido); }
+  .pie a:hover { color: var(--azul); text-decoration: none; }
+  .pie__correo { font-weight: 600; font-size: 0.94rem; color: var(--azul); }
+  .pie__nota { padding: 0.05rem 0.5rem; border-radius: 999px; background: #e9eef4; font-size: 0.72rem; font-weight: 500; color: var(--tinta-suave); }
+  .pie__legal { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--borde-suave); color: var(--tinta-suave); font-size: 0.84rem; }
   .pie__legal p { max-width: 52rem; }
+  .pie__legal p:last-child { margin-bottom: 0; }
 </style>

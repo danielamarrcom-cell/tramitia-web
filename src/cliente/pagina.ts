@@ -1,13 +1,15 @@
-// Comportamiento común a todas las páginas: tamaño de letra, controles de privacidad y conteo anónimo de vistas.
+// Comportamiento común a todas las páginas: tamaño de letra («Aa»), controles de privacidad y conteo anónimo de vistas.
 import { activarGuardar, borrarTodo, guardarActivo, limpiarVencidos } from './almacen.ts';
 import { registrarVista } from './analitica.ts';
 
 limpiarVencidos();
 registrarVista();
 
-// Tamaño de letra (0 normal, 1 grande, 2 muy grande)
+// Tamaño de letra (0 normal, 1 grande, 2 muy grande), elegido en el panel «Aa» del encabezado.
 const raiz = document.documentElement;
 const leerTamano = () => Number(raiz.getAttribute('data-tamano') ?? '0');
+const marcarTamano = (valor: number) =>
+  document.querySelectorAll<HTMLButtonElement>('[data-tamano-opcion]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.tamanoOpcion) === valor)));
 const fijarTamano = (n: number) => {
   const valor = Math.max(0, Math.min(2, n));
   if (valor === 0) raiz.removeAttribute('data-tamano');
@@ -18,10 +20,12 @@ const fijarTamano = (n: number) => {
   } catch {
     /* sin almacenamiento: el cambio dura mientras la página esté abierta */
   }
+  marcarTamano(valor);
   document.querySelectorAll<HTMLElement>('[data-tamano-estado]').forEach((e) => (e.textContent = ['Letra normal', 'Letra grande', 'Letra muy grande'][valor]));
 };
-document.querySelectorAll<HTMLButtonElement>('[data-letra]').forEach((b) =>
-  b.addEventListener('click', () => fijarTamano(leerTamano() + (b.dataset.letra === 'mas' ? 1 : -1))),
+marcarTamano(leerTamano());
+document.querySelectorAll<HTMLButtonElement>('[data-tamano-opcion]').forEach((b) =>
+  b.addEventListener('click', () => fijarTamano(Number(b.dataset.tamanoOpcion))),
 );
 
 // Guardar en este dispositivo / borrar mis datos

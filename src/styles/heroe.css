@@ -1,75 +1,43 @@
-/* Hero del inicio: conversación al centro, preguntas de ejemplo que pasan difuminadas detrás y franja de confianza. */
-.heroe-seccion { padding-bottom: 0.5rem; }
-.heroe { position: relative; z-index: 2; padding-top: 3.2rem; padding-bottom: 3.8rem; text-align: center; }
-@media (min-width: 768px) { .heroe { padding-top: 4.6rem; padding-bottom: 4.8rem; } }
-.heroe h1 { max-width: 19ch; margin: 1.1rem auto 0.7rem; }
-.heroe .heroe__lead { max-width: 38rem; margin: 0 auto; font-size: 1.1rem; color: var(--tinta-suave); }
-
-/* Carriles de preguntas (decorativos) */
-.carriles {
-  position: absolute; inset: 0; z-index: 0; display: grid; align-content: center; gap: 1.4rem; padding-top: 16rem; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-}
-.carril { display: flex; width: max-content; gap: 1rem; animation: carril 80s linear infinite; }
-.carril--2 { animation-duration: 95s; animation-direction: reverse; margin-left: -12rem; }
-.carril--3 { animation-duration: 88s; margin-left: -6rem; }
-.carril span {
-  display: inline-flex; align-items: center; gap: 0.45rem; height: 46px; padding: 0 1.1rem; white-space: nowrap;
-  border-radius: 999px; background: rgb(255 255 255 / 0.9); border: 1px solid var(--borde-suave);
-  color: var(--tinta); font-size: 0.8rem; opacity: 0.32; filter: blur(5px); box-shadow: 0 8px 20px -14px rgb(19 38 58 / 0.3);
-}
-.carril span::before { content: '✦'; color: var(--marca-azul); }
-@keyframes carril { to { transform: translateX(-50%); } }
-@media (max-width: 760px) { .carriles { display: none; } }
+/* Hero (inicio y landings): todo centrado, mucho aire y la tarjeta para escribir como pieza principal. */
+.heroe { position: relative; z-index: 2; padding-top: 4rem; padding-bottom: 5rem; text-align: center; }
+@media (min-width: 768px) { .heroe { padding-top: 6rem; padding-bottom: 7rem; } }
+.heroe h1 { max-width: 16ch; margin: 1.5rem auto 1.1rem; }
+.heroe .heroe__lead { max-width: 36rem; margin: 0 auto; font-size: 1.2rem; color: var(--tinta-suave); }
 
 /* Tarjeta de conversación */
 .conversacion {
-  position: relative; max-width: 46rem; margin: 2.2rem auto 0; padding: 1rem; text-align: left;
-  background: rgb(255 255 255 / 0.96); border: 1px solid var(--borde-suave); border-radius: var(--radio-grande);
-  box-shadow: 0 1px 2px rgb(19 38 58 / 0.06), 0 40px 80px -36px rgb(13 100 150 / 0.55);
+  position: relative; max-width: 46rem; margin: 2.8rem auto 0; padding: 0.9rem; text-align: left;
+  background: #fff; border: 1px solid var(--borde-suave); border-radius: var(--radio-grande); box-shadow: var(--sombra);
+  scroll-margin-top: 7rem;
+  transition: box-shadow var(--medio) var(--curva), border-color var(--medio);
 }
-@media (min-width: 768px) { .conversacion { padding: 1.25rem 1.4rem 1.2rem; } }
-.conversacion::before {
-  content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 1px;
-  background: linear-gradient(135deg, rgb(35 163 216 / 0.55), rgb(79 203 180 / 0.55));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
+.conversacion:focus-within { border-color: var(--borde-marca); box-shadow: 0 10px 40px -8px rgb(35 163 216 / 0.28); }
+@media (min-width: 768px) { .conversacion { padding: 1.1rem 1.2rem; } }
+.conversacion__saludo { display: flex; align-items: center; gap: 0.75rem; margin: 0.2rem 0.3rem 0.8rem; }
+.conversacion__saludo label { margin: 0; font-weight: 500; color: var(--tinta-suave); }
+.conversacion textarea {
+  min-height: 5.4rem; height: 5.4rem; resize: none; font-size: 1.08rem;
+  background: var(--fondo-suave); border-color: var(--borde); border-radius: 18px;
 }
-.conversacion__mensajes { display: flex; justify-content: flex-end; min-height: 3.4rem; margin-bottom: 0.8rem; }
-.conversacion__vuela { max-width: 90%; animation: flotar 3s ease-in-out infinite; transition: opacity 0.35s, transform 0.35s; }
-.conversacion__vuela.cambiando { opacity: 0; transform: translateY(6px); }
-@keyframes flotar { 50% { translate: 0 -5px; } }
-.conversacion__saludo { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.6rem; }
-.conversacion__saludo label { margin: 0; font-weight: 650; color: var(--tinta); }
-.conversacion__campo { display: flex; gap: 0.7rem; align-items: flex-end; }
-.conversacion__campo textarea { min-height: 3.6rem; height: 3.6rem; resize: none; border-color: var(--borde); }
-.conversacion__campo textarea::placeholder { color: var(--tinta-suave); opacity: 1; }
-.conversacion__campo .boton { flex: none; }
+.conversacion textarea:focus { background: #fff; }
+.conversacion__pie { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+.conversacion__nota { display: flex; gap: 0.45rem; align-items: flex-start; margin: 0 0.3rem; font-size: 0.86rem; color: var(--tinta-suave); flex: 1 1 16rem; }
+.conversacion__nota svg { width: 1.05em; height: 1.05em; flex: none; margin-top: 0.22em; color: var(--verde); }
+.conversacion__pie .boton { flex: none; }
 @media (max-width: 560px) {
-  .conversacion__campo { flex-direction: column; align-items: stretch; }
-  .conversacion__campo textarea { height: 5.2rem; }
+  .conversacion__pie { flex-direction: column-reverse; align-items: stretch; }
+  .conversacion__pie .boton { width: 100%; }
 }
-.conversacion__nota { display: flex; gap: 0.45rem; align-items: flex-start; margin: 0.75rem 0 0; font-size: 0.86rem; color: var(--tinta-suave); }
-.conversacion__nota svg { width: 1.05em; height: 1.05em; flex: none; margin-top: 0.2em; color: var(--verde); }
-.sugerencias { justify-content: flex-start; margin: 0.9rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--borde-suave); }
-.sugerencias__titulo { width: 100%; margin: 0; font-size: 0.86rem; font-weight: 650; color: var(--tinta-suave); }
 
-.buscador__mensaje:not(:empty) { max-width: 46rem; margin: 1rem auto 0; padding: 0.85rem 1.1rem; border-radius: 16px; background: #fff; border: 1px solid var(--borde-marca); box-shadow: var(--sombra); text-align: left; }
-.heroe__botones { justify-content: center; margin-top: 1.8rem; }
+.heroe__ayuda { margin: 1.6rem auto 0; max-width: 40rem; font-size: 0.94rem; color: var(--tinta-suave); }
+.sugerencias { margin-top: 0.9rem; max-width: 52rem; margin-left: auto; margin-right: auto; }
+.garantias { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.6rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: 0.92rem; font-weight: 500; color: var(--tinta-suave); }
+.garantias li { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+.garantias svg { width: 1.1em; height: 1.1em; color: var(--verde); }
 
-/* Franja de confianza */
-.franja { position: relative; z-index: 2; background: #fff; border-top: 1px solid var(--borde-marca); border-bottom: 1px solid var(--borde-suave); }
-.franja ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.2rem; margin: 0; padding-top: 1.4rem; padding-bottom: 1.4rem; list-style: none; }
-@media (min-width: 900px) { .franja ul { grid-template-columns: repeat(4, 1fr); } }
-.franja li { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-weight: 600; font-size: 0.92rem; line-height: 1.35; }
-.franja .icono-tile { width: 2.6rem; height: 2.6rem; flex: none; border-radius: 12px; }
-.franja .icono-tile svg { width: 1.25rem; height: 1.25rem; }
-
-.dos-columnas { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 900px) { .dos-columnas { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+.buscador__mensaje:not(:empty) { max-width: 46rem; margin: 1rem auto 0; padding: 0.9rem 1.2rem; border-radius: var(--radio); background: #fff; border: 1px solid var(--borde-marca); box-shadow: var(--sombra); text-align: left; animation: entrada 0.3s ease-out; }
+.heroe__botones { justify-content: center; margin-top: 2.2rem; }
 
 /* Miga de pan centrada dentro de un hero */
-.miga--centrada { margin: 0 0 1rem; }
+.miga--centrada { margin: 0 0 1.2rem; }
 .miga--centrada ol { justify-content: center; }
-

@@ -1,16 +1,24 @@
 ---
+// Encabezado al estilo de Lovable: blanco translúcido con una línea fina, enlaces sencillos y un botón píldora.
+// «Aa» abre un panel pequeño para elegir el tamaño de la letra (Normal, Grande, Muy grande).
 import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { CATEGORIAS } from '../tramites/categorias.ts';
 const ruta = Astro.url.pathname;
 const enlaces = [
-  { href: '/salud/', texto: 'Salud' },
   { href: '/#como-funciona', texto: 'Cómo funciona' },
   { href: '/tu-privacidad/', texto: 'Su privacidad' },
   { href: '/familia/', texto: 'Para familias' },
 ];
 const enCategoria = CATEGORIAS.some((c) => ruta.startsWith(`/${c.id}/`));
 const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWith(href));
+// «Hablar con Tramitia» lleva al cuadro para escribir: el de salud dentro de /salud/, el del inicio en el resto.
+const hablar = ruta.startsWith('/salud/') ? '/salud/#hablar' : '/#hablar';
+const tamanos = [
+  { valor: '0', texto: 'Normal' },
+  { valor: '1', texto: 'Grande' },
+  { valor: '2', texto: 'Muy grande' },
+];
 ---
 <header class="encabezado" data-encabezado>
   <div class="contenedor encabezado__fila">
@@ -26,7 +34,7 @@ const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWit
               {CATEGORIAS.map((c) => (
                 <li>
                   <a href={`/${c.id}/`} class="desplegable__item" aria-current={ruta.startsWith(`/${c.id}/`) ? 'page' : undefined}>
-                    <span class="acceso__icono"><Icono nombre={c.icono} /></span>
+                    <span class="desplegable__icono"><Icono nombre={c.icono} /></span>
                     <span class="desplegable__texto"><strong>{c.nombre}</strong><span>{c.resumen}</span></span>
                     {c.estado === 'activo' ? <span class="estado estado--activo">Disponible</span> : <span class="estado estado--pronto">Pronto</span>}
                   </a>
@@ -38,15 +46,30 @@ const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWit
         </li>
         {enlaces.map((e) => <li><a href={e.href} aria-current={actual(e.href) ? 'page' : undefined}>{e.texto}</a></li>)}
       </ul>
-      <a class="boton navegacion__cta" href="/salud/">Empezar ahora <Icono nombre="flecha" /></a>
+      <a class="boton navegacion__cta" href={hablar}><Icono nombre="habla" />Hablar con Tramitia</a>
     </nav>
     <div class="encabezado__acciones">
-      <div class="letra" role="group" aria-label="Tamaño de la letra">
-        <button type="button" class="letra__boton" data-letra="menos" aria-label="Letra más pequeña">A−</button>
-        <button type="button" class="letra__boton letra__boton--grande" data-letra="mas" aria-label="Letra más grande">A+</button>
-        <span class="sr" role="status" data-tamano-estado></span>
+      <div class="desplegable letra">
+        <button type="button" class="letra__boton" aria-expanded="false" aria-controls="panel-letra" data-desplegable>
+          <span class="letra__aa" aria-hidden="true">A<small>a</small></span><span class="letra__etiqueta">Letra</span><span class="sr"> (cambiar el tamaño de la letra)</span>
+        </button>
+        <div class="letra__panel" id="panel-letra">
+          <p class="letra__titulo" id="letra-titulo">Tamaño de la letra</p>
+          <ul class="letra__opciones" aria-labelledby="letra-titulo">
+            {tamanos.map((t) => (
+              <li>
+                <button type="button" class="letra__opcion" data-tamano-opcion={t.valor} aria-pressed={t.valor === '0' ? 'true' : 'false'}>
+                  <span class={`letra__muestra letra__muestra--${t.valor}`} aria-hidden="true">Aa</span>
+                  {t.texto}
+                  <Icono nombre="check" class="letra__check" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p class="sr" role="status" data-tamano-estado></p>
+        </div>
       </div>
-      <a class="boton encabezado__cta" href="/salud/">Empezar</a>
+      <a class="boton encabezado__cta" href={hablar}><Icono nombre="habla" />Hablar con Tramitia</a>
       <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" data-menu-boton>
         <span class="menu-boton__icono" aria-hidden="true"><span></span></span>Menú
       </button>
@@ -54,100 +77,143 @@ const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWit
   </div>
 </header>
 <style>
-  .encabezado { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0); transition: background-color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s; }
-  .encabezado:global(.encabezado--desplazado), .encabezado:global(.encabezado--abierto) { background: rgb(255 255 255 / 0.94); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--borde-suave), 0 10px 30px -22px rgb(19 38 58 / 0.6); }
-  .encabezado__fila { display: flex; align-items: center; gap: 1rem; min-height: 76px; }
+  .encabezado {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(255 255 255 / 0.85); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px);
+    border-bottom: 1px solid var(--borde-suave);
+    transition: box-shadow var(--medio), background-color var(--medio);
+  }
+  .encabezado:global(.encabezado--desplazado), .encabezado:global(.encabezado--abierto) { background: rgb(255 255 255 / 0.95); box-shadow: 0 8px 24px -16px rgb(30 41 59 / 0.25); }
+  .encabezado__fila { position: relative; display: flex; align-items: center; gap: 1rem; min-height: var(--alto-encabezado); }
   .encabezado__logo { display: inline-flex; align-items: center; min-height: 48px; margin-right: auto; text-decoration: none; }
-  .encabezado__logo :global(.logo) { height: 42px; width: auto; }
+  .encabezado__logo :global(.logo) { height: 38px; width: auto; }
   .encabezado__acciones { display: flex; align-items: center; gap: 0.6rem; }
-  .letra { display: flex; gap: 0.3rem; padding: 0.25rem; border-radius: 14px; background: rgb(255 255 255 / 0.8); box-shadow: inset 0 0 0 1px var(--borde-suave); }
-  .letra__boton {
-    min-width: 46px; min-height: 46px; font: inherit; font-weight: 700; font-size: 0.9rem;
-    border: 0; background: transparent; color: var(--tinta); border-radius: 10px; cursor: pointer;
-  }
-  .letra__boton--grande { font-size: 1.1rem; }
-  .letra__boton:hover { background: var(--azul-claro); color: var(--azul); }
-  .encabezado__cta { min-height: 52px; padding: 0.5rem 1.2rem; }
-  .navegacion > ul { display: flex; gap: 0.2rem; list-style: none; margin: 0; padding: 0; }
-  .navegacion li { margin: 0; }
-  .navegacion > ul > li > a {
-    display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.8rem; border-radius: 10px;
-    font-weight: 600; font-size: 0.92rem; color: var(--tinta); text-decoration: none; transition: background-color 0.2s, color 0.2s;
-  }
-  .navegacion > ul > li > a:hover { background: rgb(255 255 255 / 0.8); color: var(--azul); }
-  .navegacion > ul > li > a[aria-current='page'] { color: var(--azul); box-shadow: inset 0 -3px 0 var(--marca-azul); border-radius: 10px 10px 0 0; }
-  .navegacion__cta, .menu-boton { display: none; }
 
-  /* Menú desplegable «Trámites» */
-  .desplegable { position: relative; }
-  .desplegable__boton {
-    display: inline-flex; align-items: center; gap: 0.3rem; min-height: 48px; padding: 0 0.8rem; border: 0; border-radius: 10px;
-    font: inherit; font-weight: 600; font-size: 0.92rem; color: var(--tinta); background: transparent; cursor: pointer;
+  /* Enlaces: gris tranquilo, se oscurecen al pasar el cursor */
+  .navegacion > ul { display: flex; align-items: center; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .navegacion li { margin: 0; }
+  .navegacion > ul > li > a, .desplegable__boton {
+    position: relative; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 48px; padding: 0 0.85rem;
+    font: inherit; font-weight: 500; font-size: 0.92rem; color: var(--tinta-suave); text-decoration: none;
+    background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+    transition: color var(--rapido), background-color var(--rapido);
   }
-  .desplegable__boton :global(svg) { width: 1.05em; height: 1.05em; transition: transform 0.25s var(--curva); }
+  .navegacion > ul > li > a:hover, .desplegable__boton:hover, .desplegable__boton[aria-expanded='true'] { color: var(--tinta); background: var(--fondo-suave); }
+  .navegacion > ul > li > a[aria-current='page'], .desplegable__boton.es-actual { color: var(--azul); font-weight: 600; }
+  .desplegable__boton :global(svg) { width: 1em; height: 1em; transition: transform var(--medio) var(--curva); }
   .desplegable__boton[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
-  .desplegable__boton:hover, .desplegable__boton[aria-expanded='true'] { background: rgb(255 255 255 / 0.8); color: var(--azul); }
-  .desplegable__boton.es-actual { color: var(--azul); box-shadow: inset 0 -3px 0 var(--marca-azul); border-radius: 10px 10px 0 0; }
+  .navegacion__cta, .menu-boton { display: none; }
+  .encabezado__cta { min-height: 48px; padding: 0.5rem 1.25rem; font-size: 0.94rem; }
+  .encabezado__cta :global(svg), .navegacion__cta :global(svg) { width: 1.05em; height: 1.05em; }
+
+  /* Panel «Trámites» */
   .desplegable__panel { display: none; }
   .desplegable__boton[aria-expanded='true'] + .desplegable__panel { display: block; }
-  .desplegable__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .desplegable__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
   .desplegable__lista li { margin: 0; }
-  .desplegable__item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.7rem; border-radius: 14px; color: var(--tinta); text-decoration: none; }
+  .desplegable__item { display: flex; align-items: center; gap: 0.8rem; padding: 0.65rem 0.75rem; border-radius: 14px; color: var(--tinta); text-decoration: none; transition: background-color var(--rapido); }
   .desplegable__item:hover, .desplegable__item[aria-current='page'] { background: var(--fondo-suave); color: var(--tinta); }
-  .desplegable__item :global(.acceso__icono) { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; background: linear-gradient(135deg, rgb(35 163 216 / 0.16), rgb(79 203 180 / 0.2)); color: var(--azul); }
-  .desplegable__item :global(.acceso__icono svg) { width: 1.2rem; height: 1.2rem; }
+  .desplegable__icono { flex: none; display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: rgb(35 163 216 / 0.1); color: var(--azul); transition: background var(--medio), color var(--medio); }
+  .desplegable__item:hover .desplegable__icono { background: var(--degradado-marca); color: #fff; }
+  .desplegable__icono :global(svg) { width: 1.25rem; height: 1.25rem; }
   .desplegable__texto { flex: 1; display: grid; line-height: 1.3; }
-  .desplegable__texto strong { font-weight: 650; font-size: 0.95rem; }
+  .desplegable__texto strong { font-weight: 600; font-size: 0.95rem; }
   .desplegable__texto span { font-size: 0.82rem; color: var(--tinta-suave); }
-  .desplegable__todos { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.6rem 0.7rem 0.2rem; font-weight: 700; }
-  .desplegable__todos :global(svg) { width: 1em; height: 1em; }
-  @media (min-width: 1100px) {
+  .desplegable__todos { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.7rem 0.75rem 0.3rem; font-weight: 600; text-decoration: none; }
+  .desplegable__todos :global(svg) { width: 1em; height: 1em; transition: transform var(--rapido) var(--curva); }
+  .desplegable__todos:hover :global(svg) { transform: translateX(3px); }
+
+  /* «Aa»: tamaño de la letra */
+  .letra { position: relative; }
+  .letra__boton {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 48px; padding: 0 0.95rem;
+    font: inherit; font-size: 0.92rem; font-weight: 500; color: var(--tinta-suave); cursor: pointer;
+    background: #fff; border: 1px solid var(--borde-suave); border-radius: 999px;
+    transition: color var(--rapido), border-color var(--rapido), background-color var(--rapido);
+  }
+  .letra__boton:hover, .letra__boton[aria-expanded='true'] { color: var(--azul); border-color: var(--borde-marca); background: var(--azul-claro); }
+  .letra__aa { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--tinta); }
+  .letra__aa small { font-size: 0.75em; }
+  .letra__panel {
+    display: none; position: absolute; right: 0; top: calc(100% + 0.5rem); width: 16rem; padding: 0.7rem;
+    background: #fff; border: 1px solid var(--borde-suave); border-radius: 20px; box-shadow: var(--sombra-fuerte);
+  }
+  .letra__boton[aria-expanded='true'] + .letra__panel { display: block; animation: bajar 0.22s var(--curva); }
+  .letra__titulo { margin: 0.2rem 0.6rem 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--tinta-suave); }
+  .letra__opciones { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .letra__opciones li { margin: 0; }
+  .letra__opcion {
+    display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 52px; padding: 0.4rem 0.6rem;
+    font: inherit; font-size: 0.95rem; font-weight: 500; color: var(--tinta); text-align: left; cursor: pointer;
+    background: transparent; border: 0; border-radius: 12px; transition: background-color var(--rapido);
+  }
+  .letra__opcion:hover { background: var(--fondo-suave); }
+  .letra__opcion[aria-pressed='true'] { background: var(--azul-claro); color: var(--azul-oscuro); font-weight: 600; }
+  .letra__muestra { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 10px; background: var(--fondo-suave); font-weight: 700; color: var(--tinta); }
+  .letra__muestra--0 { font-size: 0.8rem; }
+  .letra__muestra--1 { font-size: 0.98rem; }
+  .letra__muestra--2 { font-size: 1.18rem; }
+  .letra__opcion[aria-pressed='true'] .letra__muestra { background: #fff; }
+  .letra__opcion :global(.letra__check) { width: 1.1em; height: 1.1em; margin-left: auto; color: var(--azul); opacity: 0; transition: opacity var(--rapido); }
+  .letra__opcion[aria-pressed='true'] :global(.letra__check) { opacity: 1; }
+
+  @keyframes bajar { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+
+  @media (min-width: 1180px) {
     /* El panel se centra en el encabezado (no en el botón) para que nunca se salga de la pantalla */
-    .encabezado__fila { position: relative; }
-    .desplegable { position: static; }
+    .desplegable:not(.letra) { position: static; }
     .desplegable__panel {
-      position: absolute; top: calc(100% - 0.2rem); left: 50%; translate: -50% 0; width: min(48rem, calc(100% - 2rem)); padding: 0.9rem;
-      background: #fff; border: 1px solid var(--borde-suave); border-radius: 22px; box-shadow: 0 30px 60px -30px rgb(19 38 58 / 0.55);
+      position: absolute; top: calc(100% + 0.4rem); left: 50%; translate: -50% 0; width: min(50rem, calc(100% - 2rem)); padding: 0.9rem;
+      background: #fff; border: 1px solid var(--borde-suave); border-radius: 24px; box-shadow: var(--sombra-fuerte);
     }
-    .desplegable__boton[aria-expanded='true'] + .desplegable__panel { display: block; animation: bajar 0.22s var(--curva); }
+    .desplegable__boton[aria-expanded='true'] + .desplegable__panel { animation: bajar 0.22s var(--curva); }
     .desplegable__lista { grid-template-columns: 1fr 1fr; }
   }
-  @keyframes bajar { from { opacity: 0; transform: translateY(-6px); } }
 
-  /* Celular y tableta: menú desplegable con la palabra «Menú» (más claro que un ícono solo) */
-  @media (max-width: 1099px) {
+  /* Celular y tableta: menú con la palabra «Menú» (más claro que un ícono solo) */
+  @media (max-width: 1179px) {
     .navegacion {
-      position: absolute; left: 0; right: 0; top: 100%; display: none; padding: 0.6rem 1rem 1.2rem;
-      background: #fff; box-shadow: 0 18px 30px -18px rgb(19 38 58 / 0.5); border-top: 1px solid var(--borde-suave);
+      position: absolute; left: 0; right: 0; top: 100%; display: none; padding: 0.5rem 1.25rem 1.4rem;
+      background: #fff; border-bottom: 1px solid var(--borde-suave); box-shadow: 0 24px 40px -24px rgb(30 41 59 / 0.35);
+      max-height: calc(100vh - var(--alto-encabezado)); overflow-y: auto;
     }
-    .encabezado:global(.encabezado--abierto) .navegacion { display: block; }
-    .navegacion > ul { flex-direction: column; gap: 0; }
-    .navegacion > ul > li > a { width: 100%; min-height: 56px; font-size: 1.05rem; border-bottom: 1px solid var(--borde-suave); border-radius: 0; }
-    .navegacion > ul > li > a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--marca-azul); padding-left: 1rem; }
-    .navegacion__cta { display: flex; width: 100%; margin-top: 1rem; }
-    .navegacion { max-height: calc(100vh - var(--alto-encabezado)); overflow-y: auto; }
-    .desplegable__boton { width: 100%; justify-content: space-between; min-height: 56px; font-size: 1.05rem; border-bottom: 1px solid var(--borde-suave); border-radius: 0; padding: 0; }
+    .encabezado:global(.encabezado--abierto) .navegacion { display: block; animation: bajar 0.25s var(--curva); }
+    .navegacion > ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .navegacion > ul > li > a, .desplegable__boton {
+      width: 100%; justify-content: space-between; min-height: 58px; padding: 0 0.25rem; font-size: 1.05rem; font-weight: 500; color: var(--tinta);
+      border-radius: 0; border-bottom: 1px solid var(--borde-suave);
+    }
+    .navegacion > ul > li > a:hover, .desplegable__boton:hover, .desplegable__boton[aria-expanded='true'] { background: transparent; color: var(--azul); }
+    .navegacion__cta { display: flex; width: 100%; margin-top: 1.2rem; }
     .desplegable__panel { padding: 0.4rem 0 0.6rem; }
     .desplegable__texto span { display: none; }
-    .desplegable__item { padding: 0.5rem 0.4rem; min-height: 56px; }
+    .desplegable__item { padding: 0.45rem 0.3rem; min-height: 56px; }
     .encabezado__cta { display: none; }
     .menu-boton {
-      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 0.9rem;
-      font: inherit; font-weight: 700; font-size: 0.95rem; color: var(--tinta); cursor: pointer;
-      background: #fff; border: 2px solid var(--borde); border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0 1rem;
+      font: inherit; font-weight: 600; font-size: 0.92rem; color: var(--tinta); cursor: pointer;
+      background: #fff; border: 1px solid var(--borde-suave); border-radius: 999px; transition: background-color var(--rapido), border-color var(--rapido);
     }
-    .menu-boton__icono { position: relative; width: 18px; height: 14px; }
-    .menu-boton__icono::before, .menu-boton__icono::after, .menu-boton__icono span { content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.25s, opacity 0.25s; }
+    .menu-boton:hover, .menu-boton[aria-expanded='true'] { background: var(--fondo-suave); border-color: var(--borde-marca); }
+    .menu-boton__icono { position: relative; width: 16px; height: 12px; }
+    .menu-boton__icono::before, .menu-boton__icono::after, .menu-boton__icono span { content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform var(--medio) var(--curva), opacity var(--rapido); }
     .menu-boton__icono::before { top: 0; }
-    .menu-boton__icono span { top: 6px; }
-    .menu-boton__icono::after { top: 12px; }
-    .menu-boton[aria-expanded='true'] .menu-boton__icono::before { transform: translateY(6px) rotate(45deg); }
+    .menu-boton__icono span { top: 5px; }
+    .menu-boton__icono::after { top: 10px; }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono::before { transform: translateY(5px) rotate(45deg); }
     .menu-boton[aria-expanded='true'] .menu-boton__icono span { opacity: 0; }
-    .menu-boton[aria-expanded='true'] .menu-boton__icono::after { transform: translateY(-6px) rotate(-45deg); }
+    .menu-boton[aria-expanded='true'] .menu-boton__icono::after { transform: translateY(-5px) rotate(-45deg); }
   }
-  @media (max-width: 480px) {
-    .encabezado__fila { gap: 0.5rem; min-height: 68px; }
-    .encabezado__logo :global(.logo) { height: 32px; }
-    .letra__boton { min-width: 42px; }
+  @media (max-width: 640px) {
+    /* En pantallas angostas el panel de la letra se alinea al borde derecho de la pantalla */
+    .letra { position: static; }
+    .letra__panel { right: 1rem; }
+  }
+  @media (max-width: 520px) {
+    .encabezado__fila { gap: 0.5rem; }
+    .encabezado__logo :global(.logo) { height: 30px; }
+    .letra__etiqueta { display: none; }
+    .letra__boton { padding: 0; width: 48px; justify-content: center; }
+    .menu-boton { padding: 0 0.85rem; }
   }
 </style>

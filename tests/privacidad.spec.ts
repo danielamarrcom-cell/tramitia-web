@@ -151,9 +151,30 @@ test('inicio: un trámite de otra categoría lleva a su landing sin enviar lo es
 test('menú «Trámites» se abre y lleva a cada categoría', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await page.locator('[data-desplegable]').click();
+  await page.locator('[aria-controls="panel-tramites"]').click();
   await expect(page.locator('#panel-tramites')).toBeVisible();
   await page.locator('#panel-tramites a[href="/bancos/"]').click();
   await page.waitForURL('**/bancos/');
   await page.keyboard.press('Escape');
+});
+
+test('«Aa» cambia el tamaño de la letra y lo recuerda en este dispositivo', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  // Con el panel de la letra abierto, el menú «Trámites» se sigue abriendo con un solo clic.
+  await page.locator('[aria-controls="panel-letra"]').click();
+  await expect(page.locator('#panel-letra')).toBeVisible();
+  await page.locator('[aria-controls="panel-tramites"]').click();
+  await expect(page.locator('#panel-tramites')).toBeVisible();
+  await expect(page.locator('#panel-letra')).toBeHidden();
+  await page.locator('[aria-controls="panel-letra"]').click();
+  await page.getByRole('button', { name: 'Grande', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-tamano', '1');
+  await expect(page.getByRole('button', { name: 'Grande', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-tamano', '1');
+  await page.locator('[aria-controls="panel-letra"]').click();
+  await page.getByRole('button', { name: 'Normal', exact: true }).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-tamano', /.*/);
+  expect(await page.evaluate(() => localStorage.getItem('tramitia:tamano'))).toBeNull();
 });

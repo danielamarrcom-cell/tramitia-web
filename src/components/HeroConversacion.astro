@@ -1,6 +1,6 @@
 ---
-// Hero con conversación (estructura inspirada en Alegra, colores de Tramitia):
-// insignia, título con frase destacada, tarjeta para escribir, ejemplos y preguntas que pasan difuminadas detrás.
+// Hero al estilo de Lovable: insignia, título con frase en degradado, una frase corta y la tarjeta para escribir.
+// Debajo, ejemplos para tocar y tres garantías. Nada se mueve detrás: la página transmite calma.
 // Lo que se escribe se clasifica en el navegador (src/cliente/inicio.ts) y nunca se envía a ningún servidor.
 import Icono from './Icono.astro';
 import '../styles/heroe.css';
@@ -12,17 +12,13 @@ interface Props {
   resaltado: string;
   bajada: string;
   ejemplos: string[];
-  carriles: string[][];
   botones?: Boton[];
   miga?: { texto: string; href?: string }[];
 }
-const { insignia, titulo, resaltado, bajada, ejemplos, carriles, botones = [], miga } = Astro.props;
+const { insignia, titulo, resaltado, bajada, ejemplos, botones = [], miga } = Astro.props;
+const garantias = ['Gratis', 'Sin registrarse', 'Con fuentes oficiales'];
 ---
 <section class="banda heroe-seccion" aria-labelledby="titulo-inicio">
-  <div class="carriles" aria-hidden="true">
-    {carriles.map((c, i) => <div class={`carril carril--${i + 1}`}>{[...c, ...c].map((t) => <span>{t}</span>)}</div>)}
-  </div>
-
   <div class="contenedor heroe">
     {miga && (
       <nav class="miga miga--centrada entrada" aria-label="Usted está en">
@@ -33,27 +29,27 @@ const { insignia, titulo, resaltado, bajada, ejemplos, carriles, botones = [], m
     <h1 id="titulo-inicio" class="entrada entrada--2">{titulo} <span class="resaltado">{resaltado}</span></h1>
     <p class="heroe__lead entrada entrada--3">{bajada}</p>
 
-    <div class="conversacion entrada entrada--4">
-      <div class="conversacion__mensajes" aria-hidden="true">
-        <p class="burbuja burbuja--persona conversacion__vuela" data-rotar={JSON.stringify(ejemplos)}>«{ejemplos[0]}»</p>
-      </div>
+    <div class="conversacion entrada entrada--4" id="hablar">
       <form id="buscador" novalidate>
         <div class="conversacion__saludo">
           <span class="avatar"><img src="/marca/icono-192.png" width="52" height="52" alt="" /></span>
           <label for="que-necesita">Hola, soy Tramitia. ¿Qué le gustaría resolver hoy?</label>
         </div>
-        <div class="conversacion__campo">
-          <textarea id="que-necesita" maxlength="500" autocomplete="off" rows="2" placeholder={`Por ejemplo: ${ejemplos[0].charAt(0).toLowerCase()}${ejemplos[0].slice(1)}`}></textarea>
+        <textarea id="que-necesita" maxlength="500" autocomplete="off" rows="2" aria-describedby="nota-privacidad" placeholder="Escriba aquí, con sus propias palabras…"></textarea>
+        <div class="conversacion__pie">
+          <p class="conversacion__nota" id="nota-privacidad"><Icono nombre="candado" /><span>Lo que escribe se queda en su celular. <a href="/tu-privacidad/">¿Cómo lo sabemos?</a></span></p>
           <button type="submit" class="boton">Empezar <Icono nombre="flecha" /></button>
         </div>
-        <p class="conversacion__nota"><Icono nombre="candado" /><span>Lo que escribe se queda en su celular. Tramitia no lo recibe ni lo guarda. <a href="/tu-privacidad/">¿Cómo lo sabemos?</a></span></p>
       </form>
-      <ul class="chips sugerencias" aria-label="Ejemplos para empezar">
-        <li class="sugerencias__titulo" aria-hidden="true">O toque un ejemplo:</li>
-        {ejemplos.map((e) => <li><button type="button" class="chip" data-ejemplo={e}><Icono nombre="chispa" />{e}</button></li>)}
-      </ul>
     </div>
     <p id="buscador-mensaje" role="status" class="buscador__mensaje"></p>
+    <p class="heroe__ayuda entrada entrada--5">No necesita saber cómo se llama el trámite. Cuéntenos qué le pasa o toque un ejemplo:</p>
+    <ul class="chips sugerencias entrada entrada--5" aria-label="Ejemplos para empezar">
+      {ejemplos.map((e) => <li><button type="button" class="chip" data-ejemplo={e}>«{e}»</button></li>)}
+    </ul>
+    <ul class="garantias entrada entrada--5" aria-label="Lo que Tramitia le garantiza">
+      {garantias.map((g) => <li><Icono nombre="check" />{g}</li>)}
+    </ul>
 
     <slot />
 
