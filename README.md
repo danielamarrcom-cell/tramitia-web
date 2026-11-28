@@ -10,7 +10,7 @@ Astro (sitio estático) + Cloudflare Workers (API mínima) + despliegue desde Gi
 ## Regla de oro
 
 Tramitia **no recibe ni guarda datos de salud**. Todo el caso se procesa en el navegador de la persona
-(`src/cliente/`). El Worker (`worker/index.ts`) solo recibe contadores anónimos y la lista de espera (sin salud).
+(`src/cliente/`). El Worker (`worker/index.ts`) solo recibe contadores anónimos y la lista de espera (correo; celular, nombre y ciudad opcionales; sin salud).
 
 ## Trabajar en local
 
@@ -73,3 +73,10 @@ Si la clave no está configurada, la web queda **cerrada** (falla segura). Para 
 `ACCESO` a `"publico"`, pero solo después de completar la lista de verificación.
 
 Antes de publicar, complete la **lista de verificación** de [SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md#9-lista-de-verificación-antes-de-publicar-el-piloto).
+
+## Blog (desde el 2026-11-28)
+
+Guías en `src/content/blog/`, una por archivo, con su fecha `publicado`. El Worker las muestra solas el día que les toca
+(hora de Colombia), sin volver a desplegar: oculta las futuras de las listas, responde 404 en su página y arma
+`/sitemap-blog.xml` y `/blog/rss.xml` solo con las publicadas. Reglas, formato y calendario en [ESTRATEGIA-BLOG.md](ESTRATEGIA-BLOG.md).
+Para ver cómo estaría el blog otro día en local: `BLOG_HASTA=AAAA-MM-DD` en `.dev.vars`.

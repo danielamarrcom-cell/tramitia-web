@@ -6,6 +6,7 @@ import AvisoUrgencias from '../../components/AvisoUrgencias.astro';
 import CajaPrivacidad from '../../components/CajaPrivacidad.astro';
 import Lista from '../../components/Lista.astro';
 import Icono from '../../components/Icono.astro';
+import Preguntas from '../../components/Preguntas.astro';
 import { FLUJOS_SALUD } from '../../tramites/salud/index.ts';
 import type { Flujo } from '../../tramites/tipos.ts';
 
@@ -13,9 +14,19 @@ export function getStaticPaths() {
   return FLUJOS_SALUD.map((flujo) => ({ params: { flujo: flujo.id }, props: { flujo } }));
 }
 const { flujo } = Astro.props as { flujo: Flujo };
+// Título de la sección de preguntas (H2), con el tema del trámite
+const TITULO_PREGUNTAS: Record<string, [string, string]> = {
+  'cita-medica': ['Preguntas sobre la', 'cita médica con la EPS'],
+  medicamentos: ['Preguntas sobre los', 'medicamentos que la EPS no entrega'],
+  'autorizaciones-y-cirugias': ['Preguntas sobre', 'autorizaciones y cirugías'],
+  'reclamo-eps': ['Preguntas sobre el', 'reclamo a la EPS'],
+  'queja-supersalud': ['Preguntas sobre la', 'queja ante la Supersalud'],
+  tutela: ['Preguntas sobre la', 'tutela de salud'],
+};
+const [tituloPreguntas, resaltadoPreguntas] = TITULO_PREGUNTAS[flujo.id] ?? ['Preguntas', 'frecuentes'];
 ---
-<Base titulo={flujo.titulo} descripcion={flujo.descripcion}>
-  <CabeceraPagina titulo={flujo.titulo} bajada={flujo.intro} miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Salud', href: '/salud/' }, { texto: flujo.tituloCorto }]}>
+<Base titulo={flujo.tituloSeo} descripcion={flujo.descripcion} palabraClave={flujo.palabraClave} revisado="2026-11-26">
+  <CabeceraPagina titulo={flujo.h1} bajada={flujo.intro} miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Salud', href: '/salud/' }, { texto: flujo.tituloCorto }]}>
     <p class="promesa"><Icono nombre="candado" /><span><strong>Lo que escribe se queda en su celular o computador.</strong> <a href="#privacidad-titulo">Opciones de privacidad</a></span></p>
   </CabeceraPagina>
 
@@ -48,6 +59,9 @@ const { flujo } = Astro.props as { flujo: Flujo };
 
     <AvisoUrgencias />
   </div>
+
+  <Preguntas titulo={tituloPreguntas} resaltado={resaltadoPreguntas} preguntas={flujo.preguntas} suave
+    bajada="Respuestas cortas, con la norma de donde sale cada dato." />
   <script>
     import '../../cliente/motor.ts';
   </script>

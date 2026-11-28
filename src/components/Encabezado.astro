@@ -6,7 +6,10 @@ import Icono from './Icono.astro';
 import { CATEGORIAS } from '../tramites/categorias.ts';
 const ruta = Astro.url.pathname;
 // «Su privacidad» y «Para familias» viven en el pie de página para que el encabezado sea más sencillo.
-const enlaces = [{ href: '/#como-funciona', texto: 'Cómo funciona' }];
+const enlaces = [
+  { href: '/#como-funciona', texto: 'Cómo funciona' },
+  { href: '/blog/', texto: 'Blog' },
+];
 const enCategoria = CATEGORIAS.some((c) => ruta.startsWith(`/${c.id}/`));
 const actual = (href: string) => (href.startsWith('/#') ? false : ruta.startsWith(href));
 // «Hablar con Tramitia» lleva al cuadro para escribir: el de salud dentro de /salud/, el del inicio en el resto.

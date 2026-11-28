@@ -25,8 +25,19 @@ export const autorizaciones: Flujo = {
   id: 'autorizaciones-y-cirugias',
   titulo: 'No me autorizan un examen, procedimiento o cirugía',
   tituloCorto: 'Autorizaciones y cirugías',
+  palabraClave: 'EPS no autoriza cirugía',
+  h1: 'La EPS no me autoriza un examen, procedimiento o cirugía',
+  tituloSeo: 'EPS no autoriza cirugía o examen: qué hacer',
+  // Preguntas frecuentes: solo datos registrados en FUENTES.md
+  preguntas: [
+    { p: '¿Quién debe hacer el trámite de la autorización?', r: 'La IPS, es decir, la clínica o el hospital, lo hace directamente con la EPS. Ningún trámite de autorización se le puede trasladar a usted (Decreto-ley 019 de 2012, artículo 120).' },
+    { p: '¿Qué hago si la EPS no autoriza mi cirugía?', r: 'Haga un reclamo formal a la EPS: Tramitia le ayuda a escribirlo. Si no le responden o no le resuelven, puede acudir a la Superintendencia Nacional de Salud y, si es urgente, presentar una tutela.' },
+    { p: '¿Necesito autorización para que me atiendan en urgencias?', r: 'No. En una urgencia no le pueden exigir ninguna autorización administrativa para atenderle (Ley 1751 de 2015, artículo 14).' },
+    { p: '¿Las personas mayores tienen prioridad?', r: 'Sí. Las personas de 60 años o más son sujetos de especial protección y su atención no puede limitarse por trámites administrativos o económicos (Ley 1751 de 2015, artículo 11, y Ley 1276 de 2009).' },
+    { p: '¿La salud es un derecho?', r: 'Sí. La salud es un derecho fundamental e incluye el acceso oportuno a los servicios (Ley 1751 de 2015, artículo 2).' },
+  ],
   descripcion:
-    'Si la EPS no autoriza un examen, procedimiento o cirugía: el trámite lo hace la clínica, no usted. Qué hacer, qué pedir por escrito y cómo reclamar.',
+    '¿La EPS no autoriza su cirugía, examen o procedimiento? El trámite de la autorización lo hace la clínica, no usted. Qué hacer y cómo reclamar, paso a paso.',
   resumen: 'No le responden, se la negaron o no le dan fecha.',
   escalon: 1,
   intro: 'Le decimos qué dice la norma y qué hacer para que no le pongan más trámites.',

@@ -111,8 +111,20 @@ export const tutela: Flujo = {
   id: 'tutela',
   titulo: 'Hacer una tutela de salud',
   tituloCorto: 'Tutela de salud',
+  palabraClave: 'tutela de salud',
+  h1: 'Cómo hacer una tutela de salud contra la EPS',
+  tituloSeo: 'Tutela de salud contra la EPS: modelo en PDF',
+  // Preguntas frecuentes: solo datos registrados en FUENTES.md
+  preguntas: [
+    { p: '¿Necesito abogado para poner una tutela de salud?', r: 'No. La tutela no necesita abogado ni formalidades especiales. Se presenta por escrito y, en caso de urgencia o si la persona no sabe escribir, también de forma verbal (Decreto 2591 de 1991, artículo 14).' },
+    { p: '¿Puedo poner una tutela por mi mamá o mi papá?', r: 'Sí, cuando la persona no puede defenderse por sí misma. Usted actúa como agente oficioso y debe decirlo en la tutela (Decreto 2591 de 1991, artículo 10).' },
+    { p: '¿Cuánto se demora el juez en resolver una tutela?', r: 'El juez debe fallar dentro de los 10 días siguientes a la presentación, y el plazo para cumplir el fallo no puede pasar de 48 horas (Decreto 2591 de 1991, artículo 29).' },
+    { p: '¿Se puede poner una tutela contra la EPS?', r: 'Sí. La tutela procede contra particulares encargados del servicio público de salud, como las EPS (Decreto 2591 de 1991, artículo 42).' },
+    { p: '¿Qué pasa si la EPS no cumple el fallo de tutela?', r: 'Incumplir el fallo es desacato y puede castigarse con arresto hasta de 6 meses y multa hasta de 20 salarios mínimos mensuales (Decreto 2591 de 1991, artículo 52).' },
+    { p: '¿Dónde presento la tutela?', r: 'Puede presentarla en línea en el portal Tutela en Línea de la Rama Judicial. La oficina de reparto le asigna el juez.' },
+  ],
   descripcion:
-    'Escriba una tutela de salud paso a paso, sin abogado, y descárguela en PDF. Incluye la versión para un familiar (agente oficioso) y cómo radicarla gratis.',
+    'Cómo hacer una tutela de salud contra la EPS paso a paso, sin abogado, y descargarla en PDF. Incluye la versión para un familiar (agente oficioso).',
   resumen: 'Cuando la EPS no responde o es urgente. No necesita abogado.',
   escalon: 4,
   intro: 'Le hacemos unas preguntas y armamos la tutela en PDF. No necesita abogado y presentarla es gratis.',

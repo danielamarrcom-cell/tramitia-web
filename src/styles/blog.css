@@ -1,0 +1,112 @@
+/* Blog: lista de guías y artículo. Mismo lenguaje visual del sitio (tarjetas suaves, degradado de la marca). */
+
+.seccion--compacta { padding: 3.5rem 0; }
+.titulo-bloque { margin: 0 0 1.5rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+.filtros .chip { text-decoration: none; min-height: 44px; }
+.filtros .chip:hover { border-color: var(--azul); color: var(--azul); }
+
+.etiqueta-cat {
+  display: inline-flex; width: fit-content; align-items: center; padding: 0.2rem 0.75rem; border-radius: 999px;
+  background: rgb(35 163 216 / 0.1); color: var(--azul-oscuro); font-size: 0.78rem; font-weight: 600; text-decoration: none;
+}
+a.etiqueta-cat:hover { background: rgb(35 163 216 / 0.18); }
+
+/* Tarjetas de guías */
+.guias-lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+/* En «Guías recientes» se ven las 6 más nuevas ya publicadas (las futuras las quita el servidor) */
+.guias-lista--recientes > li:nth-child(n + 7) { display: none; }
+.tarjeta-guia { gap: 0.6rem; }
+.tarjeta-guia .tarjeta__titulo { margin-top: 0.4rem; font-size: 1.12rem; }
+.tarjeta-guia__meta { margin-top: auto; padding-top: 0.6rem; font-size: 0.84rem; color: var(--tinta-suave); }
+
+/* Filas por tema */
+.guias-filas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.guias-filas li { margin: 0; }
+.guias-filas a {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.5rem 1.2rem; min-height: 64px; padding: 0.8rem 1.2rem;
+  border-radius: var(--radio); background: #fff; border: 1px solid var(--borde-suave); color: var(--tinta); text-decoration: none;
+  transition: border-color var(--rapido), box-shadow var(--medio) var(--curva), transform var(--medio) var(--curva);
+}
+.guias-filas a:hover { border-color: var(--borde-marca); box-shadow: var(--sombra); transform: translateY(-2px); }
+.guias-filas__titulo { font-weight: 600; }
+.guias-filas__fecha { font-size: 0.84rem; color: var(--tinta-suave); white-space: nowrap; }
+.guias-filas svg { width: 1.1em; height: 1.1em; color: var(--azul); transition: transform var(--rapido) var(--curva); }
+.guias-filas a:hover svg { transform: translateX(3px); }
+@media (max-width: 640px) { .guias-filas a { grid-template-columns: 1fr auto; } .guias-filas__fecha { grid-row: 2; } }
+
+/* ── Artículo ── */
+.articulo-cabeza .contenedor { padding-top: 2.4rem; padding-bottom: 3.2rem; }
+.articulo-cabeza .etiqueta-cat { margin-top: 1.4rem; }
+.articulo-cabeza h1 { max-width: 26ch; margin: 0.8rem 0 0; font-size: clamp(2rem, 4.6vw, 3rem); }
+.articulo-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 1.4rem 0 0; font-size: 0.88rem; color: var(--tinta-suave); }
+.articulo-meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.articulo-meta svg { width: 1.05em; height: 1.05em; color: var(--azul); }
+
+.articulo-rejilla { display: grid; gap: 2.5rem; padding-top: 2.5rem; padding-bottom: 2rem; }
+@media (min-width: 1024px) { .articulo-rejilla { grid-template-columns: minmax(0, 1fr) 18rem; gap: 4rem; } }
+.articulo { min-width: 0; max-width: 46rem; }
+
+.respuesta { margin: 0 0 2rem; padding: 1.4rem 1.5rem; border-radius: var(--radio-grande); background: linear-gradient(135deg, #f0f8fe 0%, #effaf6 100%); border: 1px solid var(--borde-marca); }
+.respuesta__titulo { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--azul); }
+.respuesta__titulo svg { width: 1.1em; height: 1.1em; }
+.respuesta p:last-child { margin: 0; font-size: 1.08rem; color: var(--tinta); }
+
+/* Texto de la guía */
+.prosa { font-size: 1.04rem; }
+.prosa h2 { margin: 2.6rem 0 0.8rem; font-size: clamp(1.4rem, 3vw, 1.75rem); scroll-margin-top: calc(var(--alto-encabezado) + 1rem); }
+.prosa h3 { margin: 1.8rem 0 0.5rem; font-size: 1.15rem; }
+.prosa p, .prosa li { color: var(--tinta); }
+.prosa ul, .prosa ol { padding-left: 1.3rem; }
+.prosa li { margin-bottom: 0.5rem; }
+.prosa li::marker { color: var(--azul); font-weight: 700; }
+.prosa a { font-weight: 600; }
+.prosa blockquote { margin: 1.6rem 0; padding: 1rem 1.3rem; border-radius: var(--radio); background: var(--azul-claro); border: 1px solid var(--borde-marca); }
+.prosa blockquote p { margin: 0; }
+.prosa table { width: 100%; margin: 1.4rem 0; border-collapse: separate; border-spacing: 0; font-size: 0.94rem; border: 1px solid var(--borde-suave); border-radius: var(--radio); overflow: hidden; }
+/* En celular, las tablas anchas se desplazan de lado sin romper la página */
+@media (max-width: 640px) { .prosa table { display: block; overflow-x: auto; } }
+.prosa th, .prosa td { padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde-suave); }
+.prosa thead th { background: var(--fondo-suave); font-weight: 700; color: var(--tinta); }
+.prosa tbody tr:last-child td { border-bottom: 0; }
+.prosa tbody tr:hover td { background: #fafcfe; }
+
+/* Índice */
+.indice { padding: 1.2rem 1.3rem; border-radius: var(--radio); background: #fff; border: 1px solid var(--borde-suave); box-shadow: var(--sombra); }
+.indice__titulo, .indice > summary { margin: 0 0 0.6rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave); }
+.indice ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.92rem; }
+.indice li { margin: 0; }
+.indice a { color: var(--tinta); text-decoration: none; }
+.indice a:hover { color: var(--azul); text-decoration: underline; }
+.indice--movil { margin-bottom: 1.6rem; box-shadow: none; }
+.indice--movil > summary { margin: 0; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.indice--movil[open] > summary { margin-bottom: 0.6rem; }
+@media (min-width: 1024px) { .indice--movil { display: none; } }
+.articulo-lado { display: none; }
+@media (min-width: 1024px) {
+  .articulo-lado { display: grid; gap: 1.2rem; align-content: start; position: sticky; top: calc(var(--alto-encabezado) + 1.2rem); max-height: calc(100vh - var(--alto-encabezado) - 2rem); overflow: auto; }
+}
+.lado-cta { padding: 1.3rem; border-radius: var(--radio); background: var(--fondo-suave); border: 1px solid var(--borde-suave); }
+.lado-cta__titulo { margin: 0 0 0.4rem; font-weight: 700; }
+.lado-cta p { font-size: 0.92rem; color: var(--tinta-suave); }
+.lado-cta .boton { width: 100%; min-height: 48px; font-size: 0.92rem; padding-inline: 1rem; }
+
+/* Llamado al trámite */
+.cta-tramite {
+  display: grid; gap: 1rem; align-items: center; margin: 2.5rem 0; padding: 1.5rem; border-radius: var(--radio-grande);
+  background: #fff; border: 1px solid var(--borde-marca); box-shadow: var(--sombra);
+}
+@media (min-width: 720px) { .cta-tramite { grid-template-columns: auto 1fr auto; } }
+.cta-tramite__titulo { margin: 0 0 0.25rem; font-weight: 700; font-size: 1.08rem; }
+.cta-tramite p:last-child { margin: 0; color: var(--tinta-suave); font-size: 0.94rem; }
+
+/* Fuentes */
+.fuentes { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid var(--borde-suave); }
+.fuentes h2 { margin: 0 0 0.8rem; font-size: 1.2rem; }
+.fuentes ol { padding-left: 1.2rem; font-size: 0.92rem; }
+.fuentes li { margin-bottom: 0.4rem; }
+.aviso-informativo { margin-top: 1.2rem; font-size: 0.84rem; color: var(--tinta-suave); }
+
+/* Inicio y salud: solo 3 guías */
+.guias-lista--tres > li:nth-child(n + 4) { display: none; }
+.centrado-botones { justify-content: center; margin-top: 2rem; }

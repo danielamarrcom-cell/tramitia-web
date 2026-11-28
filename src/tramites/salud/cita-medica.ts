@@ -21,8 +21,19 @@ export const citaMedica: Flujo = {
   id: 'cita-medica',
   titulo: 'Necesito una cita médica',
   tituloCorto: 'Cita médica',
+  palabraClave: 'cita médica EPS',
+  h1: 'Necesito una cita médica con la EPS',
+  tituloSeo: 'Cita médica EPS: plazos y qué hacer',
+  // Preguntas frecuentes: solo datos registrados en FUENTES.md
+  preguntas: [
+    { p: '¿Cuánto tiempo tiene la EPS para darme una cita de medicina general?', r: 'Máximo 3 días hábiles desde que la pide, salvo que usted pida una fecha posterior. Aplica también a odontología general (Resolución 1552 de 2013, artículo 1).' },
+    { p: '¿La EPS puede decirme que no hay agenda para el especialista?', r: 'No. Las EPS deben tener agendas abiertas todos los días hábiles del año y no pueden negarse a recibir su solicitud ni a fijarle la fecha de la cita (Resolución 1552 de 2013, artículo 1).' },
+    { p: '¿Cuánto tarda la autorización de una cita con especialista?', r: 'Si la cita con el especialista necesita autorización previa, la EPS debe responder en máximo 5 días hábiles (Resolución 1552 de 2013, artículo 1, parágrafo 1).' },
+    { p: '¿Puedo pedir la cita médica sin ir a la EPS?', r: 'Sí. Las EPS deben tener canales no presenciales, como teléfono o página web, para pedir citas (Resolución 1552 de 2013, artículo 2).' },
+    { p: '¿Qué hago si la EPS no me da la cita médica?', r: 'Haga un reclamo formal a la EPS: Tramitia le ayuda a escribirlo y le dice hasta cuándo deben responder. Si no le responden o no le resuelven, puede acudir a la Superintendencia Nacional de Salud.' },
+  ],
   descripcion:
-    'Qué hacer si la EPS no le da una cita médica o con especialista: plazos que dice la norma, qué anotar y cómo reclamar. Gratis y sin registro.',
+    'Cita médica con la EPS: qué hacer si no le dan cita con medicina general o con el especialista, los plazos que dice la norma y cómo reclamar. Gratis.',
   resumen: 'No hay agenda, no le contestan o le dieron la cita para muy lejos.',
   escalon: 1,
   intro: 'Le hacemos unas preguntas cortas y le decimos qué dice la norma, qué hacer y hasta cuándo debe esperar.',

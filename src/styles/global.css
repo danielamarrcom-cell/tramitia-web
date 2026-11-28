@@ -270,7 +270,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   transition: transform var(--medio) var(--curva), box-shadow var(--medio) var(--curva), border-color var(--medio);
 }
 a.tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra-fuerte); border-color: var(--borde-marca); color: var(--tinta); }
-.tarjeta__titulo { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; color: var(--tinta); margin-top: 0.9rem; line-height: 1.3; }
+.tarjeta__titulo { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; color: var(--tinta); margin: 0.9rem 0 0; line-height: 1.3; }
 .tarjeta__texto { color: var(--tinta-suave); }
 .tarjeta__accion { margin-top: auto; padding-top: 1rem; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--azul); text-decoration: none; }
 .tarjeta__accion svg { width: 1.05em; height: 1.05em; transition: transform var(--medio) var(--curva); }

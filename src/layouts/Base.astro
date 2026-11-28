@@ -11,10 +11,28 @@ interface Props {
   /** false para páginas que no deben aparecer en Google (por ejemplo, textos legales en revisión). */
   indexar?: boolean;
   jsonLd?: Record<string, unknown>;
+  /** Palabra clave principal de la página (va en los datos estructurados WebPage). */
+  palabraClave?: string;
+  /** Fecha (AAAA-MM-DD) en que se revisó el contenido con las fuentes oficiales. */
+  revisado?: string;
 }
-const { titulo, descripcion, indexar = true, jsonLd } = Astro.props;
+const { titulo, descripcion, indexar = true, jsonLd, palabraClave, revisado } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site).toString();
 const tituloCompleto = titulo.includes('Tramitia') ? titulo : `${titulo} | Tramitia`;
+// Datos estructurados de cada página (WebPage), enlazados con el sitio y la organización del inicio.
+const pagina = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonica}#pagina`,
+  url: canonica,
+  name: tituloCompleto,
+  description: descripcion,
+  inLanguage: 'es-CO',
+  isPartOf: { '@id': 'https://tramitia.org/#sitio' },
+  publisher: { '@id': 'https://tramitia.org/#organizacion' },
+  ...(palabraClave ? { keywords: palabraClave } : {}),
+  ...(revisado ? { lastReviewed: revisado } : {}),
+};
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -45,6 +63,7 @@ const tituloCompleto = titulo.includes('Tramitia') ? titulo : `${titulo} | Trami
     <meta name="twitter:card" content="summary_large_image" />
     <script src="/js/preferencias.js" is:inline></script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {indexar && <script type="application/ld+json" set:html={JSON.stringify(pagina)} />}
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>

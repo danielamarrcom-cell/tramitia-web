@@ -106,10 +106,24 @@ export interface Resultado {
   siguientes?: Siguiente[];
 }
 
+/** Pregunta frecuente: se muestra en la página y va en los datos estructurados FAQPage (texto idéntico). */
+export interface Pregunta {
+  p: string;
+  r: string;
+}
+
 export interface Flujo {
   id: string;
   titulo: string;
   tituloCorto: string;
+  /** Palabra clave principal de la página (va en el título, la descripción, el H1 y las preguntas). */
+  palabraClave: string;
+  /** H1 de la página (incluye la palabra clave). */
+  h1: string;
+  /** Título para Google (etiqueta <title>), con la palabra clave al inicio. */
+  tituloSeo: string;
+  /** Preguntas frecuentes (solo con datos registrados en FUENTES.md). */
+  preguntas: Pregunta[];
   /** Descripción para Google. */
   descripcion: string;
   /** Texto de la tarjeta en el inicio. */

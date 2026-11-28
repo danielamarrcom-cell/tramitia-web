@@ -72,7 +72,7 @@ La web se diseña para que la persona mayor pueda usarla sola, pero tiene un **m
 ### Fase 1: piloto gratis (para el fellowship)
 Todo el flujo de salud, guías y documentos en PDF, **gratis, sin cuenta y sin que Tramitia reciba datos de salud**. Los objetivos son demostrar tracción, validar qué trámites se usan más y si las familias pagarían, y ganar confianza.
 
-Para medir la disposición a pagar sin cobrar todavía, hay una **lista de espera de «Tramitia Familia»**: correo, nombre opcional y ciudad, con autorización expresa y **sin datos de salud**.
+Para medir la disposición a pagar sin cobrar todavía, hay una **lista de espera de «Tramitia Familia»**: correo y, opcionales, celular, nombre y ciudad, con autorización expresa y **sin datos de salud**.
 
 El modelo de pago de abajo es una **hipótesis que el piloto debe validar**.
 
@@ -170,7 +170,7 @@ Inicio: **«¿Qué te está pasando con la salud?»**, con botones grandes. Si l
 | Flujos y contenido | Archivos de datos (colecciones de Astro): cada trámite es un archivo con preguntas, rutas, plazos y fuentes | **Agregar trámites nuevos sin tocar código**: así crece después de salud |
 | PDF | Se genera en el navegador (pdf-lib) | Los datos de salud **nunca salen del dispositivo** en la fase 1 |
 | Analítica | Solo contadores anónimos propios con una lista cerrada de eventos en Workers Analytics Engine (nunca texto ni identificadores); sin script de terceros | Mide tracción para el fellowship sin datos personales y sin banner de cookies |
-| Lista de espera | Formulario propio que guarda en Cloudflare D1 (correo, nombre opcional, ciudad) con casilla de autorización | El único dato personal que se guarda en el piloto, y no es sensible |
+| Lista de espera | Formulario propio que guarda en Cloudflare D1 (correo; celular, nombre y ciudad opcionales) con casilla de autorización | El único dato personal que se guarda en el piloto, y no es sensible |
 | Seguridad | CSP estricta, HSTS, `Referrer-Policy: no-referrer`, sin terceros, verificación en dos pasos en todas las cuentas, `npm audit` y Dependabot, y una **prueba automática de privacidad** que detiene el despliegue si detecta una fuga | Detalle en [SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md) |
 | Fase 2 | Cloudflare D1 (base de datos), inicio de sesión con enlace al correo, Cron Triggers para recordatorios, correo transaccional y pasarela de pagos colombiana (Wompi o Mercado Pago, a decidir) | Todo dentro de Cloudflare |
 
@@ -246,7 +246,7 @@ El detalle completo está en **[SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md)**. E
 | Objetivo de la fase 1 | **Piloto** para medir tracción y postular a fellowships y convocatorias |
 | Datos de salud en el piloto | **Tramitia no los recibe ni los guarda**: todo en el navegador de la persona, verificado con una prueba automática |
 | Guardado en el dispositivo | Desactivado por defecto; la persona lo activa con una casilla, y se borra solo a los 30 días |
-| Datos que sí se guardan | Lista de espera (correo, nombre opcional, ciudad) con autorización expresa; estadísticas anónimas |
+| Datos que sí se guardan | Lista de espera (correo; celular, nombre y ciudad opcionales) con autorización expresa; estadísticas anónimas |
 
 ## 12. Pendientes tuyos
 

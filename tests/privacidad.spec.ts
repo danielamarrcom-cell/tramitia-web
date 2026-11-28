@@ -102,16 +102,17 @@ test('borrar mis datos elimina el caso del dispositivo', async ({ page }) => {
   expect(despues).toEqual([]);
 });
 
-test('lista de espera: solo envía correo, nombre, ciudad y la autorización', async ({ page }) => {
+test('lista de espera: solo envía correo, celular, nombre, ciudad y la autorización', async ({ page }) => {
   const { peticiones, revisar } = vigilar(page);
   await page.goto('/familia/');
   await page.locator('#le-correo').fill(`prueba-${Date.now()}@ejemplo.com`);
+  await page.locator('#le-celular').fill('300 123 4567');
   await page.locator('[name="autoriza"]').check();
-  await page.getByRole('button', { name: 'Inscribirme' }).click();
+  await page.getByRole('button', { name: 'Quiero que me avisen' }).click();
   await expect(page.locator('#le-mensaje')).toContainText(/Listo|abrirá muy pronto/);
-  const envio = peticiones.find((p) => p.url.endsWith('/api/lista-espera'));
+  const envio = peticiones.find((p) => p.url.endsWith('/api/lista-espera') && p.cuerpo);
   expect(envio).toBeTruthy();
-  expect(Object.keys(JSON.parse(envio!.cuerpo)).sort()).toEqual(['autoriza', 'ciudad', 'correo', 'nombre', 'sitio_web', 'version']);
+  expect(Object.keys(JSON.parse(envio!.cuerpo)).sort()).toEqual(['autoriza', 'celular', 'ciudad', 'correo', 'nombre', 'sitio_web', 'version']);
   revisar();
 });
 
@@ -177,4 +178,29 @@ test('«Aa» cambia el tamaño de la letra y lo recuerda en este dispositivo', a
   await page.getByRole('button', { name: 'Normal', exact: true }).click();
   await expect(page.locator('html')).not.toHaveAttribute('data-tamano', /.*/);
   expect(await page.evaluate(() => localStorage.getItem('tramitia:tamano'))).toBeNull();
+});
+
+test('blog: solo muestra guías publicadas, con sus datos estructurados', async ({ page, request }) => {
+  const hoy = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+  const indice: { slug: string; publicado: string }[] = (await import('../worker/blog-indice.json', { with: { type: 'json' } })).default;
+  const publicadas = indice.filter((g) => g.publicado <= hoy);
+  const futuras = indice.filter((g) => g.publicado > hoy);
+  expect(publicadas.length).toBeGreaterThan(0);
+  // Las futuras responden 404 y no aparecen en la lista, el sitemap ni el RSS
+  for (const g of futuras.slice(0, 3)) expect((await request.get(`/blog/${g.slug}/`)).status()).toBe(404);
+  const sitemap = await (await request.get('/sitemap-blog.xml')).text();
+  const rss = await (await request.get('/blog/rss.xml')).text();
+  for (const g of futuras) {
+    expect(sitemap).not.toContain(`/blog/${g.slug}/`);
+    expect(rss).not.toContain(`/blog/${g.slug}/`);
+  }
+  for (const g of publicadas) expect(sitemap).toContain(`/blog/${g.slug}/`);
+  await page.goto('/blog/');
+  const fechas = await page.locator('[data-publica]').evaluateAll((els) => els.map((e) => e.getAttribute('data-publica') ?? ''));
+  expect(fechas.every((f) => f <= hoy)).toBe(true);
+  // Una guía publicada: un H1 y los datos estructurados del artículo, la miga y las preguntas
+  await page.goto(`/blog/${publicadas[0].slug}/`);
+  await expect(page.locator('h1')).toHaveCount(1);
+  const tipos = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((e) => JSON.parse(e.textContent ?? '{}')['@type']));
+  expect(tipos).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage', 'WebPage']));
 });

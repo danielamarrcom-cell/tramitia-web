@@ -1,0 +1,35 @@
+---
+// Últimas guías del blog (se ven las 3 más recientes ya publicadas; el Worker quita las que todavía no salen).
+import Icono from './Icono.astro';
+import { guias, urlGuia, CATEGORIAS_BLOG } from '../lib/blog.ts';
+import '../styles/blog.css';
+interface Props { suave?: boolean }
+const { suave = false } = Astro.props;
+const todas = await guias();
+---
+{todas.length > 0 && (
+  <section class:list={['seccion', { 'seccion--suave': suave }]} aria-labelledby="titulo-guias">
+    <div class="contenedor">
+      <div class="seccion__cabeza" data-aparecer>
+        <p class="antetitulo">Blog</p>
+        <h2 id="titulo-guias">Guías para resolver <span class="resaltado">problemas con la EPS</span></h2>
+        <p>Respuestas claras a las preguntas más comunes, con la norma de donde sale cada dato.</p>
+      </div>
+      <ul class="tarjetas guias-lista guias-lista--tres">
+        {todas.map((g) => (
+          <li data-publica={g.data.publicado}>
+            <a class="tarjeta tarjeta-guia" href={urlGuia(g)}>
+              <span class="etiqueta-cat">{CATEGORIAS_BLOG[g.data.categoria]}</span>
+              <h3 class="tarjeta__titulo">{g.data.titulo}</h3>
+              <span class="tarjeta__texto">{g.data.descripcion}</span>
+              <span class="tarjeta__accion">Leer la guía <Icono nombre="flecha" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="botones centrado-botones">
+        <a class="boton boton--secundario" href="/blog/">Ver todas las guías</a>
+      </div>
+    </div>
+  </section>
+)}

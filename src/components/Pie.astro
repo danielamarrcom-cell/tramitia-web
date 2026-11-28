@@ -13,7 +13,7 @@ const hablar = ruta.startsWith('/salud/') ? '/salud/#hablar' : '/#hablar';
 const columnas = [
   { titulo: 'Trámites', enlaces: CATEGORIAS.map((c) => [c.nombre, `/${c.id}/`, c.estado === 'activo' ? '' : 'Pronto']) },
   { titulo: 'Salud', enlaces: FLUJOS_SALUD.map((f) => [f.tituloCorto, `/salud/${f.id}/`, '']) },
-  { titulo: 'Tramitia', enlaces: [['Cómo funciona', '/#como-funciona', ''], ['Para familias', '/familia/', ''], ['Su privacidad', '/tu-privacidad/', ''], ['Política de tratamiento de datos', '/legal/politica-de-datos/', ''], ['Términos de uso', '/legal/terminos/', '']] },
+  { titulo: 'Tramitia', enlaces: [['Cómo funciona', '/#como-funciona', ''], ['Blog de salud', '/blog/', ''], ['Para familias', '/familia/', ''], ['Su privacidad', '/tu-privacidad/', ''], ['Política de tratamiento de datos', '/legal/politica-de-datos/', ''], ['Términos de uso', '/legal/terminos/', '']] },
 ];
 const garantias = [
   { icono: 'candado', texto: 'Lo que escribe se queda en su celular' },

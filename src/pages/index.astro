@@ -3,6 +3,8 @@
 import Base from '../layouts/Base.astro';
 import HeroConversacion from '../components/HeroConversacion.astro';
 import Icono from '../components/Icono.astro';
+import Preguntas from '../components/Preguntas.astro';
+import GuiasRecientes from '../components/GuiasRecientes.astro';
 import { CATEGORIAS } from '../tramites/categorias.ts';
 import { FLUJOS_SALUD } from '../tramites/salud/index.ts';
 
@@ -22,6 +24,15 @@ const confianza = [
   { icono: 'control', titulo: 'Usted tiene el control', texto: 'Revisa el documento, lo firma y lo presenta usted. Nadie hace trámites a su nombre.' },
 ] as const;
 
+const preguntas = [
+  { p: '¿Qué es Tramitia?', r: 'Una guía gratuita para hacer trámites en Colombia paso a paso. Le explicamos qué dice la norma, hasta cuándo debe esperar y le preparamos los documentos. Empezamos por los trámites de salud con la EPS.' },
+  { p: '¿Tramitia es una entidad del Estado?', r: 'No. Tramitia es una plataforma independiente: no es una entidad del Estado ni una EPS, y no presta asesoría jurídica ni médica. Le explica el trámite y le lleva a los canales oficiales.' },
+  { p: '¿Cuánto cuesta usar Tramitia?', r: 'Nada. Tramitia es gratis y no necesita registrarse.' },
+  { p: '¿Qué trámites puedo hacer en Tramitia?', r: 'Hoy, los trámites de salud: citas médicas, medicamentos, autorizaciones y cirugías, reclamos a la EPS, quejas ante la Supersalud y tutelas. Muy pronto: pensión, subsidios, documentos de identidad, servicios públicos, bancos, impuestos y tránsito.' },
+  { p: '¿Puedo hacer los trámites de mi mamá o mi papá?', r: 'Sí. En cada trámite de salud elija «Para otra persona» y la guía y los documentos se ajustan para que usted haga el trámite por su familiar.' },
+  { p: '¿Qué pasa con lo que escribo en Tramitia?', r: 'Se queda en su celular o computador. Tramitia no lo recibe ni lo guarda, y usted puede borrarlo cuando quiera.' },
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -31,8 +42,9 @@ const jsonLd = {
 };
 ---
 <Base
-  titulo="Tramitia: sus trámites en Colombia, a un clic"
-  descripcion="Trámites de salud, pensión, subsidios, servicios públicos y más, explicados paso a paso para usted y su familia. Gratis, sin registrarse y con fuentes oficiales."
+  titulo="Trámites en Colombia paso a paso y gratis | Tramitia"
+  palabraClave="trámites en Colombia"
+  descripcion="Trámites en Colombia explicados paso a paso: salud con la EPS hoy y muy pronto pensión, subsidios, servicios públicos y más. Para usted o su familia, gratis y sin registrarse."
   jsonLd={jsonLd}
 >
   <HeroConversacion
@@ -66,7 +78,7 @@ const jsonLd = {
         </ul>
       </div>
 
-      <p class="rejilla__titulo" data-aparecer>Muy pronto</p>
+      <h3 class="rejilla__titulo" data-aparecer>Muy pronto</h3>
       <ul class="proximos" data-aparecer>
         {proximas.map((c) => (
           <li>
@@ -75,7 +87,7 @@ const jsonLd = {
                 <span class="icono-tile"><Icono nombre={c.icono} /></span>
                 <span class="estado estado--pronto">Pronto</span>
               </span>
-              <span class="tarjeta__titulo">{c.nombre}</span>
+              <h3 class="tarjeta__titulo">{c.nombre}</h3>
               <span class="tarjeta__texto">{c.resumen}</span>
             </a>
           </li>
@@ -94,7 +106,7 @@ const jsonLd = {
         {pasos.map((p) => (
           <li class="tarjeta">
             <span class="numero-grande resaltado" aria-hidden="true">{p.n}</span>
-            <span class="tarjeta__titulo">{p.titulo}</span>
+            <h3 class="tarjeta__titulo">{p.titulo}</h3>
             <span>{p.texto}</span>
             <ul class="lista-check">{p.puntos.map((x) => <li><Icono nombre="check" />{x}</li>)}</ul>
           </li>
@@ -114,7 +126,7 @@ const jsonLd = {
         {confianza.map((c) => (
           <li class="tarjeta">
             <span class="icono-tile"><Icono nombre={c.icono} /></span>
-            <span class="tarjeta__titulo">{c.titulo}</span>
+            <h3 class="tarjeta__titulo">{c.titulo}</h3>
             <span class="tarjeta__texto">{c.texto}</span>
           </li>
         ))}
@@ -131,12 +143,16 @@ const jsonLd = {
       </div>
       <div class="tarjeta" data-aparecer>
         <span class="icono-tile"><Icono nombre="familia" /></span>
-        <span class="tarjeta__titulo">Muy pronto: Tramitia Familia</span>
+        <h3 class="tarjeta__titulo">Muy pronto: Tramitia Familia</h3>
         <span class="tarjeta__texto">Los trámites de varias personas en un solo lugar y recordatorios cuando se vence un plazo.</span>
         <a class="tarjeta__accion" href="/familia/">Conocer Tramitia Familia <Icono nombre="flecha" /></a>
       </div>
     </div>
   </section>
+
+  <GuiasRecientes />
+
+  <Preguntas titulo="Preguntas sobre los" resaltado="trámites en Colombia" preguntas={preguntas} suave />
 
   <div class="contenedor">
     <p class="revisado centrado revisado--cierre">Información revisada el 26 de noviembre de 2026 con fuentes oficiales.</p>

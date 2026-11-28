@@ -31,8 +31,19 @@ export const quejaSupersalud: Flujo = {
   id: 'queja-supersalud',
   titulo: 'Quejarse ante la Supersalud',
   tituloCorto: 'Queja ante la Supersalud',
+  palabraClave: 'queja ante la Supersalud',
+  h1: 'Cómo poner una queja ante la Supersalud',
+  tituloSeo: 'Queja ante la Supersalud: cómo ponerla',
+  // Preguntas frecuentes: solo datos registrados en FUENTES.md
+  preguntas: [
+    { p: '¿Cuándo puedo poner una queja ante la Supersalud?', r: 'Cuando ya le reclamó a la EPS y no le respondió a tiempo o no le resolvió. Si la EPS no responde, puede informar la situación a la Superintendencia Nacional de Salud.' },
+    { p: '¿Por dónde se pone una queja ante la Supersalud?', r: 'Por el formulario de PQRD en la página de la Supersalud, por la línea gratuita nacional 01 8000 513 700 o en persona en la Carrera 13 n.° 28-08, Bogotá. Confirme siempre los canales en la página oficial.' },
+    { p: '¿Qué necesito tener a mano para poner la queja?', r: 'El número de radicado del reclamo que le hizo a la EPS, la fecha en que lo presentó y la respuesta, si se la dieron.' },
+    { p: '¿Tramitia pone la queja por mí?', r: 'No. Tramitia le prepara el texto de la queja para que usted lo copie en el formulario oficial de la Supersalud y la presente.' },
+    { p: '¿Cuánto tiempo tiene la EPS para responder antes de ir a la Supersalud?', r: 'Máximo 24 horas si hay riesgo vital, 48 horas si el riesgo es priorizado y 72 horas si es simple, en horas corridas (Supersalud, Circular Externa 2023151000000010-5 de 2023).' },
+  ],
   descripcion:
-    'Cómo poner una queja contra la EPS ante la Superintendencia Nacional de Salud: canales oficiales y un texto listo para copiar en el formulario.',
+    'Cómo poner una queja ante la Supersalud contra la EPS: cuándo hacerlo, canales oficiales y un texto listo para copiar en el formulario.',
   resumen: 'Si la EPS no le responde o no le resuelve. Le dejamos el texto listo para copiar.',
   escalon: 3,
   intro: 'Le preparamos el texto de su queja para copiarlo en el formulario oficial de la Supersalud, y le decimos por dónde presentarla.',

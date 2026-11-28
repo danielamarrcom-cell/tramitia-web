@@ -1,0 +1,41 @@
+---
+// Preguntas frecuentes: acordeón accesible (details/summary, sin JavaScript) + datos estructurados FAQPage para Google.
+// - Cada pregunta es un H3 dentro de la sección (H2), para que la jerarquía de títulos quede bien.
+// - El texto de las respuestas en los datos estructurados es exactamente el mismo que se ve en la página.
+// - Las respuestas de salud solo usan datos registrados en FUENTES.md.
+import type { Pregunta } from '../tramites/tipos.ts';
+interface Props {
+  titulo: string;
+  resaltado?: string;
+  antetitulo?: string;
+  bajada?: string;
+  preguntas: Pregunta[];
+  id?: string;
+  suave?: boolean;
+}
+const { titulo, resaltado, antetitulo = 'Preguntas frecuentes', bajada, preguntas, id = 'preguntas', suave = false } = Astro.props;
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+};
+---
+<section class:list={['seccion', { 'seccion--suave': suave }]} id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor preguntas">
+    <div class="seccion__cabeza" data-aparecer>
+      <p class="antetitulo">{antetitulo}</p>
+      <h2 id={`${id}-titulo`}>{titulo}{resaltado && <> <span class="resaltado">{resaltado}</span></>}</h2>
+      {bajada && <p>{bajada}</p>}
+    </div>
+    <div class="acordeon" data-aparecer>
+      {preguntas.map((q) => (
+        <details class="acordeon__item">
+          <summary><h3 class="acordeon__pregunta">{q.p}</h3><span class="acordeon__icono" aria-hidden="true"></span></summary>
+          <p>{q.r}</p>
+        </details>
+      ))}
+    </div>
+    <slot />
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(datos)} />

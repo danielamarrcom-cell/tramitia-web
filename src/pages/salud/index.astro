@@ -6,19 +6,30 @@ import Escalera from '../../components/Escalera.astro';
 import AvisoUrgencias from '../../components/AvisoUrgencias.astro';
 import Migas from '../../components/Migas.astro';
 import Icono from '../../components/Icono.astro';
+import Preguntas from '../../components/Preguntas.astro';
+import GuiasRecientes from '../../components/GuiasRecientes.astro';
 import { FLUJOS_SALUD, ICONO_FLUJO } from '../../tramites/salud/index.ts';
 import { categoriaPorId } from '../../tramites/categorias.ts';
 
 const salud = categoriaPorId('salud')!;
 const ejemplos = ['La EPS no le entrega un medicamento a mi mamá', 'No me dan la cita con el especialista', 'Le negaron una cirugía a mi papá', 'Quiero poner una tutela'];
 const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Salud' }];
+// Preguntas frecuentes: solo datos registrados en FUENTES.md
+const preguntas = [
+  { p: '¿Qué hago si tengo un problema con la EPS?', r: 'Siga la ruta: primero pídale el servicio a la EPS; si no le cumple, haga un reclamo; si no le responde o no le resuelve, acuda a la Supersalud; y si es urgente o nada funcionó, presente una tutela. Tramitia le acompaña en cada paso.' },
+  { p: '¿Cuánto tiempo tiene la EPS para darme una cita de medicina general?', r: 'Máximo 3 días hábiles desde que la pide, salvo que usted pida una fecha posterior (Resolución 1552 de 2013, artículo 1).' },
+  { p: '¿Hasta cuándo debe entregarme la EPS un medicamento pendiente?', r: 'Máximo 48 horas desde que usted fue a reclamarlo (Decreto-ley 019 de 2012, artículo 131, y Resolución 1604 de 2013, artículo 1).' },
+  { p: '¿Cuánto tarda la EPS en responder un reclamo?', r: 'Máximo 24 horas si hay riesgo vital, 48 horas si el riesgo es priorizado y 72 horas si es simple, en horas corridas (Supersalud, Circular Externa 2023151000000010-5 de 2023).' },
+  { p: '¿Me pueden poner a hacer los trámites de autorización?', r: 'No. El trámite de autorización lo hace la clínica o el hospital directamente con la EPS, y ningún trámite se le puede trasladar a usted (Decreto-ley 019 de 2012, artículo 120).' },
+  { p: '¿Necesito autorización para que me atiendan en urgencias?', r: 'No. En una urgencia no le pueden exigir ninguna autorización administrativa para atenderle (Ley 1751 de 2015, artículo 14).' },
+];
 ---
-<Base titulo="Trámites de salud con la EPS, paso a paso" descripcion={salud.descripcion}>
+<Base titulo={salud.tituloSeo} descripcion={salud.descripcion} palabraClave={salud.palabraClave} revisado="2026-11-26">
   <HeroConversacion
     miga={miga}
     insignia="Trámites de salud"
-    titulo="Sus trámites de salud,"
-    resaltado="paso a paso y sin enredos"
+    titulo="Problemas con la EPS:"
+    resaltado="qué hacer, paso a paso"
     bajada="Citas, medicamentos, autorizaciones, reclamos y tutelas. Le decimos qué hacer, hasta cuándo esperar y le preparamos el documento."
     ejemplos={ejemplos}
   />
@@ -36,7 +47,7 @@ const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Salud' }];
           <li>
             <a class="tarjeta" href={`/salud/${f.id}/`}>
               <span class="icono-tile"><Icono nombre={ICONO_FLUJO[f.id as keyof typeof ICONO_FLUJO]} /></span>
-              <span class="tarjeta__titulo">{f.titulo}</span>
+              <h3 class="tarjeta__titulo">{f.titulo}</h3>
               <span class="tarjeta__texto">{f.resumen}</span>
               <span class="tarjeta__accion">Empezar <Icono nombre="flecha" /></span>
             </a>
@@ -80,6 +91,11 @@ const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Salud' }];
       </div>
     </div>
   </section>
+
+  <GuiasRecientes />
+
+  <Preguntas titulo="Preguntas sobre" resaltado="problemas con la EPS" preguntas={preguntas} suave
+    bajada="Respuestas cortas, con la norma de donde sale cada dato." />
 
   <div class="contenedor">
     <AvisoUrgencias />

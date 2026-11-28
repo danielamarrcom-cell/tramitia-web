@@ -62,7 +62,7 @@ Lo que sí recibe Tramitia en el piloto es poco y no sensible: estadísticas an�
 | Eventos anónimos (flujo iniciado o terminado, PDF descargado, «¿Te sirvió? Sí/No») | Solo **contadores**, nunca texto | Cloudflare Workers Analytics Engine | 3 meses | Se informa en la política |
 | Registros técnicos (dirección IP, página, navegador) | Los procesa Cloudflare para entregar la web | Cloudflare | Mínimo posible; sin registros persistentes de las peticiones | Se informa en la política |
 | Correo a `info@tramitia.org` | Sí, si la persona escribe | Buzón de Tramitia | **6 meses**, luego se borra | Conducta inequívoca de quien escribe, más aviso |
-| **Lista de espera** de Tramitia Familia (correo, nombre opcional, ciudad) | Sí, **con casilla de autorización** | Base de datos propia en Cloudflare (D1) | Hasta que se lance la fase 2 o la persona pida salir | Autorización expresa. **Nunca se piden datos de salud aquí** |
+| **Lista de espera** de Tramitia Familia (correo; celular, nombre y ciudad opcionales; desde el 2026-11-28 con autorización v2 que menciona el celular) | Sí, **con casilla de autorización** | Base de datos propia en Cloudflare (D1) | Hasta que se lance la fase 2 o la persona pida salir | Autorización expresa. **Nunca se piden datos de salud aquí** |
 | Entrevistas y pruebas con usuarios (para el fellowship) | Sí, con **consentimiento informado firmado** | Notas **anonimizadas** | Lo que dure el piloto | Consentimiento escrito; grabación solo si se autoriza aparte |
 | Testimonios | Sí, con **autorización específica de uso** | Web y postulaciones | Mientras la persona no la retire | Autorización expresa, **sin detalles de salud** |
 

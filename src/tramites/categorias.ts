@@ -34,15 +34,27 @@ export interface Categoria {
   intro: string;
   /** Trámites que incluirá (en las categorías próximas) o que incluye. */
   temas: string[];
+  /** SEO: palabra clave principal, H1 y título para Google. */
+  palabraClave: string;
+  h1: string;
+  tituloSeo: string;
+  /** Cómo se nombra el tema dentro de una frase («la guía de …»). */
+  tema: string;
+  /** Respuesta a «Mientras tanto, ¿a dónde acudo?» (solo entidades competentes, sin plazos ni requisitos: ver FUENTES.md). */
+  mientrasTanto?: string;
 }
 
 export const CATEGORIAS: Categoria[] = [
   {
     id: 'salud',
+    palabraClave: 'problemas con la EPS',
+    h1: 'Problemas con la EPS: qué hacer, paso a paso',
+    tituloSeo: 'Problemas con la EPS: qué hacer, paso a paso',
+    tema: 'salud',
     nombre: 'Salud',
     titulo: 'Trámites de salud con la EPS',
     descripcion:
-      'Citas, medicamentos, autorizaciones, cirugías, reclamos a la EPS, quejas ante la Supersalud y tutelas de salud, paso a paso y en palabras sencillas.',
+      '¿Problemas con la EPS? Qué hacer con citas, medicamentos, autorizaciones y cirugías, reclamos a la EPS, quejas ante la Supersalud y tutelas, paso a paso.',
     resumen: 'Citas, medicamentos, autorizaciones, reclamos a la EPS, Supersalud y tutelas.',
     estado: 'activo',
     icono: 'salud',
@@ -51,6 +63,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'pension',
+    palabraClave: 'trámites de pensión en Colombia',
+    h1: 'Trámites de pensión en Colombia',
+    tituloSeo: 'Trámites de pensión en Colombia: guía (pronto)',
+    tema: 'pensión',
+    mientrasTanto: 'Si está en el régimen público, a Colpensiones; si está en un fondo privado, a su fondo de pensiones. Use siempre sus canales oficiales.',
     nombre: 'Pensión',
     titulo: 'Trámites de pensión',
     descripcion: 'Muy pronto en Tramitia: historia laboral, solicitud de pensión y reclamos a su fondo, explicados paso a paso para usted y su familia.',
@@ -63,6 +80,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'subsidios',
+    palabraClave: 'subsidios para el adulto mayor',
+    h1: 'Subsidios y ayudas para el adulto mayor',
+    tituloSeo: 'Subsidios para el adulto mayor y Sisbén (pronto)',
+    tema: 'subsidios y ayudas',
+    mientrasTanto: 'A la oficina del Sisbén o a la alcaldía de su municipio, que le informan qué programas hay y cómo inscribirse.',
     nombre: 'Subsidios y ayudas',
     titulo: 'Subsidios y ayudas para personas mayores',
     descripcion: 'Muy pronto en Tramitia: subsidios para personas mayores, Sisbén y reclamos sobre pagos, explicados paso a paso.',
@@ -74,6 +96,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'documentos',
+    palabraClave: 'duplicado de la cédula',
+    h1: 'Duplicado de la cédula, pasaporte y registro civil',
+    tituloSeo: 'Duplicado de la cédula y pasaporte: guía (pronto)',
+    tema: 'documentos de identidad',
+    mientrasTanto: 'La cédula y el registro civil los expide la Registraduría Nacional del Estado Civil, y el pasaporte, la Cancillería. Use siempre sus canales oficiales.',
     nombre: 'Documentos de identidad',
     titulo: 'Cédula, pasaporte y registro civil',
     descripcion: 'Muy pronto en Tramitia: duplicado de la cédula, pasaporte y registro civil, explicados paso a paso.',
@@ -85,6 +112,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'servicios-publicos',
+    palabraClave: 'reclamo de servicios públicos',
+    h1: 'Reclamos de servicios públicos: agua, luz y gas',
+    tituloSeo: 'Reclamo de servicios públicos: guía (pronto)',
+    tema: 'servicios públicos',
+    mientrasTanto: 'Primero, a la empresa que le presta el servicio. Si no le resuelve, puede acudir a la Superintendencia de Servicios Públicos Domiciliarios.',
     nombre: 'Servicios públicos',
     titulo: 'Reclamos de servicios públicos',
     descripcion: 'Muy pronto en Tramitia: reclamos por facturas de agua, luz y gas, recursos ante la empresa y quejas ante la Superintendencia.',
@@ -96,6 +128,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'bancos',
+    palabraClave: 'reclamo a un banco',
+    h1: 'Cómo hacer un reclamo a un banco',
+    tituloSeo: 'Reclamo a un banco: guía paso a paso (pronto)',
+    tema: 'bancos y créditos',
+    mientrasTanto: 'Primero, a la entidad o a su defensor del consumidor financiero. También puede acudir a la Superintendencia Financiera de Colombia.',
     nombre: 'Bancos y créditos',
     titulo: 'Reclamos a bancos y entidades financieras',
     descripcion: 'Muy pronto en Tramitia: cobros no reconocidos, defensor del consumidor financiero y quejas ante la Superintendencia Financiera.',
@@ -107,6 +144,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'impuestos',
+    palabraClave: 'RUT y declaración de renta',
+    h1: 'RUT y declaración de renta con la DIAN',
+    tituloSeo: 'RUT y declaración de renta: guía (pronto)',
+    tema: 'impuestos y DIAN',
+    mientrasTanto: 'A la DIAN, por sus canales oficiales.',
     nombre: 'Impuestos y DIAN',
     titulo: 'RUT y trámites con la DIAN',
     descripcion: 'Muy pronto en Tramitia: RUT y declaración de renta explicados sin enredos, para personas naturales y pensionadas.',
@@ -118,6 +160,11 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'transito',
+    palabraClave: 'renovar la licencia de conducción',
+    h1: 'Renovar la licencia de conducción y consultar comparendos',
+    tituloSeo: 'Renovar la licencia de conducción (pronto)',
+    tema: 'tránsito y licencia',
+    mientrasTanto: 'Al organismo de tránsito de su ciudad. Use siempre sus canales oficiales.',
     nombre: 'Tránsito y licencia',
     titulo: 'Licencia de conducción y comparendos',
     descripcion: 'Muy pronto en Tramitia: renovación de la licencia de conducción, consulta de comparendos y certificados, paso a paso.',

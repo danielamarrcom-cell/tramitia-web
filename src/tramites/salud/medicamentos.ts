@@ -21,8 +21,19 @@ export const medicamentos: Flujo = {
   id: 'medicamentos',
   titulo: 'No me entregan un medicamento',
   tituloCorto: 'Medicamentos',
+  palabraClave: 'EPS no entrega medicamentos',
+  h1: 'La EPS no me entrega un medicamento',
+  tituloSeo: 'EPS no entrega medicamentos: plazo de 48 horas',
+  // Preguntas frecuentes: solo datos registrados en FUENTES.md
+  preguntas: [
+    { p: '¿Cuánto tiempo tiene la EPS para entregarme un medicamento pendiente?', r: 'Máximo 48 horas, contadas desde que usted fue a reclamarlo (Decreto-ley 019 de 2012, artículo 131, y Resolución 1604 de 2013, artículo 1).' },
+    { p: '¿Me pueden llevar el medicamento a la casa?', r: 'Sí. Si usted lo autoriza, lo que quedó pendiente se lo deben entregar en su casa o en su trabajo (Decreto-ley 019 de 2012, artículo 131).' },
+    { p: '¿Qué debe anotar la farmacia cuando no entrega todo?', r: 'La farmacia debe registrar la cantidad que le formularon y la que le entregaron (Resolución 1604 de 2013, artículo 8). Guarde la fórmula y cualquier papel que le den.' },
+    { p: '¿Qué hago si pasaron las 48 horas y no me entregaron el medicamento?', r: 'Haga un reclamo formal a la EPS. Si no le responden o no le resuelven, puede acudir a la Superintendencia Nacional de Salud y, si es urgente, presentar una tutela.' },
+    { p: '¿Puedo reclamar el medicamento de mi mamá o mi papá?', r: 'Sí. En Tramitia elija «Para otra persona» y la guía y los documentos se ajustan para que usted haga el trámite por su familiar.' },
+  ],
   descripcion:
-    'Si la farmacia de la EPS no le entrega completo un medicamento: la EPS tiene 48 horas para entregarle lo pendiente. Qué hacer y cómo reclamar.',
+    '¿La EPS no le entrega un medicamento o se lo dio incompleto? Tiene máximo 48 horas para entregarle lo pendiente. Qué hacer y cómo reclamar, paso a paso.',
   resumen: 'Le entregaron solo una parte, quedó pendiente o le dicen que no está cubierto.',
   escalon: 1,
   intro: 'Le decimos qué dice la norma, hasta cuándo debe esperar y qué hacer si no le cumplen.',

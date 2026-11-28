@@ -71,8 +71,19 @@ export const reclamoEps: Flujo = {
   id: 'reclamo-eps',
   titulo: 'Hacer un reclamo a la EPS',
   tituloCorto: 'Reclamo a la EPS',
+  palabraClave: 'reclamo a la EPS',
+  h1: 'Cómo hacer un reclamo a la EPS',
+  tituloSeo: 'Reclamo a la EPS: modelo en PDF y plazos',
+  // Preguntas frecuentes: solo datos registrados en FUENTES.md
+  preguntas: [
+    { p: '¿Dónde presento un reclamo a la EPS?', r: 'En la oficina de atención al usuario de la EPS, en su página web (sección PQR o PQRD) o por su línea de atención. Pida siempre el número de radicado.' },
+    { p: '¿Cuánto tiempo tiene la EPS para responder un reclamo?', r: 'Depende del riesgo: máximo 24 horas si hay riesgo vital, 48 horas si el riesgo es priorizado y 72 horas si es simple. Son horas corridas: cuentan fines de semana y festivos (Supersalud, Circular Externa 2023151000000010-5 de 2023).' },
+    { p: '¿Necesito abogado para hacer un reclamo a la EPS?', r: 'No. Usted mismo lo puede presentar. Tramitia le ayuda a escribirlo y se lo deja listo en PDF para imprimir o enviar.' },
+    { p: '¿Puedo hacer el reclamo por mi mamá o mi papá?', r: 'Sí. En Tramitia elija «Para otra persona» y el documento se ajusta para que usted lo presente por su familiar.' },
+    { p: '¿Qué hago si la EPS no responde mi reclamo?', r: 'Si la EPS no le responde a tiempo, puede informar la situación a la Superintendencia Nacional de Salud. Tramitia le prepara el texto de la queja.' },
+  ],
   descripcion:
-    'Escriba su reclamo (PQR) a la EPS paso a paso y descárguelo en PDF. Le decimos dónde presentarlo y cuántas horas tiene la EPS para responder.',
+    'Cómo hacer un reclamo a la EPS (PQR) paso a paso: escríbalo con Tramitia, descárguelo en PDF y sepa dónde presentarlo y en cuántas horas deben responder.',
   resumen: 'Le ayudamos a escribirlo, listo para imprimir, y le decimos el plazo de respuesta.',
   escalon: 2,
   intro: 'Le hacemos unas preguntas y armamos el reclamo en PDF, listo para imprimir o enviar.',

@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
 import Icono from '../../components/Icono.astro';
+import Preguntas from '../../components/Preguntas.astro';
 import { CATEGORIAS, CATEGORIAS_PROXIMAS, type Categoria } from '../../tramites/categorias.ts';
 
 export function getStaticPaths() {
@@ -11,9 +12,20 @@ export function getStaticPaths() {
 const { categoria } = Astro.props as { categoria: Categoria };
 const otras = CATEGORIAS.filter((c) => c.id !== categoria.id);
 const asunto = encodeURIComponent(`Trámite de ${categoria.nombre.toLowerCase()} que necesito`);
+// «a, b y c» para leer los temas en una frase
+const enLista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}` : xs[0] ?? '');
+const temas = categoria.temas.map((t, i) => (i === 0 ? t : t.charAt(0).toLowerCase() + t.slice(1)));
+// Preguntas frecuentes de una categoría que todavía no está disponible: sin plazos ni requisitos (ver FUENTES.md)
+const preguntas = [
+  { p: `¿Cuándo estará lista la guía de ${categoria.tema} en Tramitia?`, r: 'Estamos preparándola con el mismo cuidado de los trámites de salud. Todavía no tiene fecha: esta página se actualizará cuando esté lista.' },
+  { p: '¿Qué va a incluir esta guía?', r: `Estos trámites: ${enLista(temas)}.` },
+  ...(categoria.mientrasTanto ? [{ p: 'Mientras tanto, ¿a dónde acudo?', r: categoria.mientrasTanto }] : []),
+  { p: '¿Tramitia cobra o me pide documentos?', r: 'No. Tramitia es gratis, no necesita registrarse y no le pedimos documentos ni datos de salud.' },
+  { p: '¿Puedo proponer un trámite?', r: 'Sí. Escríbanos a info@tramitia.org y cuéntenos qué trámite necesita. Por favor, no nos envíe datos personales ni documentos.' },
+];
 ---
-<Base titulo={`${categoria.titulo}: muy pronto`} descripcion={categoria.descripcion}>
-  <CabeceraPagina titulo={categoria.titulo} bajada={categoria.intro} miga={[{ texto: 'Inicio', href: '/' }, { texto: categoria.nombre }]}>
+<Base titulo={categoria.tituloSeo} descripcion={categoria.descripcion} palabraClave={categoria.palabraClave}>
+  <CabeceraPagina titulo={categoria.h1} bajada={categoria.intro} miga={[{ texto: 'Inicio', href: '/' }, { texto: categoria.nombre }]}>
     <p class="estado estado--pronto estado--grande entrada entrada--3"><Icono nombre="reloj" />Próximamente en Tramitia</p>
   </CabeceraPagina>
 
@@ -42,6 +54,11 @@ const asunto = encodeURIComponent(`Trámite de ${categoria.nombre.toLowerCase()}
       </section>
     </div>
 
+  </div>
+
+  <Preguntas titulo="Preguntas sobre" resaltado={categoria.palabraClave} preguntas={preguntas} suave />
+
+  <div class="contenedor">
     <section class="seccion" aria-labelledby="titulo-otras">
       <div class="seccion__cabeza">
         <p class="antetitulo">Otros trámites</p>

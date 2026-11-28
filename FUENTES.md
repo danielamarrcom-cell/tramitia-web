@@ -49,7 +49,29 @@ Fuente leída: [Función Pública](https://www.funcionpublica.gov.co/eva/gestorn
 | Impugnación dentro de los **3 días** siguientes a la notificación | Art. 31 |
 | Se manifiesta **bajo juramento** que no se ha presentado otra tutela por los mismos hechos y derechos | Art. 37 |
 | Procede contra particulares encargados del **servicio público de salud** | Art. 42, num. 2 |
-| Incumplir el fallo es **desacato** (arresto hasta 6 meses y multa hasta 20 SMMLV) | Art. 52 |
+| Incumplir el fallo es **desacato** (arresto hasta 6 meses y multa hasta 20 SMMLV); la sanción la impone el mismo juez | Art. 52 |
+
+## Datos para las comparativas del blog (verificados el 2026-11-28)
+
+| Dato | Fuente leída | Verificado |
+|---|---|---|
+| 2023: **633.475** tutelas en el país, **197.765** por salud (tercera cifra más alta desde 1991); **+26,44 %** frente a 2022 (**156.413**) | [Defensoría, comunicado 600 del 28 de abril de 2024](https://www.defensoria.gov.co/es/w/por-vulneraci%C3%B3n-del-derecho-a-la-salud-los-colombianos-presentaron-cerca-de-198.000-tutelas-durante-el-2023) | 2026-11-28 |
+| 2023: las EPS concentraron el **80,72 %** de las tutelas en salud; IPS del Magisterio 4,92 %; salud de Fuerzas Militares y Policía 4,47 % | Ídem | 2026-11-28 |
+| 2023, EPS más tuteladas: **Nueva EPS 44.323 (27,37 %)**, **Sanitas 16.212 (10,01 %)**, **Sura 15.170 (9,37 %)**, **Savia Salud 14.255 (8,8 %)**, **Asmet Salud 12.459 (7,68 %)**. Nueva EPS «con más de 10 millones de afiliados» (dato del comunicado, abril de 2024) | Ídem | 2026-11-28 |
+| 2023, tutelas por cada 10.000 afiliados: **Savia Salud 85, Asmet Salud 68, Comfaoriente 57, Servicio Occidental de Salud (SOS) 50, Emssanar 46** | Ídem | 2026-11-28 |
+| 2023, motivos: prestación de servicios **45,58 %**, tratamientos integrales **14,01 %**, medicamentos **12,23 %**. Pacientes: tumores 11,73 %, osteomuscular 9,51 %, circulatorio 9,42 % | Ídem | 2026-11-28 |
+| 2023, departamentos con más tutelas: Antioquia 18,79 %, Valle del Cauca 10,83 %, Bogotá 9,61 %, Norte de Santander 7,35 %, Santander 5,75 % | Ídem | 2026-11-28 |
+| 2024: **más de 265.000** tutelas de salud; 2025: **cerca de 312.500** (aumento cercano a 47.500, **17,92 %**); hoy son el **34 %** del total de tutelas; tasa de concesión **cercana al 74,3 %** | [Defensoría, 23 de abril de 2026 (informe de tutelas en salud 2024)](https://www.defensoria.gov.co/es/w/tutelas-para-invocar-la-protecci%C3%B3n-del-derecho-a-la-salud-tuvieron-un-aumento-cercano-al-18-en-el-pa%C3%ADs) | 2026-11-28 |
+| Informe 2026: enfermedades del sistema circulatorio lideran (**12,2 %**); la hipertensión es el diagnóstico más frecuente; el **39,57 %** de las tutelas en salud son de sujetos de especial protección (entre ellos adultos mayores, personas con discapacidad y con enfermedades graves). No se publican los subporcentajes (redacción ambigua) | Ídem | 2026-11-28 |
+| Defensoría del Pueblo: línea nacional **01 8000 914 814**; atención al ciudadano en la Carrera 9 n.° 16-21, Bogotá | Pie de página del portal oficial | 2026-11-28 |
+| Supersalud publica un **reporte interactivo de reclamos en salud** contra las EPS (sin EPS indígenas) radicados ante la Supersalud **desde enero de 2017**: cifras absolutas, **tasa**, por **régimen** y **departamento**; tasa **mensual, acumulada a 12 meses y año corrido**; se construye con la base de reclamos y la **BDUA**; la clasificación de motivos **cambió el 1 de julio de 2023** | [Supersalud, Abecé del reporte de reclamos en salud (versión 03, octubre de 2024)](https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/Abec%C3%A9%20reporte%20PQRD.pdf) | 2026-11-28 |
+
+> No se publican cifras de rankings de reclamos o satisfacción tomadas de prensa: los medios citan cortes distintos y no coinciden entre sí. Solo cifras leídas en la fuente oficial.
+
+## Preguntas frecuentes de las páginas (desde el 2026-11-28)
+
+- Las preguntas de **salud** (inicio de salud y cada trámite) solo usan los datos de las tablas de arriba, con la norma citada en la respuesta.
+- Las páginas **«Próximamente»** (pensión, subsidios, documentos, servicios públicos, bancos, impuestos, tránsito) solo nombran la **entidad competente** a la que se puede acudir mientras tanto (Colpensiones o el fondo privado, oficina del Sisbén o alcaldía, Registraduría y Cancillería, la empresa de servicios y la Superintendencia de Servicios Públicos Domiciliarios, la entidad financiera, su defensor del consumidor financiero y la Superintendencia Financiera, DIAN, organismo de tránsito). **No dan plazos, requisitos ni costos.** Verificar cada entidad en su sitio oficial antes de lanzar la categoría.
 
 ## Pendiente de verificar (no se publica hasta verificar)
 

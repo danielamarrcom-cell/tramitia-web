@@ -6,7 +6,7 @@
   "description": "Tramitia: guía paso a paso de trámites de salud para personas de 50+ y sus familias. Piloto.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/verificar-dist.mjs",
+    "build": "node scripts/indice-blog.mjs && astro build && node scripts/verificar-dist.mjs",
     "preview": "npm run build && wrangler dev --port 8790 --local",
     "test": "node --test tests/*.test.ts",
     "test:privacidad": "playwright test",

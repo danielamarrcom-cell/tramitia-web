@@ -2,9 +2,17 @@
 import Base from '../layouts/Base.astro';
 import CajaPrivacidad from '../components/CajaPrivacidad.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Preguntas from '../components/Preguntas.astro';
+const preguntas = [
+  { p: '¿Tramitia guarda mis datos de salud?', r: 'No. Lo que usted escribe sobre su salud se queda en su celular o computador: Tramitia no lo recibe ni lo guarda.' },
+  { p: '¿Cómo borro mis datos de este celular o computador?', r: 'En cada trámite está el botón «Borrar mis datos de este dispositivo». Si no marcó «Guardar en este dispositivo», su caso se borra solo al cerrar la pestaña; si lo marcó, se guarda hasta por 30 días.' },
+  { p: '¿Tramitia usa cookies?', r: 'No. Tramitia no usa cookies ni servicios de terceros como Google Analytics, Facebook o chats.' },
+  { p: '¿Tramitia vende o comparte mis datos?', r: 'No. Tramitia no vende ni cede datos personales.' },
+  { p: '¿Cómo ejerzo mis derechos sobre mis datos personales?', r: 'Escríbanos a info@tramitia.org para conocer, actualizar, corregir o borrar sus datos, o para revocar su autorización. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles (Ley 1581 de 2012).' },
+];
 ---
-<Base titulo="Su privacidad en Tramitia, explicada en palabras sencillas" descripcion="Lo que usted escribe en Tramitia se queda en su celular o computador. Le explicamos qué datos recibimos, cuáles no y cómo borrar todo.">
-  <CabeceraPagina titulo="Su privacidad, en palabras sencillas" bajada="Lo que usted escribe sobre su salud se queda en su celular o computador. Tramitia no lo recibe ni lo guarda." miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Su privacidad' }]} />
+<Base titulo="Privacidad de sus datos de salud" descripcion="Privacidad de sus datos de salud: lo que usted escribe en Tramitia se queda en su celular o computador. Qué datos recibimos, cuáles no y cómo borrar todo." palabraClave="privacidad de datos de salud">
+  <CabeceraPagina titulo="Su privacidad y sus datos de salud, en palabras sencillas" bajada="Lo que usted escribe sobre su salud se queda en su celular o computador. Tramitia no lo recibe ni lo guarda." miga={[{ texto: 'Inicio', href: '/' }, { texto: 'Su privacidad' }]} />
   <div class="contenedor documento-legal">
 
     <h2>¿Qué pasa con lo que escribo?</h2>
@@ -34,12 +42,14 @@ import CabeceraPagina from '../components/CabeceraPagina.astro';
     <ul>
       <li><strong>Contadores anónimos</strong>: cuántas veces se abrió una página, cuántas personas empezaron o terminaron un trámite, cuántos PDF se descargaron y si la guía le sirvió (sí o no). No incluyen nada de lo que usted escribe ni datos que lo identifiquen, y no usamos cookies. Si su navegador tiene activada la opción «No rastrear», no enviamos ni eso.</li>
       <li><strong>Datos técnicos</strong> que cualquier página web recibe para funcionar, como la dirección IP. Los procesa Cloudflare, nuestro proveedor de alojamiento, y no los guardamos.</li>
-      <li><strong>Su correo, si se inscribe</strong> en la lista de espera de Tramitia Familia, con su autorización. Nunca le pedimos datos de salud allí.</li>
+      <li><strong>Su correo (y su celular, nombre y ciudad, si los escribe), si se inscribe</strong> en la lista de espera de Tramitia Familia, con su autorización. Nunca le pedimos datos de salud allí.</li>
       <li><strong>Lo que nos escriba</strong> a info@tramitia.org. Por favor, no nos envíe datos de salud ni documentos por correo.</li>
     </ul>
 
     <h2>Sus derechos</h2>
-    <p>Usted puede conocer, actualizar, corregir y pedir que borremos los datos suyos que tengamos (por ejemplo, su correo en la lista de espera), y revocar su autorización. Escríbanos a <a href="mailto:info@tramitia.org">info@tramitia.org</a>. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles, como dice la Ley 1581 de 2012.</p>
+    <p>Usted puede conocer, actualizar, corregir y pedir que borremos los datos suyos que tengamos (por ejemplo, su correo o su celular en la lista de espera), y revocar su autorización. Escríbanos a <a href="mailto:info@tramitia.org">info@tramitia.org</a>. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles, como dice la Ley 1581 de 2012.</p>
     <p>Lea la <a href="/legal/politica-de-datos/">política de tratamiento de datos completa</a>.</p>
   </div>
+
+  <Preguntas titulo="Preguntas sobre la" resaltado="privacidad de sus datos" preguntas={preguntas} suave />
 </Base>

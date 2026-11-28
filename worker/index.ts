@@ -2,10 +2,23 @@
 //
 //   POST /api/evento        contador anónimo de uso. Solo acepta nombres de evento, trámites y páginas de listas cerradas.
 //                           No guarda IP, ni texto, ni identificadores. Escribe en Workers Analytics Engine.
-//   POST /api/lista-espera  inscripción a la lista de espera de Tramitia Familia (correo, nombre y ciudad opcionales).
+//   GET  /api/lista-espera  { abierta: true|false } para mostrar el formulario o el aviso «abre pronto» (sin datos personales).
+//   POST /api/lista-espera  inscripción a la lista de espera de Tramitia Familia (correo; celular, nombre y ciudad opcionales).
 //                           Requiere autorización expresa y guarda la versión del texto aceptado y la fecha.
 //
 // Privacidad: este Worker NUNCA recibe datos de salud. Los casos se procesan en el navegador de la persona.
+
+import INDICE_BLOG from './blog-indice.json';
+
+// HTMLRewriter es parte del entorno de Cloudflare Workers (tipos mínimos para TypeScript).
+interface ElementoHtml {
+  getAttribute(nombre: string): string | null;
+  remove(): void;
+}
+declare class HTMLRewriter {
+  on(selector: string, manejador: { element(e: ElementoHtml): void }): HTMLRewriter;
+  transform(respuesta: Response): Response;
+}
 
 interface D1 {
   prepare(sql: string): { bind(...valores: unknown[]): { run(): Promise<unknown> } };
@@ -28,6 +41,80 @@ interface Env {
   ACCESO?: string;
   /** Clave del piloto cerrado (secreto: npx wrangler secret put CLAVE_PILOTO). */
   CLAVE_PILOTO?: string;
+  /** Solo en local (.dev.vars): simula otra fecha para ver qué guías del blog estarían publicadas. */
+  BLOG_HASTA?: string;
+}
+
+// ── Blog: publicación automática por fecha ──
+// Todas las guías se construyen y despliegan de una vez; el Worker solo muestra las que ya llegaron a su fecha
+// en hora de Colombia: oculta las futuras de las listas, responde 404 en su página y arma el sitemap y el RSS
+// solo con las publicadas. Así sale una guía nueva cada día sin volver a desplegar y sin intervención de nadie.
+interface GuiaIndice {
+  slug: string;
+  titulo: string;
+  descripcion: string;
+  publicado: string;
+  actualizado: string;
+}
+const GUIAS = INDICE_BLOG as GuiaIndice[];
+const hoyColombia = (env: Env) =>
+  env.ENTORNO !== 'produccion' && env.BLOG_HASTA && /^\d{4}-\d{2}-\d{2}$/.test(env.BLOG_HASTA)
+    ? env.BLOG_HASTA
+    : new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+const publicadas = (hoy: string) => GUIAS.filter((g) => g.publicado <= hoy);
+const xml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function sitemapBlog(hoy: string): Response {
+  const lista = publicadas(hoy);
+  const urls = [
+    `<url><loc>https://${DOMINIO}/blog/</loc><lastmod>${lista[0]?.actualizado ?? hoy}</lastmod></url>`,
+    ...lista.map((g) => `<url><loc>https://${DOMINIO}/blog/${g.slug}/</loc><lastmod>${g.actualizado}</lastmod></url>`),
+  ];
+  const cuerpo = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  return new Response(cuerpo, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+}
+
+function rssBlog(hoy: string): Response {
+  const items = publicadas(hoy)
+    .slice(0, 30)
+    .map((g) => {
+      const url = `https://${DOMINIO}/blog/${g.slug}/`;
+      const fecha = new Date(`${g.publicado}T06:00:00-05:00`).toUTCString();
+      return `<item><title>${xml(g.titulo)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${fecha}</pubDate><description>${xml(g.descripcion)}</description></item>`;
+    });
+  const cuerpo = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blog de Tramitia: guías de salud con la EPS</title><link>https://${DOMINIO}/blog/</link><atom:link href="https://${DOMINIO}/blog/rss.xml" rel="self" type="application/rss+xml"/><description>Guías sencillas para resolver problemas con la EPS, con fuentes oficiales.</description><language>es-co</language>${items.join('')}</channel></rss>\n`;
+  return new Response(cuerpo, { headers: { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+}
+
+/** Quita de cualquier página HTML los elementos con data-publica posterior a hoy (guías que todavía no salen). */
+function ocultarFuturas(respuesta: Response, hoy: string): Response {
+  if (!(respuesta.headers.get('content-type') ?? '').includes('text/html')) return respuesta;
+  const r = new Response(respuesta.body, respuesta);
+  // La página cambia con la fecha aunque el archivo sea el mismo: sin ETag para que nadie vea una lista vieja.
+  r.headers.delete('etag');
+  r.headers.delete('last-modified');
+  return new HTMLRewriter()
+    .on('[data-publica]', {
+      element(e) {
+        const fecha = e.getAttribute('data-publica') ?? '';
+        if (fecha > hoy) e.remove();
+      },
+    })
+    .transform(r);
+}
+
+/** Para páginas HTML se pide siempre el archivo completo (sin «If-None-Match»), porque el resultado depende de la fecha. */
+function sinCondicionales(request: Request): Request {
+  if (!request.headers.has('if-none-match') && !request.headers.has('if-modified-since')) return request;
+  const h = new Headers(request.headers);
+  h.delete('if-none-match');
+  h.delete('if-modified-since');
+  return new Request(request, { headers: h });
+}
+
+async function paginaNoEncontrada(request: Request, env: Env): Promise<Response> {
+  const pagina = await env.ASSETS.fetch(new Request(new URL('/404.html', request.url), { method: 'GET' }));
+  return new Response(pagina.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
 const USUARIO_PILOTO = 'piloto';
@@ -77,7 +164,14 @@ const ORIGENES = new Set(['directo', 'interno', 'google', 'bing', 'whatsapp', 'f
 const CATEGORIAS = new Set(['salud', 'pension', 'subsidios', 'documentos', 'servicios-publicos', 'bancos', 'impuestos', 'transito']);
 const RUTA = /^\/(?:|salud\/(?:[a-z-]{3,40}\/)?|(?:pension|subsidios|documentos|servicios-publicos|bancos|impuestos|transito)\/|tu-privacidad\/|familia\/|legal\/[a-z-]{3,40}\/)$/;
 const CORREO = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
-const VERSIONES_AUTORIZACION = new Set(['lista-espera-v1-2026-11']);
+// v1: correo, nombre y ciudad. v2 (desde el 2026-11-28): además el celular opcional.
+const VERSIONES_AUTORIZACION = new Set(['lista-espera-v1-2026-11', 'lista-espera-v2-2026-11']);
+const VERSION_CON_CELULAR = 'lista-espera-v2-2026-11';
+// Celular colombiano: 10 dígitos que empiezan por 3. Se aceptan espacios, guiones y el indicativo +57.
+const normalizarCelular = (v: unknown) => {
+  const digitos = texto(v, 30).replace(/\D/g, '');
+  return digitos.length === 12 && digitos.startsWith('57') ? digitos.slice(2) : digitos;
+};
 
 function cabecerasSeguridad(respuesta: Response, https: boolean): Response {
   const r = new Response(respuesta.body, respuesta);
@@ -171,12 +265,15 @@ async function listaEspera(request: Request, env: Env, url: URL): Promise<Respon
   const correo = texto(d.correo, 254).toLowerCase();
   const version = texto(d.version, 60);
   if (!CORREO.test(correo) || d.autoriza !== true || !VERSIONES_AUTORIZACION.has(version)) return json({ error: 'datos' }, 400);
+  // El celular solo se acepta con la autorización que lo menciona (v2).
+  const celular = normalizarCelular(d.celular);
+  if (celular && (!/^3\d{9}$/.test(celular) || version !== VERSION_CON_CELULAR)) return json({ error: 'datos' }, 400);
   const ahora = new Date().toISOString();
   try {
     await env.DB.prepare(
-      'INSERT OR IGNORE INTO lista_espera (correo, nombre, ciudad, autorizacion_version, autorizacion_fecha, creado) VALUES (?, ?, ?, ?, ?, ?)',
+      'INSERT OR IGNORE INTO lista_espera (correo, celular, nombre, ciudad, autorizacion_version, autorizacion_fecha, creado) VALUES (?, ?, ?, ?, ?, ?, ?)',
     )
-      .bind(correo, texto(d.nombre, 100) || null, texto(d.ciudad, 100) || null, version, ahora, ahora)
+      .bind(correo, celular || null, texto(d.nombre, 100) || null, texto(d.ciudad, 100) || null, version, ahora, ahora)
       .run();
   } catch {
     // Sin registrar el correo ni los datos en los registros del servidor.
@@ -198,9 +295,22 @@ export default {
     if (cerrada) return cabecerasSeguridad(cerrada, https);
     let respuesta: Response;
     if (url.pathname === '/api/evento') respuesta = request.method === 'POST' ? await evento(request, env, url) : vacio(405);
-    else if (url.pathname === '/api/lista-espera') respuesta = request.method === 'POST' ? await listaEspera(request, env, url) : json({ error: 'metodo' }, 405);
+    else if (url.pathname === '/api/lista-espera') {
+      // GET solo dice si las inscripciones están abiertas (sin datos personales); POST inscribe.
+      if (request.method === 'POST') respuesta = await listaEspera(request, env, url);
+      else if (request.method === 'GET') respuesta = json({ abierta: env.LISTA_ESPERA_ACTIVA === '1' && Boolean(env.DB) });
+      else respuesta = json({ error: 'metodo' }, 405);
+    }
     else if (url.pathname.startsWith('/api/')) respuesta = vacio(404);
-    else respuesta = await env.ASSETS.fetch(request);
+    else if (url.pathname === '/sitemap-blog.xml') respuesta = sitemapBlog(hoyColombia(env));
+    else if (url.pathname === '/blog/rss.xml') respuesta = rssBlog(hoyColombia(env));
+    else {
+      const hoy = hoyColombia(env);
+      const guia = /^\/blog\/([a-z0-9-]+)\/?$/.exec(url.pathname);
+      const futura = guia ? GUIAS.find((g) => g.slug === guia[1] && g.publicado > hoy) : undefined;
+      const esHtml = url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+      respuesta = futura ? await paginaNoEncontrada(request, env) : ocultarFuturas(await env.ASSETS.fetch(esHtml ? sinCondicionales(request) : request), hoy);
+    }
     return cabecerasSeguridad(respuesta, https);
   },
 };
