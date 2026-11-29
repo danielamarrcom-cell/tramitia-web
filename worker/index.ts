@@ -160,6 +160,8 @@ const EVENTOS = new Set([
   'clasificar_ok', 'clasificar_no', 'lista_espera',
   // Blog: guía útil o no, compartir y uso de la calculadora de plazos (solo el nombre y la página)
   'guia_util_si', 'guia_util_no', 'compartir', 'calculadora',
+  // Blog: alguien abrió el video narrado de la guía (solo el nombre y la página)
+  'video',
 ]);
 const FLUJOS = new Set(['cita-medica', 'medicamentos', 'autorizaciones-y-cirugias', 'reclamo-eps', 'queja-supersalud', 'tutela']);
 const ORIGENES = new Set(['directo', 'interno', 'google', 'bing', 'whatsapp', 'facebook', 'instagram', 'x', 'otro']);

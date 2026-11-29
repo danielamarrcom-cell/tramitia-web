@@ -1,0 +1,45 @@
+---
+// «Vea esta guía en video»: la guía narrada paso a paso (src/cliente/video.ts).
+// Los guiones salen de tramitia-youtube/ (node exportar-a-web.mjs) y viven en src/videos/guiones.json.
+import guiones from '../videos/guiones.json';
+import '../styles/video.css';
+
+interface Props { slug: string; titulo: string }
+const { slug, titulo } = Astro.props;
+const guion = (guiones as Record<string, unknown>)[slug];
+---
+{guion && (
+  <section class="guia-video" aria-labelledby="titulo-video" data-guia-video data-guion={JSON.stringify(guion)}>
+    <div class="guia-video__cabeza">
+      <p class="antetitulo">Vea esta guía en video</p>
+      <h2 id="titulo-video" class="guia-video__titulo">Se la explicamos paso a paso, con voz</h2>
+    </div>
+    <div class="gv-pantalla" data-pantalla>
+      <div class="gv-lienzo" data-lienzo>
+        <span class="gv-mancha gv-m1"></span><span class="gv-mancha gv-m2"></span>
+        <img class="gv-logo" src="/marca/tramitia-horizontal.png" alt="" width="615" height="154">
+        <div data-escena></div>
+        <div class="gv-barra-ep"><b data-barra></b></div>
+      </div>
+      <button type="button" class="gv-portada" data-portada aria-label={`Ver el video: ${titulo}`}>
+        <img src={`/videos/portadas/${slug}.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <p class="gv-subtitulo" data-subtitulo aria-live="polite"></p>
+    <div class="gv-controles">
+      <button type="button" class="boton gv-btn-play" data-play aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Ver el video</span></button>
+      <button type="button" class="gv-btn" data-anterior>Anterior</button>
+      <button type="button" class="gv-btn" data-siguiente>Siguiente</button>
+      <button type="button" class="gv-btn" data-sonido aria-pressed="true">Sonido</button>
+      <button type="button" class="gv-btn" data-velocidad aria-pressed="false">Más despacio</button>
+      <button type="button" class="gv-btn solo-escritorio" data-completa>Pantalla completa</button>
+      <span class="gv-estado" data-estado></span>
+    </div>
+    <p class="gv-nota">La voz es la de su propio celular o computador: nada de lo que ve aquí sale de su dispositivo. Si su navegador no tiene voz en español, verá los subtítulos.</p>
+  </section>
+)}
+
+<script>
+  import '../cliente/video.ts';
+</script>

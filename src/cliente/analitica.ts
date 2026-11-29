@@ -19,7 +19,8 @@ export type Evento =
   | 'guia_util_si'
   | 'guia_util_no'
   | 'compartir'
-  | 'calculadora';
+  | 'calculadora'
+  | 'video';
 
 interface Datos {
   /** Id del trámite (de la lista de trámites). */

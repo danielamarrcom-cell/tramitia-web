@@ -8,6 +8,7 @@ import Icono from '../../components/Icono.astro';
 import Preguntas from '../../components/Preguntas.astro';
 import AvisoUrgencias from '../../components/AvisoUrgencias.astro';
 import CalculadoraPlazo from '../../components/CalculadoraPlazo.astro';
+import GuiaEnVideo from '../../components/GuiaEnVideo.astro';
 import { guias, urlGuia, minutosLectura, fechaLegible, CATEGORIAS_BLOG, type Guia } from '../../lib/blog.ts';
 import { FLUJOS_SALUD } from '../../tramites/salud/index.ts';
 import '../../styles/blog.css';
@@ -84,6 +85,8 @@ const articulo = {
           <ul>{d.claves.map((c) => <li><Icono nombre="check" /><span>{c}</span></li>)}</ul>
         </aside>
       )}
+
+      <GuiaEnVideo slug={guia.id} titulo={d.titulo} />
 
       {d.calculadora && <CalculadoraPlazo tipo={d.calculadora} />}
 
