@@ -70,7 +70,7 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | Comparativas y datos | EPS con más tutelas en Colombia | — |
 | Familias | Cómo ayudar a sus papás con la EPS | Para familias |
 
-## Calendario publicado (30 guías)
+## Calendario publicado (41 guías)
 
 | Fecha | Guía | Palabra clave |
 |---|---|---|
@@ -104,8 +104,19 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | 2026-12-18 | Defensoría y Personería: ayuda con la tutela | Defensoría del Pueblo tutela salud |
 | 2026-12-19 | La farmacia no entregó completo el medicamento | farmacia no entrega completo el medicamento |
 | 2026-12-20 | Documentos para los trámites de salud | documentos para trámites de salud EPS |
+| 2026-12-21 | Plazos de la EPS en diciembre y festivos | plazos EPS festivos diciembre |
+| 2026-12-22 | Tutela para que la EPS entregue un medicamento | tutela para medicamentos EPS |
+| 2026-12-23 | Tutelas en salud por departamento (comparativa) | tutelas en salud por departamento |
+| 2026-12-24 | Familiar hospitalizado: trámites que puede hacer | familiar hospitalizado trámites EPS |
+| 2026-12-25 | La EPS no responde el reclamo: qué hacer | la EPS no responde el reclamo |
+| 2026-12-26 | Resolución 1552 de 2013: citas médicas | Resolución 1552 de 2013 |
+| 2026-12-27 | Tutela para una cirugía que la EPS no autoriza | tutela para cirugía EPS |
+| 2026-12-28 | Por qué se ponen tutelas en salud (comparativa) | motivos de tutelas en salud |
+| 2026-12-29 | Decreto-ley 019 de 2012 en salud | Decreto 019 de 2012 salud |
+| 2026-12-30 | Impugnar un fallo de tutela | impugnar fallo de tutela |
+| 2026-12-31 | Qué es la Supersalud | qué es la Supersalud |
 
-## Próximas guías (para escribir y programar desde el 2026-12-21)
+## Próximas guías (para escribir y programar desde el 2027-01-01)
 
 Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato nuevo:
 
@@ -117,7 +128,7 @@ Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato
 - Plazos de autorizaciones de servicios (Resolución 4331 de 2012: hoy NO verificada).
 - Una guía por EPS grande («Nueva EPS: cómo reclamar…») solo con canales oficiales verificados de cada EPS.
 
-**Ritmo:** una guía diaria. Para no quedarse sin guías, programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2026-12-20).
+**Ritmo:** una guía diaria. Para no quedarse sin guías, programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2026-12-31).
 
 ## Cómo agregar una guía
 

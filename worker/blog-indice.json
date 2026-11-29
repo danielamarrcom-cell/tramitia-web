@@ -1,5 +1,82 @@
 [
   {
+    "slug": "que-es-la-supersalud",
+    "titulo": "¿Qué es la Supersalud y cómo le puede ayudar con su EPS?",
+    "descripcion": "Qué es la Superintendencia Nacional de Salud, cuándo acudir a ella si la EPS no le responde, sus canales oficiales y qué información publica sobre los reclamos.",
+    "publicado": "2026-12-31",
+    "actualizado": "2026-12-31"
+  },
+  {
+    "slug": "impugnar-un-fallo-de-tutela",
+    "titulo": "Impugnar un fallo de tutela: qué hacer si el juez no le da la razón",
+    "descripcion": "Si el juez negó su tutela de salud, puede impugnar el fallo dentro de los 3 días siguientes a la notificación. Quién puede hacerlo, cómo y qué pasa después.",
+    "publicado": "2026-12-30",
+    "actualizado": "2026-12-30"
+  },
+  {
+    "slug": "decreto-019-de-2012-en-salud",
+    "titulo": "Decreto-ley 019 de 2012 en salud: medicamentos, autorizaciones y citas",
+    "descripcion": "El Decreto-ley 019 de 2012, la norma antitrámites, en salud: medicamentos pendientes en 48 horas, autorizaciones sin trasladarlas al usuario y citas.",
+    "publicado": "2026-12-29",
+    "actualizado": "2026-12-29"
+  },
+  {
+    "slug": "motivos-de-tutelas-en-salud",
+    "titulo": "¿Por qué se ponen tutelas en salud? Motivos y enfermedades más frecuentes",
+    "descripcion": "Los motivos y las enfermedades que más llevan a una tutela en salud en Colombia, según la Defensoría: servicios, tratamientos, medicamentos e hipertensión.",
+    "publicado": "2026-12-28",
+    "actualizado": "2026-12-28"
+  },
+  {
+    "slug": "tutela-para-una-cirugia",
+    "titulo": "Tutela para una cirugía que la EPS no autoriza: cómo presentarla",
+    "descripcion": "Si la EPS no autoriza una cirugía ordenada por su médico, puede presentar una tutela sin abogado. Qué pedir, qué adjuntar y cuándo pedir medidas provisionales.",
+    "publicado": "2026-12-27",
+    "actualizado": "2026-12-27"
+  },
+  {
+    "slug": "resolucion-1552-de-2013-citas-medicas",
+    "titulo": "Resolución 1552 de 2013: lo que dice sobre las citas médicas",
+    "descripcion": "La Resolución 1552 de 2013 explicada: 3 días hábiles para medicina general, agendas abiertas para especialistas, 5 días para autorizaciones y citas a distancia.",
+    "publicado": "2026-12-26",
+    "actualizado": "2026-12-26"
+  },
+  {
+    "slug": "la-eps-no-responde-el-reclamo",
+    "titulo": "La EPS no responde el reclamo: qué hacer cuando se vence el plazo",
+    "descripcion": "Si la EPS no responde su reclamo en 24, 48 o 72 horas, puede informarlo a la Supersalud y, si es urgente, presentar una tutela. Qué hacer paso a paso.",
+    "publicado": "2026-12-25",
+    "actualizado": "2026-12-25"
+  },
+  {
+    "slug": "familiar-hospitalizado-tramites-de-salud",
+    "titulo": "Familiar hospitalizado: qué trámites de salud puede hacer usted por él",
+    "descripcion": "Si su mamá o su papá está hospitalizado, usted puede reclamar, pedir que la clínica tramite las autorizaciones y, si hace falta, presentar una tutela por él.",
+    "publicado": "2026-12-24",
+    "actualizado": "2026-12-24"
+  },
+  {
+    "slug": "tutelas-en-salud-por-departamento",
+    "titulo": "Tutelas en salud por departamento: dónde se presentan más y qué significa",
+    "descripcion": "Qué departamentos tienen más tutelas en salud, en total y por habitante, según la Defensoría del Pueblo, y por qué pocas tutelas no siempre es buena señal.",
+    "publicado": "2026-12-23",
+    "actualizado": "2026-12-23"
+  },
+  {
+    "slug": "tutela-para-medicamentos",
+    "titulo": "Tutela para que la EPS entregue un medicamento: cuándo y cómo presentarla",
+    "descripcion": "Cuándo presentar una tutela para que la EPS entregue un medicamento, qué pedir, cómo solicitar medidas provisionales y en cuánto tiempo decide el juez.",
+    "publicado": "2026-12-22",
+    "actualizado": "2026-12-22"
+  },
+  {
+    "slug": "plazos-de-la-eps-en-diciembre-festivos",
+    "titulo": "Plazos de la EPS en diciembre: cómo cuentan los festivos y las vacaciones",
+    "descripcion": "En diciembre, los festivos del 8 y del 25 no cuentan como días hábiles, pero las horas de un reclamo sí corren. Cómo calcular los plazos de la EPS.",
+    "publicado": "2026-12-21",
+    "actualizado": "2026-12-21"
+  },
+  {
     "slug": "documentos-para-tramites-de-salud-lista",
     "titulo": "Documentos para los trámites de salud: la lista para tener todo a mano",
     "descripcion": "Lista de documentos para pedir citas, reclamar medicamentos, hacer reclamos, quejas o una tutela con la EPS. Cómo organizarlos, en papel o en el celular.",
