@@ -10,7 +10,7 @@
 
 /* La pregunta aparece como un mensaje de Tramitia */
 .bot { display: flex; gap: 0.8rem; align-items: flex-start; margin: 0.6rem 0 0.4rem; }
-.bot__globo { flex: 1; min-width: 0; padding: 0.9rem 1.2rem; border-radius: 20px; border-top-left-radius: 6px; background: #f1f5f9; }
+.bot__globo { flex: 1; min-width: 0; padding: 0.9rem 1.2rem; border-radius: var(--radio-grande); border-top-left-radius: var(--radio-chico); background: var(--gris-100); }
 .bot__globo .ayuda { margin: 0.5rem 0 0; }
 @media (max-width: 560px) {
   .bot { gap: 0.5rem; }
@@ -21,7 +21,7 @@
 
 .progreso { margin-bottom: 1rem; }
 .progreso__texto { margin: 0 0 0.45rem; font-weight: 600; color: var(--tinta-suave); font-size: 0.88rem; }
-.progreso__barra { height: 8px; border-radius: 999px; background: #e8eef4; overflow: hidden; }
+.progreso__barra { height: 8px; border-radius: 999px; background: var(--gris-150); overflow: hidden; }
 .progreso__barra span { display: block; height: 100%; background: var(--degradado-marca); border-radius: 999px; transition: width 0.5s var(--curva); }
 /* Cada pregunta nueva entra con un movimiento corto */
 @media (prefers-reduced-motion: no-preference) {
@@ -30,13 +30,13 @@
 }
 .ejemplo { color: var(--tinta-suave); font-style: italic; margin: 0.8rem 0 0.6rem; }
 .paso textarea, .paso input[type='text'], .paso input[type='date'] { margin-top: 0.8rem; }
-.error-campo { margin: 0.8rem 0 0; padding: 0.7rem 1rem; border-radius: 12px; background: var(--alerta-claro); border: 1px solid #f2caca; color: var(--alerta); font-weight: 600; }
+.error-campo { margin: 0.8rem 0 0; padding: 0.7rem 1rem; border-radius: 12px; background: var(--alerta-claro); border: 1px solid var(--alerta-borde); color: var(--alerta); font-weight: 600; }
 .aviso-asistente { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
 .aviso-asistente p { margin: 0; }
 /* Norma de donde sale cada punto: etiqueta pequeña con un libro */
 .fuente {
   display: flex; width: fit-content; max-width: 100%; align-items: flex-start; gap: 0.45rem; margin-top: 0.65rem; padding: 0.3rem 0.75rem 0.3rem 0.6rem;
-  border-radius: 10px; background: var(--fondo-suave); border: 1px solid var(--borde-suave); font-size: 0.8rem; line-height: 1.45; color: var(--tinta-suave);
+  border-radius: var(--radio-medio); background: var(--fondo-suave); border: 1px solid var(--borde-suave); font-size: 0.8rem; line-height: 1.45; color: var(--tinta-suave);
 }
 .fuente::before { content: ''; flex: none; width: 0.95rem; height: 0.95rem; margin-top: 0.12rem; background: var(--azul); -webkit-mask: var(--i-libro) center / contain no-repeat; mask: var(--i-libro) center / contain no-repeat; }
 .caja .fuente { background: rgb(255 255 255 / 0.75); }
@@ -61,7 +61,7 @@ ul.lista-resultado > li::after {
 ol.lista-resultado > li { counter-increment: punto; }
 ol.lista-resultado > li::before { content: counter(punto); background: var(--degradado-boton); color: #fff; font-size: 0.85rem; font-weight: 700; }
 .caja--urgente ul.lista-resultado > li::after { background: var(--alerta); }
-.caja--urgente .lista-resultado > li::before { background: #fde1de; }
+.caja--urgente .lista-resultado > li::before { background: var(--alerta-circulo); }
 .caja .lista-resultado > li { box-shadow: none; }
 @media (max-width: 560px) { .lista-resultado > li { padding-left: 3.3rem; } .lista-resultado > li::before { left: 0.8rem; } ul.lista-resultado > li::after { left: calc(0.8rem + 0.4rem); } }
 
@@ -83,7 +83,7 @@ ol.lista-resultado > li::before { content: counter(punto); background: var(--deg
 /* Vista previa del documento: parece una hoja */
 .hoja {
   margin: 1rem 0; padding: 1.8rem 1.5rem; max-width: 48rem;
-  background: #fff; border: 1px solid var(--borde-suave); border-radius: 8px; box-shadow: 0 10px 30px -10px rgb(31 52 69 / 0.25);
+  background: #fff; border: 1px solid var(--borde-suave); border-radius: var(--radio-chico); box-shadow: 0 10px 30px -10px rgb(31 52 69 / 0.25);
   font-size: 0.92rem; line-height: 1.55;
 }
 .hoja p { margin: 0 0 0.7rem; }

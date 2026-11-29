@@ -67,7 +67,7 @@ const garantias = [
 <style>
   .pie {
     position: relative; overflow: hidden; margin-top: 5rem; padding: 3.5rem 0 2.2rem;
-    background: #0e1f2e; color: #c6d3df; border-radius: 2rem 2rem 0 0;
+    background: var(--pie-fondo); color: var(--pie-texto); border-radius: 2rem 2rem 0 0;
   }
   @media (min-width: 768px) { .pie { padding-top: 4.5rem; border-radius: 2.5rem 2.5rem 0 0; } }
   /* Luces de la marca: siguen al cursor (pagina.ts) o se mueven solas despacio */
@@ -91,7 +91,7 @@ const garantias = [
   .pie__cta:hover { border-color: rgb(255 255 255 / 0.22); }
   @media (min-width: 768px) { .pie__cta { padding: 2.2rem 2.6rem; } }
   .pie__cta-titulo { margin: 0 0 0.3rem; font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #fff; }
-  .pie__cta-texto { margin: 0; max-width: 34rem; color: #c6d3df; }
+  .pie__cta-texto { margin: 0; max-width: 34rem; color: var(--pie-texto); }
   .pie__cta-boton :global(svg) { width: 1.1em; height: 1.1em; }
   @media (max-width: 560px) { .pie__cta-boton { width: 100%; } }
 
@@ -100,31 +100,31 @@ const garantias = [
   @media (min-width: 960px) { .pie__rejilla { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
   .pie__marca { grid-column: 1 / -1; }
   @media (min-width: 960px) { .pie__marca { grid-column: auto; } }
-  .pie__logo { display: inline-flex; border-radius: 10px; }
+  .pie__logo { display: inline-flex; border-radius: var(--radio-medio); }
   .pie__logo :global(.logo) { height: 40px; width: auto; transition: transform var(--medio) var(--curva); }
   .pie__logo:hover :global(.logo) { transform: scale(1.04); }
-  .pie__lema { margin: 0.9rem 0 0.8rem; max-width: 20rem; font-size: 0.94rem; color: #a9bccc; }
+  .pie__lema { margin: 0.9rem 0 0.8rem; max-width: 20rem; font-size: 0.94rem; color: var(--pie-texto-suave); }
   .pie a { text-decoration: none; }
-  .pie__correo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; color: #4fcbb4; transition: color var(--rapido); }
+  .pie__correo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; color: var(--pie-verde); transition: color var(--rapido); }
   .pie__correo :global(svg) { width: 1.1em; height: 1.1em; }
   .pie__correo:hover { color: #fff; }
-  .pie__garantias { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.86rem; color: #a9bccc; }
+  .pie__garantias { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.86rem; color: var(--pie-texto-suave); }
   .pie__garantias li { display: flex; align-items: center; gap: 0.55rem; margin: 0; }
-  .pie__garantias :global(svg) { width: 1.05em; height: 1.05em; flex: none; color: #5cc2ec; }
+  .pie__garantias :global(svg) { width: 1.05em; height: 1.05em; flex: none; color: var(--pie-acento); }
 
   .pie__titulo { margin: 0 0 0.8rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
   .pie__enlaces { list-style: none; padding: 0; margin: 0; }
   .pie__enlaces li { margin: 0; }
   /* Enlaces sin subrayado: al pasar el cursor se iluminan, entra una flecha y el texto se corre un poco */
   .pie__enlaces a {
-    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 42px; font-size: 0.94rem; color: #c6d3df;
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 42px; font-size: 0.94rem; color: var(--pie-texto);
     transition: color var(--rapido), transform var(--medio) var(--curva);
   }
-  .pie__enlaces :global(.pie__flecha) { width: 0; height: 1em; flex: none; opacity: 0; color: #4fcbb4; margin-right: -0.5rem; transition: width var(--medio) var(--curva), opacity var(--rapido), margin var(--medio) var(--curva); }
+  .pie__enlaces :global(.pie__flecha) { width: 0; height: 1em; flex: none; opacity: 0; color: var(--pie-verde); margin-right: -0.5rem; transition: width var(--medio) var(--curva), opacity var(--rapido), margin var(--medio) var(--curva); }
   .pie__enlaces a:hover, .pie__enlaces a:focus-visible { color: #fff; }
   .pie__enlaces a:hover :global(.pie__flecha), .pie__enlaces a:focus-visible :global(.pie__flecha) { width: 1em; opacity: 1; margin-right: 0; }
-  .pie__nota { padding: 0.08rem 0.55rem; border-radius: 999px; background: rgb(255 255 255 / 0.08); font-size: 0.72rem; font-weight: 600; color: #a9bccc; }
-  .pie :focus-visible { outline-color: #5cc2ec; }
+  .pie__nota { padding: 0.08rem 0.55rem; border-radius: 999px; background: rgb(255 255 255 / 0.08); font-size: 0.72rem; font-weight: 600; color: var(--pie-texto-suave); }
+  .pie :focus-visible { outline-color: var(--pie-acento); }
 
   /* La palabra «tramitia» en grande, con el degradado de la marca que se mueve con el cursor */
   .pie__palabra {
@@ -136,11 +136,11 @@ const garantias = [
   }
   .pie:hover .pie__palabra { opacity: 1; }
 
-  .pie__legal { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.84rem; color: #9fb2c3; }
+  .pie__legal { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.84rem; color: var(--pie-texto-suave); }
   .pie__legal p { max-width: 52rem; }
   .pie__final { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; }
   .pie__final p { margin: 0; }
-  .pie__arriba { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; color: #c6d3df; transition: color var(--rapido); }
+  .pie__arriba { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; color: var(--pie-texto); transition: color var(--rapido); }
   .pie__arriba-icono {
     display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
     background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.14);

@@ -111,7 +111,7 @@ const tamanos = [
   .desplegable__boton[aria-expanded='true'] + .desplegable__panel { display: block; }
   .desplegable__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
   .desplegable__lista li { margin: 0; }
-  .desplegable__item { display: flex; align-items: center; gap: 0.8rem; padding: 0.65rem 0.75rem; border-radius: 14px; color: var(--tinta); text-decoration: none; transition: background-color var(--rapido); }
+  .desplegable__item { display: flex; align-items: center; gap: 0.8rem; padding: 0.65rem 0.75rem; border-radius: var(--radio-medio); color: var(--tinta); text-decoration: none; transition: background-color var(--rapido); }
   .desplegable__item:hover, .desplegable__item[aria-current='page'] { background: var(--fondo-suave); color: var(--tinta); }
   .desplegable__icono { flex: none; display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: rgb(35 163 216 / 0.1); color: var(--azul); transition: background var(--medio), color var(--medio); }
   .desplegable__item:hover .desplegable__icono { background: var(--degradado-marca); color: #fff; }
@@ -127,16 +127,17 @@ const tamanos = [
   .letra { position: relative; }
   .letra__boton {
     display: inline-flex; align-items: center; gap: 0.45rem; min-height: 48px; padding: 0 0.95rem;
-    font: inherit; font-size: 0.92rem; font-weight: 500; color: var(--tinta-suave); cursor: pointer;
-    background: #fff; border: 1px solid var(--borde-suave); border-radius: 999px;
-    transition: color var(--rapido), border-color var(--rapido), background-color var(--rapido);
+    font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--tinta); cursor: pointer;
+    /* Igual que .boton--secundario en versión compacta (48 px) */
+    background: #fff; border: 0; box-shadow: inset 0 0 0 1.5px var(--borde); border-radius: var(--radio-boton);
+    transition: color var(--rapido), box-shadow var(--rapido), background-color var(--rapido);
   }
-  .letra__boton:hover, .letra__boton[aria-expanded='true'] { color: var(--azul); border-color: var(--borde-marca); background: var(--azul-claro); }
+  .letra__boton:hover, .letra__boton[aria-expanded='true'] { color: var(--azul-oscuro); box-shadow: inset 0 0 0 1.5px var(--azul); background: var(--azul-claro); }
   .letra__aa { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--tinta); }
   .letra__aa small { font-size: 0.75em; }
   .letra__panel {
     display: none; position: absolute; right: 0; top: calc(100% + 0.5rem); width: 16rem; padding: 0.7rem;
-    background: #fff; border: 1px solid var(--borde-suave); border-radius: 20px; box-shadow: var(--sombra-fuerte);
+    background: #fff; border: 1px solid var(--borde-suave); border-radius: var(--radio-grande); box-shadow: var(--sombra-fuerte);
   }
   .letra__boton[aria-expanded='true'] + .letra__panel { display: block; animation: bajar 0.22s var(--curva); }
   .letra__titulo { margin: 0.2rem 0.6rem 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--tinta-suave); }
@@ -149,7 +150,7 @@ const tamanos = [
   }
   .letra__opcion:hover { background: var(--fondo-suave); }
   .letra__opcion[aria-pressed='true'] { background: var(--azul-claro); color: var(--azul-oscuro); font-weight: 600; }
-  .letra__muestra { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 10px; background: var(--fondo-suave); font-weight: 700; color: var(--tinta); }
+  .letra__muestra { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: var(--radio-medio); background: var(--fondo-suave); font-weight: 700; color: var(--tinta); }
   .letra__muestra--0 { font-size: 0.8rem; }
   .letra__muestra--1 { font-size: 0.98rem; }
   .letra__muestra--2 { font-size: 1.18rem; }

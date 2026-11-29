@@ -17,9 +17,15 @@
 @property --y { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 
 :root {
+  /* Escala con nombre (cada color de la web sale de aquí) */
+  --azul-400: #5cc2ec; --azul-500: #23a3d8; --azul-600: #0f86c8; --azul-700: #0a75b6; --azul-800: #08669f;
+  --verde-400: #4fcbb4; --verde-600: #0e8a74; --verde-700: #0a7d69; --verde-800: #086d5c;
+  --gris-100: #f1f5f9; --gris-150: #e8eef4;
+  --whatsapp: #1f9d55; /* solo en el botón de compartir por WhatsApp */
+
   /* Marca (decorativos) */
-  --marca-azul: #23a3d8;
-  --marca-verde: #4fcbb4;
+  --marca-azul: var(--azul-500);
+  --marca-verde: var(--verde-400);
   --degradado-marca: linear-gradient(135deg, #23a3d8 0%, #4fcbb4 100%);
 
   /* Degradados legibles */
@@ -30,18 +36,27 @@
   --degradado-resaltado: var(--degradado-titulo);
 
   /* Colores con un solo papel cada uno */
-  --azul: #0a75b6; /* enlaces y acciones: 5:1 */
-  --azul-oscuro: #08669f;
-  --verde: #0a7d69; /* confirmaciones y «Disponible»: 5:1 */
+  --azul: var(--azul-700); /* enlaces y acciones: 5:1 */
+  --azul-oscuro: var(--azul-800);
+  --verde: var(--verde-700); /* confirmaciones y «Disponible»: 5:1 */
   --tinta: #1e293b; /* texto: 14,6:1 */
   --tinta-suave: #4b5b6b; /* texto secundario: 7:1 */
   --fondo: #ffffff;
   --fondo-suave: #f6f9fc;
   --azul-claro: #edf6fd;
   --verde-claro: #e9f7f3;
-  --alerta: #9b1c1c;
+  --alerta: #9b1c1c; /* texto de alerta */
+  --alerta-icono: #b42318; /* ícono y borde de alerta */
+  --alerta-borde: #f3cfcc;
+  --alerta-circulo: #fde1de;
   --alerta-claro: #fdf1f1;
-  --aviso: #6b4a00;
+  --aviso: #6b4a00; /* texto de aviso */
+  --aviso-icono: #8a5a00; /* ícono de aviso */
+  --aviso-borde: #f0dca6;
+  --aviso-circulo: #fcebc2;
+  --verde-borde: #c4e8de;
+  --verde-circulo: #cdeee4;
+  --azul-circulo: #d6ecfa;
   --aviso-claro: #fff8e6;
   --borde: #7a8b9b; /* bordes de campos y opciones: 3,5:1 */
   --borde-suave: #e2e8f0; /* separadores y tarjetas */
@@ -53,6 +68,12 @@
   --sombra-fuerte: 0 18px 40px -12px rgb(35 120 180 / 0.24);
   --sombra-boton: 0 2px 12px -2px rgb(10 117 182 / 0.35);
 
+  /* Pie oscuro */
+  --pie-fondo: #0e1f2e; --pie-texto: #c6d3df; --pie-texto-suave: #a9bccc; --pie-acento: var(--azul-400); --pie-verde: var(--verde-400);
+
+  /* Radios: 8 · 12 · 16 · 24 · píldora */
+  --radio-chico: 8px;
+  --radio-medio: 12px;
   --radio: 16px;
   --radio-grande: 24px;
   --radio-boton: 999px;
@@ -100,13 +121,13 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; line-height:
 p, ul, ol { margin: 0 0 1em; }
 p { text-wrap: pretty; }
 li { margin-bottom: 0.45em; }
-strong { font-weight: 650; }
+strong { font-weight: 600; }
 
 .resaltado, .titulo-degradado {
   background: var(--degradado-titulo);
   -webkit-background-clip: text;
   background-clip: text;
-  color: #0f86c8;
+  color: var(--azul-600);
   -webkit-text-fill-color: transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -119,7 +140,7 @@ strong { font-weight: 650; }
 a { color: var(--azul); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--rapido); }
 a:hover { color: var(--azul-oscuro); text-decoration-thickness: 2px; }
 
-:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 10px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: var(--radio-medio); }
 
 .saltar { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--tinta); color: #fff; padding: 0.7rem 1rem; border-radius: 12px; }
 .saltar:focus { top: 1rem; color: #fff; }
@@ -199,7 +220,7 @@ button.chip:hover { border-color: var(--azul); color: var(--azul); box-shadow: v
 
 /* ── Cajas de aviso: fondo suave, borde fino e ícono en un círculo según el tipo ── */
 .caja {
-  --caja-fondo: var(--azul-claro); --caja-borde: var(--borde-marca); --caja-circulo: #d6ecfa; --caja-icono-color: var(--azul); --caja-icono: var(--i-info);
+  --caja-fondo: var(--azul-claro); --caja-borde: var(--borde-marca); --caja-circulo: var(--azul-circulo); --caja-icono-color: var(--azul); --caja-icono: var(--i-info);
   position: relative; margin: 1.6rem 0; padding: 1.25rem 1.4rem 1.3rem 4.4rem;
   border-radius: var(--radio); border: 1px solid var(--caja-borde); background: var(--caja-fondo);
 }
@@ -210,12 +231,12 @@ button.chip:hover { border-color: var(--azul); color: var(--azul); box-shadow: v
 }
 .caja > :last-child { margin-bottom: 0; }
 .caja--info { --caja-fondo: var(--azul-claro); }
-.caja--privacidad { --caja-fondo: var(--verde-claro); --caja-borde: #c4e8de; --caja-circulo: #cdeee4; --caja-icono-color: var(--verde); --caja-icono: var(--i-candado); }
+.caja--privacidad { --caja-fondo: var(--verde-claro); --caja-borde: var(--verde-borde); --caja-circulo: var(--verde-circulo); --caja-icono-color: var(--verde); --caja-icono: var(--i-candado); }
 .caja--urgente {
-  --caja-fondo: linear-gradient(135deg, #fff4f3 0%, #ffffff 75%); --caja-borde: #f3cfcc; --caja-circulo: #fde1de; --caja-icono-color: #b42318; --caja-icono: var(--i-alerta);
+  --caja-fondo: linear-gradient(135deg, #fff4f3 0%, #ffffff 75%); --caja-borde: var(--alerta-borde); --caja-circulo: var(--alerta-circulo); --caja-icono-color: var(--alerta-icono); --caja-icono: var(--i-alerta);
   box-shadow: 0 6px 20px -12px rgb(180 35 24 / 0.35);
 }
-.caja--aviso { --caja-fondo: var(--aviso-claro); --caja-borde: #f0dca6; --caja-circulo: #fcebc2; --caja-icono-color: #8a5a00; --caja-icono: var(--i-reloj); }
+.caja--aviso { --caja-fondo: var(--aviso-claro); --caja-borde: var(--aviso-borde); --caja-circulo: var(--aviso-circulo); --caja-icono-color: var(--aviso-icono); --caja-icono: var(--i-reloj); }
 .caja__titulo, .caja > h3:first-child { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin: 0.35rem 0 0.35rem; }
 .caja--urgente .caja__titulo, .caja--urgente > h3:first-child { color: var(--alerta); }
 @media (max-width: 560px) {
@@ -229,13 +250,13 @@ label, .etiqueta { display: block; font-weight: 600; margin-bottom: 0.35rem; }
 .ayuda { color: var(--tinta-suave); margin: 0.2rem 0 0.7rem; }
 input[type='text'], input[type='email'], input[type='tel'], input[type='date'], input[type='time'], input[type='search'], textarea, select {
   width: 100%; font: inherit; color: var(--tinta); background: #fff;
-  border: 1.5px solid var(--borde); border-radius: 14px; padding: 0.75rem 1rem; min-height: 54px;
+  border: 1.5px solid var(--borde); border-radius: var(--radio-medio); padding: 0.75rem 1rem; min-height: 54px;
   transition: border-color var(--rapido), box-shadow var(--rapido), background-color var(--rapido);
 }
 textarea { min-height: 9rem; resize: vertical; }
 input:hover, textarea:hover, select:hover { border-color: var(--tinta-suave); }
-input:focus, textarea:focus, select:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 4px rgb(10 117 182 / 0.18); }
-input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; border-color: var(--azul); box-shadow: 0 0 0 4px rgb(10 117 182 / 0.25); }
+/* Foco único en toda la web: contorno de 3 px en azul, separado 3 px (igual que botones y enlaces) */
+input:focus, textarea:focus, select:focus { outline: 3px solid var(--foco); outline-offset: 3px; border-color: var(--azul); }
 ::placeholder { color: var(--tinta-suave); opacity: 0.85; }
 .campo { margin-bottom: 1.2rem; }
 .casilla { display: flex; gap: 0.8rem; align-items: flex-start; font-weight: 400; cursor: pointer; }
@@ -293,9 +314,9 @@ a.tarjeta:hover .icono-tile { background: var(--degradado-marca); color: #fff; }
 
 /* Burbujas de conversación (persona en azul, Tramitia en gris claro, como Lovable) */
 .chat { display: grid; gap: 0.9rem; }
-.burbuja { max-width: 86%; margin: 0; padding: 0.8rem 1.1rem; border-radius: 20px; line-height: 1.5; }
+.burbuja { max-width: 86%; margin: 0; padding: 0.8rem 1.1rem; border-radius: var(--radio-grande); line-height: 1.5; }
 .burbuja--persona { justify-self: end; background: var(--degradado-boton); color: #fff; border-bottom-right-radius: 6px; }
-.burbuja--tramitia { justify-self: start; background: #f1f5f9; color: var(--tinta); border-bottom-left-radius: 6px; }
+.burbuja--tramitia { justify-self: start; background: var(--gris-100); color: var(--tinta); border-bottom-left-radius: 6px; }
 .escribiendo { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: var(--tinta-suave); font-size: 0.88rem; }
 .escribiendo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--marca-verde); animation: latido 1.6s ease-in-out infinite; }
 @keyframes latido { 50% { opacity: 0.3; } }

@@ -202,7 +202,7 @@ a.tarjeta-guia:hover .tarjeta-guia__flecha { background: var(--degradado-marca);
 @media (min-width: 640px) { .calculadora__campos { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
 .calculadora .campo { margin-bottom: 1rem; }
 .calculadora label { font-size: 0.92rem; }
-.calculadora__resultado { margin: 0.2rem 0 0; padding: 1rem 1.2rem; border-radius: 14px; background: var(--fondo-suave); color: var(--tinta-suave); font-weight: 500; transition: background-color var(--medio), color var(--medio); }
+.calculadora__resultado { margin: 0.2rem 0 0; padding: 1rem 1.2rem; border-radius: var(--radio-medio); background: var(--fondo-suave); color: var(--tinta-suave); font-weight: 500; transition: background-color var(--medio), color var(--medio); }
 .calculadora__resultado--listo { background: var(--verde-claro); color: var(--tinta); font-weight: 700; font-size: 1.05rem; }
 @media (prefers-reduced-motion: no-preference) { .calculadora__resultado--listo { animation: entrada 0.35s ease-out; } }
 .calculadora__nota { display: flex; gap: 0.45rem; align-items: flex-start; margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--tinta-suave); }
@@ -234,6 +234,6 @@ a.tarjeta-guia:hover .tarjeta-guia__flecha { background: var(--degradado-marca);
 .compartir-util .botones { margin: 0.8rem 0 0; }
 .compartir-util .boton { min-height: 48px; padding: 0.5rem 1.1rem; font-size: 0.92rem; }
 .util-guia__gracias:not(:empty) { margin: 0.6rem 0 0; color: var(--verde); font-weight: 600; }
-.boton--whatsapp { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1.5px #1f9d55; }
-.boton--whatsapp svg { color: #1f9d55; }
-.boton--whatsapp:hover { background: #effaf3; color: var(--tinta); box-shadow: inset 0 0 0 1.5px #1f9d55; }
+.boton--whatsapp { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--whatsapp); }
+.boton--whatsapp svg { color: var(--whatsapp); }
+.boton--whatsapp:hover { background: #effaf3; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--whatsapp); }

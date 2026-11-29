@@ -4,7 +4,7 @@
 .estado { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
 .estado svg { width: 0.95em; height: 0.95em; }
 .estado--activo { background: var(--verde-claro); color: var(--verde); }
-.estado--pronto { background: #f1f5f9; color: var(--tinta-suave); }
+.estado--pronto { background: var(--gris-100); color: var(--tinta-suave); }
 .estado--grande { display: inline-flex; margin: 1.2rem 0 0; padding: 0.45rem 1rem; font-size: 0.88rem; background: #fff; border: 1px solid var(--borde-suave); box-shadow: var(--sombra); }
 
 .tarjeta__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
@@ -37,7 +37,7 @@
 .tarjeta--pronto { padding: 1.5rem; }
 .tarjeta--pronto .tarjeta__titulo { margin-top: 0.8rem; font-size: 1.08rem; }
 .tarjeta--pronto .tarjeta__texto { font-size: 0.94rem; }
-.tarjeta--pronto .icono-tile { width: 2.75rem; height: 2.75rem; border-radius: 14px; }
+.tarjeta--pronto .icono-tile { width: 2.75rem; height: 2.75rem; border-radius: var(--radio-medio); }
 .tarjeta--pronto .icono-tile svg { width: 1.35rem; height: 1.35rem; }
 
 /* Tarjetas centradas (confianza) */

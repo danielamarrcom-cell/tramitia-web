@@ -194,7 +194,7 @@ const preguntas = [
   .familia-form { margin: 0; max-width: none; padding: 1.4rem; scroll-margin-top: calc(var(--alto-encabezado) + 1rem); }
   @media (min-width: 768px) { .familia-form { padding: 2rem; } }
   .familia-form__cabeza { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 1.3rem; }
-  .familia-form__icono { flex: none; display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 14px; background: var(--degradado-marca); color: #fff; }
+  .familia-form__icono { flex: none; display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: var(--radio-medio); background: var(--degradado-marca); color: #fff; }
   .familia-form__icono :global(svg) { width: 1.4rem; height: 1.4rem; }
   .familia-form__titulo { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
   .familia-form__bajada { margin: 0.3rem 0 0; color: var(--tinta-suave); font-size: 0.95rem; }
@@ -202,17 +202,17 @@ const preguntas = [
   .familia-form__fila { display: grid; gap: 0 1rem; }
   @media (min-width: 560px) { .familia-form__fila { grid-template-columns: 1fr 1fr; } }
   .opcional { font-weight: 400; color: var(--tinta-suave); }
-  .familia-form__autoriza { padding: 0.9rem 1rem; border-radius: 14px; background: var(--fondo-suave); border: 1px solid var(--borde-suave); font-size: 0.86rem; line-height: 1.5; }
+  .familia-form__autoriza { padding: 0.9rem 1rem; border-radius: var(--radio-medio); background: var(--fondo-suave); border: 1px solid var(--borde-suave); font-size: 0.86rem; line-height: 1.5; }
   .familia-form__autoriza .casilla input { width: 24px; height: 24px; }
   .familia-form__boton { width: 100%; margin-top: 0.4rem; font-size: 1.05rem; min-height: 56px; }
-  .familia-form__mensaje:not(:empty) { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: 14px; background: var(--azul-claro); border: 1px solid var(--borde-marca); font-weight: 500; }
-  .familia-form__mensaje:global(.familia-form__mensaje--ok) { background: var(--verde-claro); border-color: #c4e8de; color: var(--verde); }
+  .familia-form__mensaje:not(:empty) { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: var(--radio-medio); background: var(--azul-claro); border: 1px solid var(--borde-marca); font-weight: 500; }
+  .familia-form__mensaje:global(.familia-form__mensaje--ok) { background: var(--verde-claro); border-color: var(--verde-borde); color: var(--verde); }
   .familia-form__nota { display: flex; gap: 0.45rem; align-items: flex-start; margin: 1rem 0 0; font-size: 0.84rem; color: var(--tinta-suave); }
   .familia-form__nota :global(svg) { width: 1.05em; height: 1.05em; flex: none; margin-top: 0.2em; color: var(--verde); }
   .familia-form__cerrada { display: grid; gap: 1rem; }
   .familia-form__cerrada[hidden] { display: none; }
-  .familia-form__aviso { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0; padding: 1rem 1.1rem; border-radius: 14px; background: var(--aviso-claro); border: 1px solid #f0dca6; }
-  .familia-form__aviso :global(svg) { width: 1.3em; height: 1.3em; flex: none; color: #8a5a00; margin-top: 0.1em; }
+  .familia-form__aviso { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0; padding: 1rem 1.1rem; border-radius: var(--radio-medio); background: var(--aviso-claro); border: 1px solid var(--aviso-borde); }
+  .familia-form__aviso :global(svg) { width: 1.3em; height: 1.3em; flex: none; color: var(--aviso-icono); margin-top: 0.1em; }
 
   /* Beneficios: 4 tarjetas */
   .familia-beneficios { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
