@@ -27,7 +27,7 @@ export const autorizaciones: Flujo = {
   tituloCorto: 'Autorizaciones y cirugías',
   palabraClave: 'EPS no autoriza cirugía',
   h1: 'La EPS no me autoriza un examen, procedimiento o cirugía',
-  tituloSeo: 'EPS no autoriza cirugía o examen: qué hacer',
+  tituloSeo: 'Reclame la cirugía que la EPS no le autoriza',
   // Preguntas frecuentes: solo datos registrados en FUENTES.md
   preguntas: [
     { p: '¿Quién debe hacer el trámite de la autorización?', r: 'La IPS, es decir, la clínica o el hospital, lo hace directamente con la EPS. Ningún trámite de autorización se le puede trasladar a usted (Decreto-ley 019 de 2012, artículo 120).' },
@@ -37,7 +37,7 @@ export const autorizaciones: Flujo = {
     { p: '¿La salud es un derecho?', r: 'Sí. La salud es un derecho fundamental e incluye el acceso oportuno a los servicios (Ley 1751 de 2015, artículo 2).' },
   ],
   descripcion:
-    '¿La EPS no autoriza su cirugía, examen o procedimiento? El trámite de la autorización lo hace la clínica, no usted. Qué hacer y cómo reclamar, paso a paso.',
+    'Responda unas preguntas y sepa qué hacer si su EPS no autoriza una cirugía o un examen, y cómo armar el reclamo. Gratis y sin registrarse.',
   resumen: 'No le responden, se la negaron o no le dan fecha.',
   escalon: 1,
   intro: 'Le decimos qué dice la norma y qué hacer para que no le pongan más trámites.',

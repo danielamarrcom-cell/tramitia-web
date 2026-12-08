@@ -23,6 +23,18 @@ const { Content, headings } = await render(guia);
 const indice = headings.filter((h) => h.depth === 2);
 const minutos = minutosLectura(guia.body);
 const tramite = d.tramite ? FLUJOS_SALUD.find((f) => f.id === d.tramite) : undefined;
+// Botón al principio de la guía: lleva al trámite que corresponde (o a contar el caso si la guía no tiene uno).
+const ACCIONES: Record<string, string> = {
+  'cita-medica': 'Ver qué hacer con mi cita',
+  medicamentos: 'Ver qué hacer con mi medicamento',
+  'autorizaciones-y-cirugias': 'Ver qué hacer con mi autorización',
+  'reclamo-eps': 'Hacer mi reclamo gratis',
+  'queja-supersalud': 'Preparar mi queja gratis',
+  tutela: 'Preparar mi tutela gratis',
+};
+const accion = tramite
+  ? { texto: ACCIONES[tramite.id] ?? 'Empezar ahora', href: `/salud/${tramite.id}/` }
+  : { texto: 'Contar qué me pasa', href: '/salud/#hablar' };
 const relacionadas = d.relacionados.map((s) => todas.find((g) => g.id === s)).filter((g): g is Guia => Boolean(g));
 const canonica = new URL(urlGuia(guia), Astro.site).toString();
 const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }, { texto: d.titulo }];
@@ -78,6 +90,11 @@ const articulo = {
         <p class="respuesta__titulo" id="respuesta-corta"><Icono nombre="chispa" />Respuesta corta</p>
         <p>{d.respuesta}</p>
       </aside>
+
+      <div class="accion-rapida">
+        <a class="boton" href={accion.href}>{accion.texto} <Icono nombre="flecha" /></a>
+        <p>Gratis y sin registrarse. Lo que escribe se queda en su celular o computador.</p>
+      </div>
 
       {d.claves.length > 0 && (
         <aside class="claves" aria-labelledby="titulo-claves">

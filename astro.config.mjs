@@ -1,5 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { CATEGORIAS } from './src/tramites/categorias.ts';
+
+// Las secciones «Próximamente» no van a Google (llevan noindex) hasta que su estado pase a 'activo'.
+const sinLanzar = new Set(CATEGORIAS.filter((c) => c.estado !== 'activo').map((c) => `/${c.id}/`));
 
 // Sitio estático: cada página es HTML real (bueno para Google y para celulares lentos).
 // Privacidad: no se inlinea CSS ni JS para poder usar una política de contenido estricta (CSP sin 'unsafe-inline').
@@ -11,7 +15,11 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'never' },
   integrations: [
     sitemap({
-      filter: (pagina) => !/\/blog\/[^/]+\/$/.test(new URL(pagina).pathname),
+      // /blog/ y las guías salen solo en sitemap-blog.xml (así /blog/ no queda repetido)
+      filter: (pagina) => {
+        const ruta = new URL(pagina).pathname;
+        return !ruta.startsWith('/blog/') && !sinLanzar.has(ruta);
+      },
       customSitemaps: ['https://tramitia.org/sitemap-blog.xml'],
     }),
   ],

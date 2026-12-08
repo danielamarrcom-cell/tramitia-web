@@ -23,7 +23,7 @@ export const citaMedica: Flujo = {
   tituloCorto: 'Cita médica',
   palabraClave: 'cita médica EPS',
   h1: 'Necesito una cita médica con la EPS',
-  tituloSeo: 'Cita médica EPS: plazos y qué hacer',
+  tituloSeo: '¿La EPS no le da cita? Reclame paso a paso',
   // Preguntas frecuentes: solo datos registrados en FUENTES.md
   preguntas: [
     { p: '¿Cuánto tiempo tiene la EPS para darme una cita de medicina general?', r: 'Máximo 3 días hábiles desde que la pide, salvo que usted pida una fecha posterior. Aplica también a odontología general (Resolución 1552 de 2013, artículo 1).' },
@@ -33,7 +33,7 @@ export const citaMedica: Flujo = {
     { p: '¿Qué hago si la EPS no me da la cita médica?', r: 'Haga un reclamo formal a la EPS: Tramitia le ayuda a escribirlo y le dice hasta cuándo deben responder. Si no le responden o no le resuelven, puede acudir a la Superintendencia Nacional de Salud.' },
   ],
   descripcion:
-    'Cita médica con la EPS: qué hacer si no le dan cita con medicina general o con el especialista, los plazos que dice la norma y cómo reclamar. Gratis.',
+    'Responda unas preguntas, sepa hasta cuándo debe esperar su cita y arme el reclamo a la EPS si no cumple. Gratis y sin registrarse.',
   resumen: 'No hay agenda, no le contestan o le dieron la cita para muy lejos.',
   escalon: 1,
   intro: 'Le hacemos unas preguntas cortas y le decimos qué dice la norma, qué hacer y hasta cuándo debe esperar.',

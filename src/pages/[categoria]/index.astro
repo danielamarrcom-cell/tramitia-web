@@ -24,7 +24,7 @@ const preguntas = [
   { p: '¿Puedo proponer un trámite?', r: 'Sí. Escríbanos a info@tramitia.org y cuéntenos qué trámite necesita. Por favor, no nos envíe datos personales ni documentos.' },
 ];
 ---
-<Base titulo={categoria.tituloSeo} descripcion={categoria.descripcion} palabraClave={categoria.palabraClave}>
+<Base titulo={categoria.tituloSeo} descripcion={categoria.descripcion} palabraClave={categoria.palabraClave} indexar={categoria.estado === 'activo'}>
   <CabeceraPagina titulo={categoria.h1} bajada={categoria.intro} miga={[{ texto: 'Inicio', href: '/' }, { texto: categoria.nombre }]}>
     <p class="estado estado--pronto estado--grande entrada entrada--3"><Icono nombre="reloj" />Próximamente en Tramitia</p>
   </CabeceraPagina>

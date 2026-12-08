@@ -23,7 +23,7 @@ export const medicamentos: Flujo = {
   tituloCorto: 'Medicamentos',
   palabraClave: 'EPS no entrega medicamentos',
   h1: 'La EPS no me entrega un medicamento',
-  tituloSeo: 'EPS no entrega medicamentos: plazo de 48 horas',
+  tituloSeo: 'Reclame el medicamento que la EPS no entregó',
   // Preguntas frecuentes: solo datos registrados en FUENTES.md
   preguntas: [
     { p: '¿Cuánto tiempo tiene la EPS para entregarme un medicamento pendiente?', r: 'Máximo 48 horas, contadas desde que usted fue a reclamarlo (Decreto-ley 019 de 2012, artículo 131, y Resolución 1604 de 2013, artículo 1).' },
@@ -33,7 +33,7 @@ export const medicamentos: Flujo = {
     { p: '¿Puedo reclamar el medicamento de mi mamá o mi papá?', r: 'Sí. En Tramitia elija «Para otra persona» y la guía y los documentos se ajustan para que usted haga el trámite por su familiar.' },
   ],
   descripcion:
-    '¿La EPS no le entrega un medicamento o se lo dio incompleto? Tiene máximo 48 horas para entregarle lo pendiente. Qué hacer y cómo reclamar, paso a paso.',
+    'Responda unas preguntas, sepa hasta cuándo debe esperar su medicamento y arme el reclamo a la EPS si no cumple. Gratis y sin registrarse.',
   resumen: 'Le entregaron solo una parte, quedó pendiente o le dicen que no está cubierto.',
   escalon: 1,
   intro: 'Le decimos qué dice la norma, hasta cuándo debe esperar y qué hacer si no le cumplen.',

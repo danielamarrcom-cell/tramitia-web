@@ -1,6 +1,6 @@
 ---
 titulo: "Derechos del paciente frente a la EPS: guía completa para usted y su familia"
-tituloSeo: "Derechos del paciente frente a la EPS: guía"
+tituloSeo: "Sus derechos frente a la EPS, en palabras claras"
 descripcion: "Sus derechos frente a la EPS en palabras sencillas: citas, medicamentos, autorizaciones, urgencias, reclamos y tutela, con la norma de cada uno."
 palabraClave: "derechos del paciente EPS"
 publicado: "2026-11-28"
