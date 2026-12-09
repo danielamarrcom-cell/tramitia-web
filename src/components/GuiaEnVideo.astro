@@ -17,12 +17,12 @@ const guion = (guiones as Record<string, unknown>)[slug];
     <div class="gv-pantalla" data-pantalla>
       <div class="gv-lienzo" data-lienzo>
         <span class="gv-mancha gv-m1"></span><span class="gv-mancha gv-m2"></span>
-        <img class="gv-logo" src="/marca/tramitia-horizontal.png" alt="" width="615" height="154">
+        <img class="gv-logo" src="/marca/tramitia-horizontal.png" alt="Tramitia" width="615" height="154">
         <div data-escena></div>
         <div class="gv-barra-ep"><b data-barra></b></div>
       </div>
       <button type="button" class="gv-portada" data-portada aria-label={`Ver el video: ${titulo}`}>
-        <img src={`/videos/portadas/${slug}.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <img src={`/videos/portadas/${slug}.jpg`} alt={`Portada del video: ${titulo}`} width="1280" height="720" loading="lazy" decoding="async">
         <span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
     </div>
