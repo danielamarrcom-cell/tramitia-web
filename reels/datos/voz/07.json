@@ -1,0 +1,52 @@
+{
+ "n": 7,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Te ha pasado que llegas a un trámite y te falta un papel? Quédate, porque esta carpeta te lo evita.",
+   "pantalla": "¿Te ha pasado que llegas a un trámite y te falta un papel? Quédate, porque esta carpeta te lo evita."
+  },
+  {
+   "id": "situacion",
+   "voz": "Julián llega a un trámite y le falta la fórmula y el radicado del reclamo anterior. Tiene que volver otro día.",
+   "pantalla": "Julián llega a un trámite y le falta la fórmula y el radicado del reclamo anterior. Tiene que volver otro día."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: el documento de identidad del paciente. Casi todo trámite lo necesita.",
+   "pantalla": "Primero: el documento de identidad del paciente. Casi todo trámite lo necesita."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: el nombre de su EPS y la orden médica o la fórmula, según lo que vayas a pedir.",
+   "pantalla": "Segundo: el nombre de su EPS y la orden médica o la fórmula, según lo que vayas a pedir."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: los radicados y las fechas de lo que ya pediste. Ese historial te sirve si toca reclamar.",
+   "pantalla": "Tercero: los radicados y las fechas de lo que ya pediste. Ese historial te sirve si toca reclamar."
+  },
+  {
+   "id": "punto4",
+   "voz": "Y lo mejor: guárdalo todo en una carpeta en tu celular, para tenerlo a la mano cuando lo necesites.",
+   "pantalla": "Y lo mejor: guárdalo todo en una carpeta en tu celular, para tenerlo a la mano cuando lo necesites."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: identidad, EPS, orden o fórmula, y radicados con fechas. Todo en una carpeta en el celular.",
+   "pantalla": "En resumen: identidad, EPS, orden o fórmula, y radicados con fechas. Todo en una carpeta en el celular."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: las normas y canales verificados por Tramitía. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: las normas y canales verificados por Tramitia. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Te ha pasado que llegas a un trámite y te falta un papel? Quédate, porque esta carpeta te lo evita.\n\nJulián llega a un trámite y le falta la fórmula y el radicado del reclamo anterior. Tiene que volver otro día.\n\nPrimero: el documento de identidad del paciente. Casi todo trámite lo necesita.\n\nSegundo: el nombre de su EPS y la orden médica o la fórmula, según lo que vayas a pedir.\n\nTercero: los radicados y las fechas de lo que ya pediste. Ese historial te sirve si toca reclamar.\n\nY lo mejor: guárdalo todo en una carpeta en tu celular, para tenerlo a la mano cuando lo necesites.\n\nEn resumen: identidad, EPS, orden o fórmula, y radicados con fechas. Todo en una carpeta en el celular.\n\nLas fuentes: las normas y canales verificados por Tramitía. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 176
+}

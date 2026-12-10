@@ -1,0 +1,47 @@
+{
+ "n": 4,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Crees que no puedes poner una tutela porque no tienes abogado o no sabes escribir? Quédate, porque eso es un mito.",
+   "pantalla": "¿Crees que no puedes poner una tutela porque no tienes abogado o no sabes escribir? Quédate, porque eso es un mito."
+  },
+  {
+   "id": "situacion",
+   "voz": "Doña Elvia, de 72 años, no sabe escribir y cree que no puede reclamar su medicamento por tutela.",
+   "pantalla": "Doña Elvia, de 72 años, no sabe escribir y cree que no puede reclamar su medicamento por tutela."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: la tutela se presenta por escrito, pero no necesitas abogado ni formalidades. Lo dice el Decreto 2591 de 1991, en su artículo 14.",
+   "pantalla": "Primero: la tutela se presenta por escrito, pero no necesitas abogado ni formalidades. Lo dice el Decreto 2591 de 1991, en su artículo 14."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: si es urgente, o si la persona no sabe escribir, también se puede presentar de forma verbal.",
+   "pantalla": "Segundo: si es urgente, o si la persona no sabe escribir, también se puede presentar de forma verbal."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: cuenta qué pasó, qué derecho se vulneró, quién lo vulneró y tus datos. Con eso es suficiente para empezar.",
+   "pantalla": "Tercero: cuenta qué pasó, qué derecho se vulneró, quién lo vulneró y tus datos. Con eso es suficiente para empezar."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: la tutela no necesita abogado ni formalidades, y si no sabes escribir o es urgente, puedes presentarla de forma verbal.",
+   "pantalla": "En resumen: la tutela no necesita abogado ni formalidades, y si no sabes escribir o es urgente, puedes presentarla de forma verbal."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto 2591 de 1991, artículo 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto 2591 de 1991, artículo 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Crees que no puedes poner una tutela porque no tienes abogado o no sabes escribir? Quédate, porque eso es un mito.\n\nDoña Elvia, de 72 años, no sabe escribir y cree que no puede reclamar su medicamento por tutela.\n\nPrimero: la tutela se presenta por escrito, pero no necesitas abogado ni formalidades. Lo dice el Decreto 2591 de 1991, en su artículo 14.\n\nSegundo: si es urgente, o si la persona no sabe escribir, también se puede presentar de forma verbal.\n\nTercero: cuenta qué pasó, qué derecho se vulneró, quién lo vulneró y tus datos. Con eso es suficiente para empezar.\n\nEn resumen: la tutela no necesita abogado ni formalidades, y si no sabes escribir o es urgente, puedes presentarla de forma verbal.\n\nLas fuentes: Decreto 2591 de 1991, artículo 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 171
+}

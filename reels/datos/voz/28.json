@@ -1,0 +1,57 @@
+{
+ "n": 28,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Cómo escribir un reclamo que se entienda a la primera? Quédate, porque tiene cinco partes.",
+   "pantalla": "¿Cómo escribir un reclamo que se entienda a la primera? Quédate, porque tiene cinco partes."
+  },
+  {
+   "id": "situacion",
+   "voz": "Un reclamo bien escrito se entiende a la primera. Corto, concreto y con pruebas.",
+   "pantalla": "Un reclamo bien escrito se entiende a la primera. Corto, concreto y con pruebas."
+  },
+  {
+   "id": "punto1",
+   "voz": "Uno: quién es el paciente. Dos: qué pasó, con fechas.",
+   "pantalla": "Uno: quién es el paciente. Dos: qué pasó, con fechas."
+  },
+  {
+   "id": "punto2",
+   "voz": "Tres: qué norma o qué plazo se incumplió.",
+   "pantalla": "Tres: qué norma o qué plazo se incumplió."
+  },
+  {
+   "id": "punto3",
+   "voz": "Cuatro: qué pides exactamente. Cinco: cómo contactarte.",
+   "pantalla": "Cuatro: qué pides exactamente. Cinco: cómo contactarte."
+  },
+  {
+   "id": "punto4",
+   "voz": "Ese orden hace que tu reclamo se entienda a la primera: tus datos, los hechos con fechas, la norma incumplida, tu petición y tu contacto.",
+   "pantalla": "Ese orden hace que tu reclamo se entienda a la primera: tus datos, los hechos con fechas, la norma incumplida, tu petición y tu contacto."
+  },
+  {
+   "id": "punto5",
+   "voz": "Y adjunta los documentos. Corto, concreto y con pruebas.",
+   "pantalla": "Y adjunta los documentos. Corto, concreto y con pruebas."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: paciente, hechos con fechas, norma o plazo incumplido, lo que pides y tu contacto.",
+   "pantalla": "En resumen: paciente, hechos con fechas, norma o plazo incumplido, lo que pides y tu contacto."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: las normas y canales verificados por Tramitía. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: las normas y canales verificados por Tramitia. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Cómo escribir un reclamo que se entienda a la primera? Quédate, porque tiene cinco partes.\n\nUn reclamo bien escrito se entiende a la primera. Corto, concreto y con pruebas.\n\nUno: quién es el paciente. Dos: qué pasó, con fechas.\n\nTres: qué norma o qué plazo se incumplió.\n\nCuatro: qué pides exactamente. Cinco: cómo contactarte.\n\nEse orden hace que tu reclamo se entienda a la primera: tus datos, los hechos con fechas, la norma incumplida, tu petición y tu contacto.\n\nY adjunta los documentos. Corto, concreto y con pruebas.\n\nEn resumen: paciente, hechos con fechas, norma o plazo incumplido, lo que pides y tu contacto.\n\nLas fuentes: las normas y canales verificados por Tramitía. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 153
+}

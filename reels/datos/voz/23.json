@@ -1,0 +1,52 @@
+{
+ "n": 23,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Te ordenaron una cirugía y la EPS no la autoriza? Quédate, porque hay un camino claro para insistir.",
+   "pantalla": "¿Te ordenaron una cirugía y la EPS no la autoriza? Quédate, porque hay un camino claro para insistir."
+  },
+  {
+   "id": "situacion",
+   "voz": "A Mercedes le ordenaron una cirugía. Pasan las semanas y la EPS no la autoriza ni le da respuesta.",
+   "pantalla": "A Mercedes le ordenaron una cirugía. Pasan las semanas y la EPS no la autoriza ni le da respuesta."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: la autorización la tramita la clínica con la EPS. No te toca a ti. Lo dice el Decreto-ley 019 de 2012, artículo 120.",
+   "pantalla": "Primero: la autorización la tramita la clínica con la EPS. No te toca a ti. Lo dice el Decreto-ley 019 de 2012, artículo 120."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: haz un reclamo formal a la EPS y pide el número de radicado.",
+   "pantalla": "Segundo: haz un reclamo formal a la EPS y pide el número de radicado."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: si no te resuelven, acude a la Supersalud.",
+   "pantalla": "Tercero: si no te resuelven, acude a la Supersalud."
+  },
+  {
+   "id": "punto4",
+   "voz": "Cuarto: si no se puede aplazar, presenta una tutela, sin abogado, y pide medidas provisionales. Guarda la orden médica y la historia del trámite.",
+   "pantalla": "Cuarto: si no se puede aplazar, presenta una tutela, sin abogado, y pide medidas provisionales. Guarda la orden médica y la historia del trámite."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: reclamo con radicado, luego la Supersalud, y si no se puede aplazar, tutela sin abogado con tus pruebas.",
+   "pantalla": "En resumen: reclamo con radicado, luego la Supersalud, y si no se puede aplazar, tutela sin abogado con tus pruebas."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto-ley 019 de 2012, artículo 120 y Decreto 2591 de 1991, artículos 7 y 29. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto-ley 019 de 2012, artículo 120 y Decreto 2591 de 1991, artículos 7 y 29. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Te ordenaron una cirugía y la EPS no la autoriza? Quédate, porque hay un camino claro para insistir.\n\nA Mercedes le ordenaron una cirugía. Pasan las semanas y la EPS no la autoriza ni le da respuesta.\n\nPrimero: la autorización la tramita la clínica con la EPS. No te toca a ti. Lo dice el Decreto-ley 019 de 2012, artículo 120.\n\nSegundo: haz un reclamo formal a la EPS y pide el número de radicado.\n\nTercero: si no te resuelven, acude a la Supersalud.\n\nCuarto: si no se puede aplazar, presenta una tutela, sin abogado, y pide medidas provisionales. Guarda la orden médica y la historia del trámite.\n\nEn resumen: reclamo con radicado, luego la Supersalud, y si no se puede aplazar, tutela sin abogado con tus pruebas.\n\nLas fuentes: Decreto-ley 019 de 2012, artículo 120 y Decreto 2591 de 1991, artículos 7 y 29. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 184
+}

@@ -1,0 +1,52 @@
+{
+ "n": 14,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Sabes qué debe cumplirte tu EPS al darte una cita? Quédate y guárdate estas cuatro reglas.",
+   "pantalla": "¿Sabes qué debe cumplirte tu EPS al darte una cita? Quédate y guárdate estas cuatro reglas."
+  },
+  {
+   "id": "situacion",
+   "voz": "Este es un resumen visual para guardar: lo que la EPS debe cumplir cuando te da una cita.",
+   "pantalla": "Este es un resumen visual para guardar: lo que la EPS debe cumplir cuando te da una cita."
+  },
+  {
+   "id": "punto1",
+   "voz": "Regla uno: para medicina general y odontología, la cita debe darse en máximo 3 días hábiles.",
+   "pantalla": "Regla uno: para medicina general y odontología, la cita debe darse en máximo 3 días hábiles."
+  },
+  {
+   "id": "punto2",
+   "voz": "Regla dos: para los especialistas, las agendas deben estar abiertas todos los días hábiles.",
+   "pantalla": "Regla dos: para los especialistas, las agendas deben estar abiertas todos los días hábiles."
+  },
+  {
+   "id": "punto3",
+   "voz": "Regla tres: si la cita requiere autorización previa, la EPS tiene máximo 5 días hábiles para responder.",
+   "pantalla": "Regla tres: si la cita requiere autorización previa, la EPS tiene máximo 5 días hábiles para responder."
+  },
+  {
+   "id": "punto4",
+   "voz": "Regla cuatro: debe haber canales no presenciales para pedir la cita. Todo esto lo fija la Resolución 1552 de 2013.",
+   "pantalla": "Regla cuatro: debe haber canales no presenciales para pedir la cita. Todo esto lo fija la Resolución 1552 de 2013."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: tres días hábiles, agendas abiertas, cinco días para autorizar y canales sin ir en persona.",
+   "pantalla": "En resumen: tres días hábiles, agendas abiertas, cinco días para autorizar y canales sin ir en persona."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Resolución 1552 de 2013, artículos 1 y 2. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Resolución 1552 de 2013, artículos 1 y 2. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Sabes qué debe cumplirte tu EPS al darte una cita? Quédate y guárdate estas cuatro reglas.\n\nEste es un resumen visual para guardar: lo que la EPS debe cumplir cuando te da una cita.\n\nRegla uno: para medicina general y odontología, la cita debe darse en máximo 3 días hábiles.\n\nRegla dos: para los especialistas, las agendas deben estar abiertas todos los días hábiles.\n\nRegla tres: si la cita requiere autorización previa, la EPS tiene máximo 5 días hábiles para responder.\n\nRegla cuatro: debe haber canales no presenciales para pedir la cita. Todo esto lo fija la Resolución 1552 de 2013.\n\nEn resumen: tres días hábiles, agendas abiertas, cinco días para autorizar y canales sin ir en persona.\n\nLas fuentes: Resolución 1552 de 2013, artículos 1 y 2. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 167
+}

@@ -1,0 +1,52 @@
+{
+ "n": 26,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Ya reclamaste a la EPS y no te respondieron? Quédate, porque te explico cómo poner la queja ante la Supersalud.",
+   "pantalla": "¿Ya reclamaste a la EPS y no te respondieron? Quédate, porque te explico cómo poner la queja ante la Supersalud."
+  },
+  {
+   "id": "situacion",
+   "voz": "Teresa ya reclamó a la EPS, pasó el plazo y nadie le respondió.",
+   "pantalla": "Teresa ya reclamó a la EPS, pasó el plazo y nadie le respondió."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: el reclamo a la EPS. La queja ante la Supersalud va después, cuando no te respondieron a tiempo o no te resolvieron.",
+   "pantalla": "Primero: el reclamo a la EPS. La queja ante la Supersalud va después, cuando no te respondieron a tiempo o no te resolvieron."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: usa el formulario PQRD de la Supersalud, la línea gratuita cero uno, ocho mil, quinientos trece, setecientos, o hazlo en persona.",
+   "pantalla": "Segundo: usa el formulario PQRD de la Supersalud, la línea gratuita 01 8000 513 700, o hazlo en persona."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: ten a mano el número de radicado de tu reclamo.",
+   "pantalla": "Tercero: ten a mano el número de radicado de tu reclamo."
+  },
+  {
+   "id": "punto4",
+   "voz": "Y si es urgente, recuerda que también puedes presentar una tutela.",
+   "pantalla": "Y si es urgente, recuerda que también puedes presentar una tutela."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: reclamo primero, queja a la Supersalud con el radicado, y tutela si es urgente.",
+   "pantalla": "En resumen: reclamo primero, queja a la Supersalud con el radicado, y tutela si es urgente."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Supersalud, página Contáctenos. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Supersalud, página Contáctenos. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Ya reclamaste a la EPS y no te respondieron? Quédate, porque te explico cómo poner la queja ante la Supersalud.\n\nTeresa ya reclamó a la EPS, pasó el plazo y nadie le respondió.\n\nPrimero: el reclamo a la EPS. La queja ante la Supersalud va después, cuando no te respondieron a tiempo o no te resolvieron.\n\nSegundo: usa el formulario PQRD de la Supersalud, la línea gratuita cero uno, ocho mil, quinientos trece, setecientos, o hazlo en persona.\n\nTercero: ten a mano el número de radicado de tu reclamo.\n\nY si es urgente, recuerda que también puedes presentar una tutela.\n\nEn resumen: reclamo primero, queja a la Supersalud con el radicado, y tutela si es urgente.\n\nLas fuentes: Supersalud, página Contáctenos. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 160
+}

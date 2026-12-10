@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tramitia · Reel 1 · «No hay agenda» (prueba)</title>
+<style>
+@font-face{font-family:'Inter';src:url('../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--azul:#0a75b6;--azul2:#0f86c8;--azul-c:#5cc2ec;--verde:#0a7d69;--verde-c:#4fcbb4;--tinta:#1e293b;--suave:#4b5b6b;--borde:#cfe6f5;--alerta:#b42318;--pie:#0e1f2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0e1f2e;overflow:hidden;font-family:'Inter',system-ui,sans-serif}
+#marco{position:fixed;inset:0;display:grid;place-items:center}
+#lienzo{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;color:var(--tinta);background:linear-gradient(180deg,#eef7fe 0%,#f6fbff 55%,#fff 100%)}
+.grad{background:linear-gradient(120deg,#0f86c8 0%,#0e8a74 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* fondo vivo */
+.mancha{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.m1{width:760px;height:760px;background:#5cc2ec;left:-260px;top:-200px;animation:flota 9s ease-in-out infinite}
+.m2{width:700px;height:700px;background:#4fcbb4;right:-260px;bottom:-220px;animation:flota 11s ease-in-out infinite reverse}
+.puntos{position:absolute;inset:0;background-image:radial-gradient(#cfe6f5 3px,transparent 3px);background-size:54px 54px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,transparent 80%)}
+@keyframes flota{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.12)}}
+
+/* cabecera fija */
+#logo{position:absolute;left:84px;top:268px;height:62px}
+#serie{position:absolute;right:124px;top:268px;background:#fff;border:3px solid var(--borde);border-radius:999px;padding:9px 26px;font-weight:800;font-size:30px;letter-spacing:.06em;color:#08669f;box-shadow:0 8px 24px -10px rgb(35 120 180/.35)}
+
+/* escenas */
+.sc{position:absolute;left:520px;margin-left:-480px;width:960px;top:340px;height:978px;scale:.9;transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;animation:sin .5s ease calc(var(--a)*1s) forwards,sout .5s ease calc(var(--b)*1s) forwards;pointer-events:none}
+@keyframes sin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes sout{from{opacity:1}to{opacity:0}}
+.sc>*{width:100%}
+
+/* entradas */
+.p{animation:pop .65s cubic-bezier(.2,1.5,.4,1) calc(var(--t)*1s) backwards}
+.u{animation:up .6s cubic-bezier(.2,.9,.3,1) calc(var(--t)*1s) backwards}
+.f{animation:fade .5s ease calc(var(--t)*1s) backwards}
+.w{animation:wipe .7s cubic-bezier(.2,.9,.3,1) calc(var(--t)*1s) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tiembla{animation:tiembla .6s ease calc(var(--t)*1s) 1}
+@keyframes tiembla{0%,100%{transform:none}20%{transform:translateX(-14px) rotate(-2deg)}40%{transform:translateX(14px) rotate(2deg)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+.latido{animation:latido 1.4s ease-in-out calc(var(--t)*1s) infinite}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.sello{animation:sello .5s cubic-bezier(.2,1.6,.4,1) calc(var(--t)*1s) backwards}
+@keyframes sello{from{opacity:0;transform:scale(3) rotate(-18deg)}to{opacity:1;transform:rotate(-8deg)}}
+.vuela{animation:vuela 2.2s ease-in-out calc(var(--t)*1s) infinite}
+@keyframes vuela{0%{transform:translateX(-150px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(150px);opacity:0}}
+.parpadeo{transform-origin:center;transform-box:fill-box;animation:parpadeo 4s linear infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.oculta-en{animation:oculta .01s linear calc(var(--on)*1s) forwards}
+.muestra-en{opacity:0;animation:muestra .01s linear calc(var(--on)*1s) forwards}
+@keyframes oculta{to{opacity:0}}
+@keyframes muestra{to{opacity:1}}
+.trazo{stroke-dasharray:90;stroke-dashoffset:90;animation:trazo .5s ease calc(var(--t)*1s) forwards}
+@keyframes trazo{to{stroke-dashoffset:0}}
+
+/* ── más movimiento ── */
+.sc{z-index:2}
+#logo,#serie{z-index:5}
+#subs{z-index:6}
+.puntos{animation:deriva 14s linear infinite}
+@keyframes deriva{to{background-position:54px 54px}}
+.part{position:absolute;border-radius:50%;z-index:1;opacity:0;animation:sube var(--d) linear var(--l) infinite;pointer-events:none}
+@keyframes sube{0%{transform:translate(0,0);opacity:0}12%{opacity:.75}88%{opacity:.75}100%{transform:translate(var(--dx),-2300px);opacity:0}}
+.swoosh{position:absolute;left:-300px;right:-300px;top:-60px;bottom:-60px;z-index:4;background:linear-gradient(120deg,#0a75b6,#0a7d69);transform:translateX(-130%) skewX(-14deg);animation:swoosh .75s cubic-bezier(.65,0,.35,1) calc(var(--t)*1s) both;pointer-events:none}
+@keyframes swoosh{from{transform:translateX(-130%) skewX(-14deg)}to{transform:translateX(130%) skewX(-14deg)}}
+.slam{animation:slam .6s cubic-bezier(.2,1.3,.4,1) calc(var(--t)*1s) backwards}
+@keyframes slam{from{opacity:0;transform:scale(2.8) rotate(-7deg)}55%{opacity:1;transform:scale(.93) rotate(1.5deg)}to{transform:none}}
+.onda{position:absolute;left:480px;top:330px;width:240px;height:240px;margin:-120px;border-radius:50%;border:12px solid #5cc2ec;opacity:0;animation:onda 1s ease-out calc(var(--t)*1s) both;pointer-events:none}
+@keyframes onda{from{transform:scale(.2);opacity:.95}to{transform:scale(6.5);opacity:0}}
+.qm{position:absolute;font-weight:900;color:var(--alerta);font-size:84px;animation:fade .4s ease calc(var(--t)*1s) backwards,qm 2.4s ease-in-out calc(var(--t)*1s) infinite}
+@keyframes qm{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-26px) rotate(10deg)}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.cuenta{counter-reset:n var(--n)}
+.cuenta::after{content:counter(n)}
+.c3{animation:c3 1.3s cubic-bezier(.2,.8,.2,1) calc(var(--t)*1s) both}
+.c5{animation:c5 1.4s cubic-bezier(.2,.8,.2,1) calc(var(--t)*1s) both}
+@keyframes c3{0%{--n:0;opacity:0;transform:scale(.3)}25%{opacity:1}70%{transform:scale(1.22)}100%{--n:3;opacity:1;transform:scale(1)}}
+@keyframes c5{0%{--n:0;opacity:0;transform:scale(.3)}25%{opacity:1}70%{transform:scale(1.22)}100%{--n:5;opacity:1;transform:scale(1)}}
+.habla{opacity:0;transform-box:fill-box;transform-origin:center;animation:habla .26s ease-in-out calc(var(--t)*1s) var(--iter) alternate}
+@keyframes habla{from{opacity:1;transform:scaleY(.2)}to{opacity:1;transform:scaleY(1)}}
+.vibra{transform-box:fill-box;transform-origin:center;animation:vibra .09s linear calc(var(--t)*1s) var(--iter) alternate}
+@keyframes vibra{from{transform:rotate(-7deg) translateX(-3px)}to{transform:rotate(7deg) translateX(3px)}}
+.arco{opacity:0;animation:arco 1s ease-out calc(var(--t)*1s) 3}
+@keyframes arco{from{opacity:1;transform:translateX(8px)}to{opacity:0;transform:translateX(-14px)}}
+.tipeo{display:flex;gap:10px;background:#fff;border:3px solid #dbe5ee;border-radius:30px;border-bottom-left-radius:10px;padding:26px 34px;width:auto;position:absolute;left:0;top:34px}
+.tipeo i{width:16px;height:16px;border-radius:50%;background:#7a8b9b;animation:punto .6s ease-in-out infinite alternate}
+.tipeo i:nth-child(2){animation-delay:.2s}.tipeo i:nth-child(3){animation-delay:.4s}
+@keyframes punto{from{transform:translateY(0);opacity:.4}to{transform:translateY(-12px);opacity:1}}
+.cal{position:relative;clip-path:inset(-40px 0)}
+.cal::after{content:"";position:absolute;top:0;bottom:0;width:150px;left:-220px;background:linear-gradient(90deg,transparent,rgb(255 255 255/.9),transparent);transform:skewX(-20deg);animation:brillo 1s ease calc(var(--t)*1s) both}
+@keyframes brillo{to{left:1200px}}
+.sem{position:relative;margin-top:70px}
+.ficha{position:absolute;left:70px;top:-40px;width:40px;height:40px;border-radius:50%;background:linear-gradient(120deg,#0a75b6,#0a7d69);border:6px solid #fff;box-shadow:0 8px 18px -6px rgb(10 117 182/.7);z-index:3;opacity:0;animation:salto 3.6s linear calc(var(--t)*1s) both}
+@keyframes salto{0%{opacity:0;transform:translate(0,-50px)}11%{opacity:1;transform:translate(0,0)}25%{opacity:1;transform:translate(0,0)}30.6%{transform:translate(98px,-38px)}36.1%{transform:translate(195px,0)}41.7%{transform:translate(195px,0)}47.2%{transform:translate(293px,-38px)}52.8%{transform:translate(390px,0)}69.4%{transform:translate(390px,0)}76.4%{transform:translate(488px,-38px)}83.3%{opacity:1;transform:translate(585px,0)}100%{opacity:1;transform:translate(585px,0)}}
+.recibe{animation:recibe 2.2s ease-in-out calc(var(--t)*1s) infinite}
+@keyframes recibe{0%,82%,100%{transform:scale(1)}91%{transform:scale(1.22)}}
+.izq{animation:izq .7s cubic-bezier(.2,1.25,.4,1) calc(var(--t)*1s) backwards}
+.der{animation:der .7s cubic-bezier(.2,1.25,.4,1) calc(var(--t)*1s) backwards}
+@keyframes izq{from{opacity:0;transform:translateX(-420px)}to{opacity:1;transform:none}}
+@keyframes der{from{opacity:0;transform:translateX(420px)}to{opacity:1;transform:none}}
+.salta{animation:salta .8s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes salta{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+.conf{position:absolute;width:var(--w);height:calc(var(--w)*.55);background:var(--c);border-radius:3px;left:480px;top:150px;opacity:0;animation:conf 1.6s cubic-bezier(.15,.7,.3,1) calc(var(--t)*1s) both;pointer-events:none}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+.boton{position:relative;overflow:hidden}
+.boton::after{content:"";position:absolute;top:0;bottom:0;width:110px;left:-160px;background:linear-gradient(90deg,transparent,rgb(255 255 255/.55),transparent);transform:skewX(-20deg);animation:brillo2 1.8s ease-in-out calc(var(--t)*1s + .8s) infinite}
+@keyframes brillo2{0%{left:-160px}60%,100%{left:110%}}
+.pw{display:inline-block;animation:pop .5s cubic-bezier(.2,1.6,.4,1) calc(var(--t)*1s) backwards}
+.pw.grad{display:inline-block}
+.rebota{animation:rebota 1.1s ease-in-out calc(var(--t)*1s) infinite}
+@keyframes rebota{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.12)}}
+
+/* tipografía y piezas */
+.etiqueta{align-self:center;width:auto;background:#e9f7f3;border:3px solid #c4e8de;color:var(--verde);border-radius:999px;padding:10px 30px;font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.etiqueta.roja{background:#fdf1f1;border-color:#f3cfcc;color:var(--alerta)}
+.h{text-align:center;font-weight:900;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.h1{font-size:92px}.h2{font-size:74px}.h3{font-size:58px;letter-spacing:-.02em;line-height:1.1}
+.gigante{font-size:250px;font-weight:900;letter-spacing:-.06em;line-height:.9;text-align:center}
+.sub{text-align:center;font-size:44px;font-weight:700;line-height:1.2;color:var(--suave);text-wrap:balance}
+.tarjeta{background:#fff;border:3px solid var(--borde);border-radius:40px;box-shadow:0 30px 60px -28px rgb(35 120 180/.45);padding:34px 40px}
+.norma{align-self:center;width:auto;display:inline-flex;gap:12px;align-items:center;background:#edf6fd;border:3px solid var(--borde);color:#08669f;border-radius:999px;padding:12px 30px;font-size:30px;font-weight:700}
+.circulo{width:360px;height:360px;border-radius:50%;background:#fff;border:3px solid var(--borde);display:grid;place-items:center;box-shadow:0 40px 80px -30px rgb(35 120 180/.45);align-self:center;width:360px}
+.circulo svg{width:230px;height:230px}
+
+/* burbujas de llamada */
+.burbuja{max-width:640px;width:auto;padding:26px 34px;border-radius:36px;font-size:44px;font-weight:700;line-height:1.2}
+.b-marta{align-self:flex-end;background:linear-gradient(120deg,#0a75b6,#0a7d69);color:#fff;border-bottom-right-radius:10px}
+.b-eps{align-self:flex-start;background:#fff;border:3px solid #dbe5ee;color:var(--tinta);border-bottom-left-radius:10px;box-shadow:0 14px 30px -18px rgb(30 41 59/.4)}
+.quien{font-size:26px;font-weight:800;letter-spacing:.05em;color:var(--suave);margin:0 0 8px 10px;text-transform:uppercase;width:auto}
+.escena-llamada{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center;width:100%}
+.stickers{position:relative}
+
+/* calendario */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%}
+.cal .dia{background:#fff;border:3px solid var(--borde);border-radius:22px;height:96px;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--suave);position:relative}
+.cal .cab{background:none;border:none;height:44px;font-size:28px;color:var(--azul);letter-spacing:.06em}
+.cal .dia.ok{background:#e9f7f3;border-color:#c4e8de}
+.cal .dia svg{width:48px;height:48px}
+.sem{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%}
+.sem .d{background:#fff;border:3px solid var(--borde);border-radius:30px;padding:26px 8px 22px;text-align:center}
+.sem .d b{display:block;font-size:40px;font-weight:900;color:var(--azul)}
+.sem .d span{display:block;margin-top:8px;font-size:25px;font-weight:700;color:var(--suave);line-height:1.15}
+.sem .d.ini{background:#edf6fd;border-color:var(--azul)}
+.sem .d.fin{background:linear-gradient(120deg,#0a75b6,#0a7d69);border-color:transparent}
+.sem .d.fin b,.sem .d.fin span{color:#fff}
+.sem .d.apag{opacity:.4}
+
+/* flujo autorización */
+.flujo{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;width:100%}
+.nodo{background:#fff;border:3px solid var(--borde);border-radius:36px;padding:26px 10px 22px;text-align:center;box-shadow:0 24px 50px -28px rgb(35 120 180/.5)}
+.nodo svg{width:150px;height:150px}
+.nodo b{display:block;font-size:34px;font-weight:900;margin-top:8px}
+.nodo span{font-size:25px;font-weight:700;color:var(--suave)}
+.hilo{position:relative;height:100px}
+.hilo::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#4fcbb4 0 20px,transparent 20px 34px)}
+.hilo svg{position:absolute;left:50px;top:12px;width:76px;height:76px}
+
+/* lista de pasos */
+.fila{display:flex;align-items:center;gap:26px;background:#fff;border:3px solid var(--borde);border-radius:34px;padding:22px 30px;box-shadow:0 20px 44px -26px rgb(35 120 180/.5)}
+.fila .n{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;color:#fff;background:linear-gradient(120deg,#0a75b6,#0a7d69)}
+.fila p{font-size:41px;font-weight:700;line-height:1.15}
+.fila small{display:block;font-size:27px;font-weight:600;color:var(--suave);margin-top:4px}
+.fila .ck{flex:none;margin-left:auto;width:60px;height:60px;border-radius:50%;background:#cdeee4;display:grid;place-items:center}
+.fila .ck svg{width:34px;height:34px}
+
+/* cierre */
+.boton{align-self:center;width:auto;background:linear-gradient(120deg,#0a75b6,#0a7d69);color:#fff;font-size:56px;font-weight:900;border-radius:999px;padding:30px 70px;box-shadow:0 18px 40px -12px rgb(10 117 182/.55)}
+.fuentes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.aviso{font-size:26px;font-weight:500;color:var(--suave);text-align:center;line-height:1.35}
+
+/* subtítulos */
+#subs{position:absolute;left:80px;right:120px;top:1250px;height:190px;display:grid;place-items:center;pointer-events:none}
+.cap{position:absolute;max-width:100%;text-align:center;background:rgb(14 31 46/.92);color:#fff;font-size:54px;font-weight:800;line-height:1.16;padding:18px 34px;border-radius:32px;opacity:0;text-wrap:balance;animation:capin .22s ease calc(var(--a)*1s) forwards,capout .12s ease calc(var(--b)*1s) forwards;box-shadow:0 20px 40px -20px rgb(14 31 46/.7)}
+.cap em{font-style:normal;color:var(--verde-c)}
+@keyframes capin{from{opacity:0;transform:translateY(20px) scale(.88)}60%{transform:translateY(-3px) scale(1.04)}to{opacity:1;transform:none}}
+@keyframes capout{to{opacity:0}}
+body.sin-subs #subs{display:none}
+
+/* controles (solo vista previa) */
+#zs{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+body.safe #zs{display:block}
+#zs i{position:absolute;background:repeating-linear-gradient(45deg,rgb(180 35 24/.28) 0 14px,rgb(180 35 24/.12) 14px 28px);border:0 solid rgb(180 35 24/.85);font:800 26px Inter,sans-serif;color:#7a1a12;display:grid;place-items:center}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;padding:14px 20px;background:rgb(14 31 46/.92);color:#fff;font:600 16px Inter,system-ui,sans-serif;z-index:9}
+#ui button{background:#0a75b6;color:#fff;border:0;border-radius:999px;padding:10px 22px;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+#ui input[type=range]{flex:1}
+body.render #ui{display:none}
+</style>
+</head>
+<body>
+<div id="marco"><div id="lienzo">
+  <div class="mancha m1"></div><div class="mancha m2"></div><div class="puntos"></div>
+  <img id="logo" src="../../public/marca/tramitia-horizontal.png" alt="Tramitia">
+  <div id="serie">SABÍAS QUE</div>
+
+  <!-- ESCENA 0 · GANCHO · 0–9 s -->
+  <section class="sc" style="--a:0;--b:9;justify-content:flex-start;padding-top:20px;gap:10px">
+    <div class="h" style="font-size:78px;--t:.05"><span class="u" style="display:block;--t:.05">¿TU EPS TE DIJO</span></div>
+    <div class="h tiembla" style="--t:1.05;font-size:178px;line-height:.95;white-space:nowrap"><span class="slam grad" style="display:block;--t:.45">«NO HAY</span><span class="slam grad" style="display:block;--t:.8">AGENDA»</span></div>
+    <div class="onda" style="--t:.95"></div><div class="onda" style="--t:1.2;border-color:#4fcbb4"></div>
+    <div style="position:relative;align-self:center;width:380px;height:380px;margin-top:10px">
+      <div class="qm" style="--t:2.8;left:-70px;top:40px">?</div><div class="qm" style="--t:3.2;right:-60px;top:150px;font-size:64px">?</div><div class="qm" style="--t:3.6;left:10px;bottom:-30px;font-size:56px">?</div>
+      <div class="circulo p latido" style="--t:1.5;width:380px;height:380px"><div class="bob"><svg viewBox="0 0 200 200" style="width:250px;height:250px" id="ico-cal0"></svg></div></div>
+      <div class="sello" style="--t:2.4;position:absolute;right:-30px;top:-10px;background:#fdf1f1;border:8px solid var(--alerta);color:var(--alerta);font-size:56px;font-weight:900;padding:8px 26px;border-radius:18px;transform:rotate(-8deg)">¿SIN CITA?</div>
+    </div>
+    <div class="etiqueta u" style="--t:5.2;font-size:40px;padding:14px 42px;margin-top:6px">Esto dice la norma ↓</div>
+  </section>
+
+  <!-- ESCENA 1 · SITUACIÓN REAL · 9–21 s -->
+  <section class="sc" style="--a:9;--b:21">
+    <div class="etiqueta u" style="--t:9.3">Situación real</div>
+    <div class="escena-llamada">
+      <div class="p" style="--t:9.5"><div class="bob" id="marta1"></div></div>
+      <div style="display:grid;gap:26px;position:relative">
+        <div class="u" style="--t:13.4"><div class="quien" style="text-align:right">Marta, 67 años</div><div class="burbuja b-marta" style="margin-left:auto">Buenas, necesito una cita con un especialista.</div></div>
+        <div style="position:relative"><div class="tipeo" style="animation:fade .3s ease 15.3s backwards,oculta .01s linear 16.2s forwards"><i></i><i></i><i></i></div><div class="u" style="--t:16.2"><div class="quien">Línea de la EPS</div><div class="burbuja b-eps">No hay agenda. Llame el próximo mes.</div></div></div>
+      </div>
+    </div>
+    <div class="stickers" style="height:150px;display:grid;place-items:center">
+      <div class="sello" style="--t:18.8;background:#fdf1f1;border:8px solid var(--alerta);color:var(--alerta);font-size:70px;font-weight:900;padding:10px 40px;border-radius:22px;width:auto">COLGÓ SIN CITA</div>
+    </div>
+    <div class="f" style="--t:19.6;text-align:center;font-size:30px;font-weight:600;color:var(--suave)">Personaje ilustrativo · situación frecuente</div>
+  </section>
+
+  <!-- ESCENA 2 · AGENDAS ABIERTAS · 21–34 s -->
+  <section class="sc" style="--a:21;--b:34;gap:22px">
+    <div class="etiqueta u" style="--t:21.2">Lo que dice la norma · 1</div>
+    <div class="h h2" data-pw style="--t:21.5">Agendas abiertas<br><span class="grad">TODOS los días hábiles</span></div>
+    <div class="cal" id="cal" style="--t:25.9"></div>
+    <div class="tarjeta p" style="--t:27.5;display:grid;gap:12px">
+      <div style="font-size:34px;font-weight:800;color:var(--alerta);letter-spacing:.04em">LA EPS NO PUEDE NEGARSE A:</div>
+      <div class="izq" style="--t:28.4;font-size:44px;font-weight:800;line-height:1.2">✓ Recibir tu solicitud</div><div class="der" style="--t:30.2;font-size:44px;font-weight:800;line-height:1.2">✓ Fijarte la fecha de la cita</div>
+    </div>
+    <div class="norma f" style="--t:32">§ Resolución 1552 de 2013 · art. 1</div>
+  </section>
+
+  <!-- ESCENA 3 · 3 DÍAS HÁBILES · 34–46 s -->
+  <section class="sc" style="--a:34;--b:46;gap:22px">
+    <div class="etiqueta u" style="--t:34.2">Lo que dice la norma · 2</div>
+    <div class="gigante grad cuenta c3" style="--t:34.5"></div>
+    <div class="h h2" data-pw style="--t:35.4;margin-top:-10px">días hábiles <span class="grad">máximo</span></div>
+    <div class="sub u" style="--t:35.8;font-size:38px">Medicina general y odontología</div>
+    <div class="sem">
+      <div class="ficha" style="--t:40.2"></div>
+      <div class="d ini p" style="--t:40.6"><b>Lun</b><span>Pides la cita</span></div>
+      <div class="d p" style="--t:41.4"><b>Mar</b><span>Día 1</span></div>
+      <div class="d p" style="--t:42.0"><b>Mié</b><span>Día 2</span></div>
+      <div class="d fin p" style="--t:43.0"><b>Jue</b><span>Día 3<br>Límite</span></div>
+      <div class="d apag p" style="--t:43.8"><b>Vie</b><span>Ya pasó</span></div>
+    </div>
+    <div class="sub f" style="--t:44.6;font-size:34px">Salvo que tú pidas una fecha posterior</div>
+    <div class="norma f" style="--t:44.8">§ Resolución 1552 de 2013 · art. 1, par. 3</div>
+  </section>
+
+  <!-- ESCENA 4 · 5 DÍAS Y AUTORIZACIÓN · 46–58 s -->
+  <section class="sc" style="--a:46;--b:58;gap:22px">
+    <div class="etiqueta u" style="--t:46.2">Lo que dice la norma · 3</div>
+    <div class="gigante grad cuenta c5" style="--t:46.5;font-size:230px"></div>
+    <div class="h h2" data-pw style="--t:47.6;margin-top:-10px">días hábiles <span class="grad">para autorizar</span></div>
+    <div class="flujo u" style="--t:50.2">
+      <div class="nodo"><svg viewBox="0 0 200 200" id="ico-hosp"></svg><b>La clínica</b><span>(IPS)</span></div>
+      <div class="hilo"><svg viewBox="0 0 200 200" class="vuela" style="--t:50.6" id="ico-doc"></svg></div>
+      <div class="nodo"><svg viewBox="0 0 200 200" id="ico-esc" class="recibe" style="--t:50.6"></svg><b>La EPS</b><span>responde en 5 días</span></div>
+    </div>
+    <div class="tarjeta p" style="--t:55.4;background:#e9f7f3;border-color:#c4e8de;text-align:center">
+      <div style="font-size:50px;font-weight:900;color:var(--verde)">Lo tramita la clínica.</div>
+      <div style="font-size:50px;font-weight:900">No te toca a ti.</div>
+    </div>
+    <div class="norma f" style="--t:56.6">§ Res. 1552/2013 · Decreto-ley 019/2012, art. 120</div>
+  </section>
+
+  <!-- ESCENA 5 · QUÉ HACER · 58–73 s -->
+  <section class="sc" style="--a:58;--b:73;gap:20px">
+    <div class="etiqueta u" style="--t:58.2">¿Y qué haces?</div>
+    <div class="fila izq" style="--t:59.3"><div class="n">1</div><p>Pide la cita por teléfono o internet<small>La EPS debe tener canales sin ir en persona</small></p><div class="ck"><svg viewBox="0 0 40 40"><path class="trazo" style="--t:60.5" d="M8 21l8 8 16-18" stroke="#0a7d69" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="fila der" style="--t:62.8"><div class="n">2</div><p>Anota día, hora y con quién hablaste<small>Es tu prueba si hay que reclamar</small></p><div class="ck"><svg viewBox="0 0 40 40"><path class="trazo" style="--t:64.0" d="M8 21l8 8 16-18" stroke="#0a7d69" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="fila izq" style="--t:66.6"><div class="n">3</div><p>Si no cumplen: reclamo por escrito<small>Pide el número de radicado</small></p><div class="ck"><svg viewBox="0 0 40 40"><path class="trazo" style="--t:67.8" d="M8 21l8 8 16-18" stroke="#0a7d69" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="fila der" style="--t:70.0"><div class="n">4</div><p>¿Sin respuesta? Acude a la Supersalud<small>Con el radicado de tu reclamo</small></p><div class="ck"><svg viewBox="0 0 40 40"><path class="trazo" style="--t:71.2" d="M8 21l8 8 16-18" stroke="#0a7d69" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="norma f" style="--t:71.6">§ Res. 1552/2013, art. 2 · Supersalud</div>
+  </section>
+
+  <!-- ESCENA 6 · CIERRE · 73–83 s -->
+  <section class="sc" style="--a:73;--b:83.5;gap:18px">
+    <div class="p" style="--t:73.2;display:flex;justify-content:center;position:relative"><div class="salta" id="marta2" style="margin-bottom:-6px"></div></div>
+    <div class="h h2" data-pw style="--t:73.9">Calcula tu fecha<br>límite <span class="grad">gratis</span></div>
+    <div class="boton p latido" style="--t:74.8">tramitia.org</div>
+    <div class="h h3 u" style="--t:77;display:flex;align-items:center;justify-content:center;gap:18px"><svg class="rebota" style="--t:77.4;flex:none" viewBox="0 0 40 40" width="62" height="62"><path d="M10 4h20a3 3 0 0 1 3 3v29l-13-8-13 8V7a3 3 0 0 1 3-3z" fill="#0a75b6"/><path d="M14 16h12M14 22h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Guárdalo para cuando<br>te digan «no hay agenda»</span></div>
+    <div class="sub u" style="--t:79;font-size:38px">Y compártelo con quien cuide de sus papás</div>
+    <div class="fuentes f" style="--t:80"><span class="norma">✓ Resolución 1552 de 2013</span><span class="norma">✓ Decreto-ley 019 de 2012</span></div>
+    <div class="aviso f" style="--t:81">Información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.<br>Tramitia no es una entidad del Estado ni una EPS.</div>
+  </section>
+
+  <div id="fx"></div>
+  <div class="swoosh" style="--t:8.625"></div><div class="swoosh" style="--t:20.625"></div><div class="swoosh" style="--t:33.625"></div><div class="swoosh" style="--t:45.625"></div><div class="swoosh" style="--t:57.625"></div><div class="swoosh" style="--t:72.625"></div>
+  <div id="subs"></div>
+  <div id="zs"><i style="left:0;right:0;top:0;height:250px;border-bottom-width:4px">ARRIBA · 250 px (barra de Instagram)</i><i style="left:0;right:0;bottom:0;height:480px;border-top-width:4px">ABAJO · 480 px (usuario, descripción, audio)</i><i style="left:0;top:250px;bottom:480px;width:80px;border-right-width:4px"></i><i style="right:0;top:250px;bottom:480px;width:120px;border-left-width:4px">Botones</i></div>
+</div></div>
+
+<div id="ui"><button id="bPlay">⏸ Pausa</button><button id="bIni">⏮ Inicio</button><input id="rango" type="range" min="0" max="83.5" step="0.01" value="0"><span id="tiempo">0:00</span><button id="bSubs">Subtítulos: sí</button></div>
+
+<script type="module">
+import { ICONOS } from '../scripts/iconos.mjs';
+
+/* ── Guion: texto de la voz por tramo [inicio, fin]. Los subtítulos se reparten por frases. ── */
+const GUION = [
+  [0.4, 8.45, '¿Llamaste a tu EPS por una cita y te dijeron: «**no hay agenda**, llame el mes que viene»? Quédate, porque la norma dice otra cosa.'],
+  [9.2, 20.85, 'A Marta, de 67 años, le pasó esto. Pidió cita con un especialista, le respondieron «**no hay agenda**» y colgó sin cita… sin saber que la ley le daba otra respuesta.'],
+  [21.0, 33.75, 'Primero: las EPS deben tener **agendas abiertas todos los días hábiles** del año. Y no pueden negarse a recibir tu solicitud ni a fijarte la fecha. Lo dice la Resolución 1552 de 2013.'],
+  [34.1, 44.94, 'Segundo: para medicina general u odontología, la cita debe darse en **máximo tres días hábiles**. Si la pides un lunes, vence el jueves, salvo que tú prefieras otra fecha.'],
+  [46.1, 56.78, 'Tercero: si la cita necesita autorización, la EPS tiene **máximo cinco días hábiles** para responder. Y ese trámite lo hace la clínica con la EPS: **no te toca a ti**.'],
+  [58.1, 70.3, '¿Qué haces? **Pide la cita por teléfono o internet.** Anota el día, la hora y con quién hablaste. Si no cumplen, haz un reclamo por escrito. ¿Y si no responden? Acude a la Supersalud.'],
+  [73.1, 80.57, 'Calcula tu fecha límite **gratis** en tramitia punto org. Guarda este video y compártelo con quien cuide de sus papás.']
+];
+const TOTAL = 83.5;
+
+/* ── Pictogramas ── */
+const poner = (id, k) => { const e = document.getElementById(id); if (e) e.innerHTML = ICONOS[k].replace(/^<svg[^>]*>|<\/svg>$/g, ''); };
+poner('ico-cal0', 'calendario'); poner('ico-hosp', 'hospital'); poner('ico-doc', 'documento'); poner('ico-esc', 'escudo');
+
+/* ── Marta (ilustrativa) ── */
+const marta = ({ telefono = false, cambia = null, feliz = false, ancho = 330, habla = null, suena = null } = {}) => `
+<svg viewBox="0 0 300 380" width="${ancho}" height="${ancho * 380 / 300}" style="display:block">
+  <path d="M26 380C26 300 78 268 150 268s124 32 124 112z" fill="#0a75b6"/>
+  <path d="M118 270l32 62 32-62z" fill="#4fcbb4"/>
+  <rect x="130" y="228" width="40" height="50" rx="14" fill="#e7b894"/>
+  <circle cx="150" cy="44" r="30" fill="#dfe5ec"/>
+  <ellipse cx="150" cy="170" rx="70" ry="80" fill="#f3c9a8"/>
+  <circle cx="80" cy="176" r="13" fill="#f3c9a8"/><circle cx="220" cy="176" r="13" fill="#f3c9a8"/>
+  <path d="M78 166C66 84 118 52 150 52s86 32 72 114c-8-44-34-62-72-62s-64 18-72 62z" fill="#dfe5ec"/>
+  <g fill="none" stroke="#1e293b" stroke-width="6"><circle cx="122" cy="172" r="24"/><circle cx="178" cy="172" r="24"/><path d="M146 170h8"/></g>
+  <g fill="#1e293b"><circle class="parpadeo" cx="122" cy="173" r="6"/><circle class="parpadeo" cx="178" cy="173" r="6"/></g>
+  <g stroke="#7a8b9b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M100 138q22-12 42-2"/><path d="M158 136q20-10 42 2" class="${cambia ? 'oculta-en' : ''}" style="--on:${cambia ?? 0}"/></g>
+  <circle cx="106" cy="212" r="10" fill="#f2a9a0" opacity=".55"/><circle cx="194" cy="212" r="10" fill="#f2a9a0" opacity=".55"/>
+  ${feliz
+    ? `<path d="M124 208q26 40 52 0z" fill="#fff" stroke="#9b4a3a" stroke-width="5" stroke-linejoin="round"/>`
+    : `<path class="${cambia ? 'oculta-en' : ''}" style="--on:${cambia ?? 0}" d="M130 216q20 6 40 0" fill="none" stroke="#9b4a3a" stroke-width="6" stroke-linecap="round"/>
+       ${cambia ? `<path class="muestra-en" style="--on:${cambia}" d="M128 226q22-20 44 0" fill="none" stroke="#9b4a3a" stroke-width="6" stroke-linecap="round"/><path class="muestra-en" style="--on:${cambia}" d="M206 122q6 18 0 24q-6-6 0-24z" fill="#5cc2ec"/>` : ''}`}
+  ${habla ? `<ellipse class="habla" style="--t:${habla[0]};--iter:${habla[1]}" cx="150" cy="219" rx="15" ry="10" fill="#8a3a2c"/>` : ''}
+  ${telefono ? `<g class="vibra" style="--t:${suena ?? 0};--iter:${suena === null ? 0 : 22}"><g><rect x="28" y="158" width="44" height="92" rx="12" fill="#1e293b" transform="rotate(-8 50 204)"/><rect x="36" y="170" width="28" height="60" rx="6" fill="#5cc2ec" transform="rotate(-8 50 204)"/></g></g><ellipse cx="72" cy="244" rx="22" ry="17" fill="#f3c9a8"/>${suena !== null ? `<g fill="none" stroke="#0a75b6" stroke-width="7" stroke-linecap="round"><path class="arco" style="--t:${suena}" d="M22 140q-16 18 0 38"/><path class="arco" style="--t:${suena + 0.25}" d="M8 126q-28 32 0 66"/></g>` : ''}` : ''}
+</svg>`;
+document.getElementById('marta1').innerHTML = marta({ telefono: true, cambia: 16.7, ancho: 330, suena: 9.6, habla: [13.5, 9] });
+document.getElementById('marta2').innerHTML = marta({ feliz: true, ancho: 190 });
+
+/* ── Calendario de la escena 2 ── */
+(() => {
+  const cal = document.getElementById('cal');
+  let h = ['L', 'M', 'X', 'J', 'V'].map((d) => `<div class="dia cab">${d}</div>`).join('');
+  const check = '<svg viewBox="0 0 40 40"><path d="M8 21l8 8 16-18" stroke="#0a7d69" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  for (let i = 0; i < 15; i++) h += `<div class="dia ok p" style="--t:${23.2 + i * 0.16}">${check}</div>`;
+  cal.innerHTML = h;
+})();
+
+/* ── Subtítulos: frases de ≤ 7 palabras, tiempo proporcional al largo ── */
+(() => {
+  const cont = document.getElementById('subs');
+  let html = '';
+  for (const [ini, fin, texto] of GUION) {
+    const palabras = texto.replace('tramitia punto org', 'tramitia.org').split(/\s+/);
+    const frases = []; let actual = [];
+    for (const p of palabras) {
+      actual.push(p);
+      const cierra = /[.:?!…»]\*{0,2}$/.test(p) || /,\*{0,2}$/.test(p);
+      if ((cierra && actual.length >= 3) || actual.length >= 7) { frases.push(actual.join(' ')); actual = []; }
+    }
+    if (actual.length) { if (actual.length < 3 && frases.length) frases[frases.length - 1] += ' ' + actual.join(' '); else frases.push(actual.join(' ')); }
+    const pesos = frases.map((f) => f.replace(/\*/g, '').length + 8), suma = pesos.reduce((a, b) => a + b, 0);
+    let t = ini;
+    frases.forEach((f, i) => {
+      const dur = (fin - ini) * pesos[i] / suma;
+      const limpio = f.replace(/\*\*(.+?)\*\*/g, '<em>$1</em>').replace(/\*\*/g, '');
+      html += `<div class="cap" style="--a:${t.toFixed(2)};--b:${(t + dur - 0.05).toFixed(2)}">${limpio}</div>`;
+      t += dur;
+    });
+  }
+  cont.innerHTML = html;
+})();
+
+/* ── Azar con semilla: el video es idéntico en cada reproducción y en cada trabajador de render ── */
+const azar = (() => { let a = 20261209; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+(() => {
+  const colores = ['#5cc2ec', '#4fcbb4', '#ffffff', '#0f86c8'];
+  let h = '';
+  for (let i = 0; i < 22; i++) {
+    const w = 10 + Math.round(azar() * 22), x = Math.round(azar() * 1040), l = -(azar() * 14).toFixed(2), d = (9 + azar() * 8).toFixed(2);
+    h += `<i class="part" style="left:${x}px;top:${1960 + Math.round(azar() * 200)}px;width:${w}px;height:${w}px;background:${colores[i % 4]};--d:${d}s;--l:${l}s;--dx:${Math.round((azar() - .5) * 220)}px"></i>`;
+  }
+  document.getElementById('fx').innerHTML = h;
+  // confeti del cierre: dos ráfagas desde Marta
+  const col = ['#0a75b6', '#4fcbb4', '#5cc2ec', '#f5b83d', '#0a7d69', '#ef6f6c'];
+  let c = '';
+  for (const t0 of [73.7, 75.1]) for (let i = 0; i < 28; i++) {
+    const ang = azar() * Math.PI * 2, dist = 260 + azar() * 380, w = 16 + Math.round(azar() * 14);
+    c += `<i class="conf" style="--t:${t0};--w:${w}px;--c:${col[Math.floor(azar() * col.length)]};--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist * .8 + 120)}px;--rot:${Math.round((azar() - .5) * 1100)}deg"></i>`;
+  }
+  const dest = document.getElementById('marta2').parentElement;
+  dest.insertAdjacentHTML('beforeend', c);
+})();
+/* Titulares palabra por palabra */
+document.querySelectorAll('[data-pw]').forEach((el) => {
+  let k = 0; const base = parseFloat(el.style.getPropertyValue('--t'));
+  const recorre = (nodo, grad) => {
+    for (const n of [...nodo.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        for (const parte of n.textContent.split(/(\s+)/)) {
+          if (!parte) continue;
+          if (/^\s+$/.test(parte)) { frag.append(' '); continue; }
+          const sp = document.createElement('span'); sp.className = 'pw' + (grad ? ' grad' : ''); sp.style.setProperty('--t', (base + (k++) * 0.11).toFixed(2)); sp.textContent = parte; frag.append(sp);
+        }
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+        const g = n.classList.contains('grad'); recorre(n, g);
+        if (g) { n.replaceWith(...n.childNodes); }
+      }
+    }
+  };
+  recorre(el, false);
+});
+
+/* ── Reloj: todo se anima con la línea de tiempo del documento (reproducible fotograma a fotograma) ── */
+const marco = document.getElementById('marco'), lienzo = document.getElementById('lienzo');
+const params = new URLSearchParams(location.search);
+const modoRender = params.has('render');
+if (modoRender) document.body.classList.add('render');
+if (new URLSearchParams(location.search).has('safe')) document.body.classList.add('safe');
+function escalar() {
+  if (modoRender) { lienzo.style.transform = 'none'; return; }
+  const alto = innerHeight - 64, s = Math.min(innerWidth / 1080, alto / 1920);
+  lienzo.style.transform = `translate(${(innerWidth - 1080 * s) / 2}px,0) scale(${s})`;
+}
+addEventListener('resize', escalar); escalar();
+
+let t = 0, corriendo = !modoRender, ultimo = performance.now();
+const rango = document.getElementById('rango'), tiempo = document.getElementById('tiempo');
+const anims = () => document.getAnimations();
+function ir(seg) {
+  t = Math.max(0, Math.min(TOTAL, seg));
+  for (const a of anims()) { a.pause(); a.currentTime = t * 1000; }
+  rango.value = t;
+  tiempo.textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')} / 1:23`;
+}
+window.ir = ir; window.TOTAL = TOTAL;
+function bucle(ahora) {
+  if (corriendo) { t += (ahora - ultimo) / 1000; if (t >= TOTAL) t = 0; ir(t); }
+  ultimo = ahora; requestAnimationFrame(bucle);
+}
+document.fonts.ready.then(() => { ir(0); window.LISTO = true; if (!modoRender) requestAnimationFrame(bucle); });
+document.getElementById('bPlay').onclick = (e) => { corriendo = !corriendo; e.target.textContent = corriendo ? '⏸ Pausa' : '▶ Reproducir'; };
+document.getElementById('bIni').onclick = () => ir(0);
+rango.oninput = () => ir(Number(rango.value));
+document.getElementById('bSubs').onclick = (e) => { document.body.classList.toggle('sin-subs'); e.target.textContent = 'Subtítulos: ' + (document.body.classList.contains('sin-subs') ? 'no' : 'sí'); };
+if (params.has('t')) ir(Number(params.get('t')));
+</script>
+</body>
+</html>

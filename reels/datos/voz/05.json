@@ -1,0 +1,47 @@
+{
+ "n": 5,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Quieres reclamar por la demora de una cita y no sabes por dónde empezar? Quédate, porque son solo tres pasos.",
+   "pantalla": "¿Quieres reclamar por la demora de una cita y no sabes por dónde empezar? Quédate, porque son solo tres pasos."
+  },
+  {
+   "id": "situacion",
+   "voz": "Camila quiere reclamar por la demora de la cita de su papá y no sabe por dónde empezar.",
+   "pantalla": "Camila quiere reclamar por la demora de la cita de su papá y no sabe por dónde empezar."
+  },
+  {
+   "id": "punto1",
+   "voz": "Paso uno: presenta el reclamo en la oficina de atención al usuario, en la página web de la EPS, o por su línea de atención.",
+   "pantalla": "Paso uno: presenta el reclamo en la oficina de atención al usuario, en la página web de la EPS, o por su línea de atención."
+  },
+  {
+   "id": "punto2",
+   "voz": "Paso dos: pide siempre el número de radicado. Es la prueba de que presentaste tu reclamo.",
+   "pantalla": "Paso dos: pide siempre el número de radicado. Es la prueba de que presentaste tu reclamo."
+  },
+  {
+   "id": "punto3",
+   "voz": "Paso tres: cuenta el plazo. La EPS debe responder en 24, 48 o 72 horas corridas, según el riesgo. Lo dice la circular de la Supersalud de 2023.",
+   "pantalla": "Paso tres: cuenta el plazo. La EPS debe responder en 24, 48 o 72 horas corridas, según el riesgo. Lo dice la circular de la Supersalud de 2023."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: preséntalo, pide el radicado y cuenta el plazo de 24, 48 o 72 horas corridas. Sin abogado.",
+   "pantalla": "En resumen: preséntalo, pide el radicado y cuenta el plazo de 24, 48 o 72 horas corridas. Sin abogado."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Supersalud, Circular Externa de 2023 y Supersalud, preguntas frecuentes. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Supersalud, Circular Externa de 2023 y Supersalud, preguntas frecuentes. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Quieres reclamar por la demora de una cita y no sabes por dónde empezar? Quédate, porque son solo tres pasos.\n\nCamila quiere reclamar por la demora de la cita de su papá y no sabe por dónde empezar.\n\nPaso uno: presenta el reclamo en la oficina de atención al usuario, en la página web de la EPS, o por su línea de atención.\n\nPaso dos: pide siempre el número de radicado. Es la prueba de que presentaste tu reclamo.\n\nPaso tres: cuenta el plazo. La EPS debe responder en 24, 48 o 72 horas corridas, según el riesgo. Lo dice la circular de la Supersalud de 2023.\n\nEn resumen: preséntalo, pide el radicado y cuenta el plazo de 24, 48 o 72 horas corridas. Sin abogado.\n\nLas fuentes: Supersalud, Circular Externa de 2023 y Supersalud, preguntas frecuentes. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 176
+}

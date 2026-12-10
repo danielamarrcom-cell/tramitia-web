@@ -1,0 +1,47 @@
+{
+ "n": 15,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Por qué se tutela la salud en Colombia? Quédate, porque la respuesta no es la que muchos creen.",
+   "pantalla": "¿Por qué se tutela la salud en Colombia? Quédate, porque la respuesta no es la que muchos creen."
+  },
+  {
+   "id": "situacion",
+   "voz": "Un barrio entero comparte la misma queja: servicios que no llegan a tiempo.",
+   "pantalla": "Un barrio entero comparte la misma queja: servicios que no llegan a tiempo."
+  },
+  {
+   "id": "punto1",
+   "voz": "En 2023, según la Defensoría del Pueblo, la mayoría de las tutelas en salud fueron por prestación de servicios: el 45,58 %.",
+   "pantalla": "En 2023, según la Defensoría del Pueblo, la mayoría de las tutelas en salud fueron por prestación de servicios: el 45,58 %."
+  },
+  {
+   "id": "punto2",
+   "voz": "Siguieron los tratamientos integrales, con el 14,01 %, y los medicamentos, con el 12,23 %.",
+   "pantalla": "Siguieron los tratamientos integrales, con el 14,01 %, y los medicamentos, con el 12,23 %."
+  },
+  {
+   "id": "punto3",
+   "voz": "Y en el informe de 2026, el diagnóstico más frecuente en las tutelas es la hipertensión.",
+   "pantalla": "Y en el informe de 2026, el diagnóstico más frecuente en las tutelas es la hipertensión."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: servicios 45,58 %, tratamientos integrales 14,01 % y medicamentos 12,23 %. Datos de la Defensoría del Pueblo.",
+   "pantalla": "En resumen: servicios 45,58 %, tratamientos integrales 14,01 % y medicamentos 12,23 %. Datos de la Defensoría del Pueblo."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Defensoría del Pueblo, comunicado 600 y Defensoría del Pueblo, 23 de abril de 2026. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Defensoría del Pueblo, comunicado 600 y Defensoría del Pueblo, 23 de abril de 2026. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Por qué se tutela la salud en Colombia? Quédate, porque la respuesta no es la que muchos creen.\n\nUn barrio entero comparte la misma queja: servicios que no llegan a tiempo.\n\nEn 2023, según la Defensoría del Pueblo, la mayoría de las tutelas en salud fueron por prestación de servicios: el 45,58 %.\n\nSiguieron los tratamientos integrales, con el 14,01 %, y los medicamentos, con el 12,23 %.\n\nY en el informe de 2026, el diagnóstico más frecuente en las tutelas es la hipertensión.\n\nEn resumen: servicios 45,58 %, tratamientos integrales 14,01 % y medicamentos 12,23 %. Datos de la Defensoría del Pueblo.\n\nLas fuentes: Defensoría del Pueblo, comunicado 600 y Defensoría del Pueblo, 23 de abril de 2026. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 163
+}

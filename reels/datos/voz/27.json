@@ -1,0 +1,52 @@
+{
+ "n": 27,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Vives lejos de tus papás y quieres ayudarlos con la EPS? Quédate, porque esto lo puedes hacer por ellos.",
+   "pantalla": "¿Vives lejos de tus papás y quieres ayudarlos con la EPS? Quédate, porque esto lo puedes hacer por ellos."
+  },
+  {
+   "id": "situacion",
+   "voz": "Mateo vive en otra ciudad y quiere ayudar a sus papás sin perderse entre papeles.",
+   "pantalla": "Mateo vive en otra ciudad y quiere ayudar a sus papás sin perderse entre papeles."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: puedes pedir citas y reclamar medicamentos por ellos. Los canales no presenciales lo permiten, según la Resolución 1552 de 2013.",
+   "pantalla": "Primero: puedes pedir citas y reclamar medicamentos por ellos. Los canales no presenciales lo permiten, según la Resolución 1552 de 2013."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: puedes hacer reclamos a su nombre.",
+   "pantalla": "Segundo: puedes hacer reclamos a su nombre."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: si ellos no pueden defenderse, puedes presentar una tutela como agente oficioso. Lo dice el Decreto 2591 de 1991, artículo 10.",
+   "pantalla": "Tercero: si ellos no pueden defenderse, puedes presentar una tutela como agente oficioso. Lo dice el Decreto 2591 de 1991, artículo 10."
+  },
+  {
+   "id": "punto4",
+   "voz": "Y lo que más ayuda: tener órdenes, fórmulas, radicados y fechas en un solo lugar.",
+   "pantalla": "Y lo que más ayuda: tener órdenes, fórmulas, radicados y fechas en un solo lugar."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: citas, medicamentos, reclamos y, si hace falta, tutela por ellos, con todo organizado en un solo lugar.",
+   "pantalla": "En resumen: citas, medicamentos, reclamos y, si hace falta, tutela por ellos, con todo organizado en un solo lugar."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Resolución 1552 de 2013, artículo 2 y Decreto 2591 de 1991, artículo 10. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Resolución 1552 de 2013, artículo 2 y Decreto 2591 de 1991, artículo 10. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Vives lejos de tus papás y quieres ayudarlos con la EPS? Quédate, porque esto lo puedes hacer por ellos.\n\nMateo vive en otra ciudad y quiere ayudar a sus papás sin perderse entre papeles.\n\nPrimero: puedes pedir citas y reclamar medicamentos por ellos. Los canales no presenciales lo permiten, según la Resolución 1552 de 2013.\n\nSegundo: puedes hacer reclamos a su nombre.\n\nTercero: si ellos no pueden defenderse, puedes presentar una tutela como agente oficioso. Lo dice el Decreto 2591 de 1991, artículo 10.\n\nY lo que más ayuda: tener órdenes, fórmulas, radicados y fechas en un solo lugar.\n\nEn resumen: citas, medicamentos, reclamos y, si hace falta, tutela por ellos, con todo organizado en un solo lugar.\n\nLas fuentes: Resolución 1552 de 2013, artículo 2 y Decreto 2591 de 1991, artículo 10. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 177
+}

@@ -1,0 +1,52 @@
+{
+ "n": 21,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Reclamo, queja o tutela? Quédate, porque te explico cuál usar primero y cuándo.",
+   "pantalla": "¿Reclamo, queja o tutela? Quédate, porque te explico cuál usar primero y cuándo."
+  },
+  {
+   "id": "situacion",
+   "voz": "Tres caminos, un mismo problema: la EPS no te responde. Aprende cuál va primero.",
+   "pantalla": "Tres caminos, un mismo problema: la EPS no te responde. Aprende cuál va primero."
+  },
+  {
+   "id": "punto1",
+   "voz": "El reclamo va ante la EPS, y es el primer paso.",
+   "pantalla": "El reclamo va ante la EPS, y es el primer paso."
+  },
+  {
+   "id": "punto2",
+   "voz": "La queja va ante la Supersalud, cuando la EPS no responde o no resuelve tu reclamo.",
+   "pantalla": "La queja va ante la Supersalud, cuando la EPS no responde o no resuelve tu reclamo."
+  },
+  {
+   "id": "punto3",
+   "voz": "La tutela va ante un juez, cuando es urgente o cuando nada más funcionó.",
+   "pantalla": "La tutela va ante un juez, cuando es urgente o cuando nada más funcionó."
+  },
+  {
+   "id": "punto4",
+   "voz": "Y lo mejor: ninguno de los tres necesita abogado.",
+   "pantalla": "Y lo mejor: ninguno de los tres necesita abogado."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: primero reclamo a la EPS, luego queja a la Supersalud, y tutela si es urgente o nada funcionó.",
+   "pantalla": "En resumen: primero reclamo a la EPS, luego queja a la Supersalud, y tutela si es urgente o nada funcionó."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Supersalud, preguntas frecuentes y Decreto 2591 de 1991. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Supersalud, preguntas frecuentes y Decreto 2591 de 1991. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Reclamo, queja o tutela? Quédate, porque te explico cuál usar primero y cuándo.\n\nTres caminos, un mismo problema: la EPS no te responde. Aprende cuál va primero.\n\nEl reclamo va ante la EPS, y es el primer paso.\n\nLa queja va ante la Supersalud, cuando la EPS no responde o no resuelve tu reclamo.\n\nLa tutela va ante un juez, cuando es urgente o cuando nada más funcionó.\n\nY lo mejor: ninguno de los tres necesita abogado.\n\nEn resumen: primero reclamo a la EPS, luego queja a la Supersalud, y tutela si es urgente o nada funcionó.\n\nLas fuentes: Supersalud, preguntas frecuentes y Decreto 2591 de 1991. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 151
+}

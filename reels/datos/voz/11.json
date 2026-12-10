@@ -1,0 +1,52 @@
+{
+ "n": 11,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Tienes un familiar hospitalizado y te piden ir a tramitar la autorización a otra oficina? Quédate, porque no te toca.",
+   "pantalla": "¿Tienes un familiar hospitalizado y te piden ir a tramitar la autorización a otra oficina? Quédate, porque no te toca."
+  },
+  {
+   "id": "situacion",
+   "voz": "Laura pasa la noche en la clínica con su familiar, y le piden ir a tramitar la autorización a otra oficina.",
+   "pantalla": "Laura pasa la noche en la clínica con su familiar, y le piden ir a tramitar la autorización a otra oficina."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: la autorización la tramita la clínica con la EPS. Lo dice el Decreto-ley 019 de 2012, artículo 120.",
+   "pantalla": "Primero: la autorización la tramita la clínica con la EPS. Lo dice el Decreto-ley 019 de 2012, artículo 120."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: sí puedes hacer reclamos a la EPS por tu familiar.",
+   "pantalla": "Segundo: sí puedes hacer reclamos a la EPS por tu familiar."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: si él no puede defenderse por sí mismo, puedes presentar una tutela como agente oficioso. Lo dice el Decreto 2591 de 1991, artículo 10.",
+   "pantalla": "Tercero: si él no puede defenderse por sí mismo, puedes presentar una tutela como agente oficioso. Lo dice el Decreto 2591 de 1991, artículo 10."
+  },
+  {
+   "id": "punto4",
+   "voz": "Cuarto: guarda todo por escrito. Cada papel y cada radicado cuenta.",
+   "pantalla": "Cuarto: guarda todo por escrito. Cada papel y cada radicado cuenta."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: la clínica tramita la autorización; tú puedes reclamar por tu familiar y, si hace falta, poner una tutela por él.",
+   "pantalla": "En resumen: la clínica tramita la autorización; tú puedes reclamar por tu familiar y, si hace falta, poner una tutela por él."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto-ley 019 de 2012, artículo 120 y Decreto 2591 de 1991, artículo 10. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto-ley 019 de 2012, artículo 120 y Decreto 2591 de 1991, artículo 10. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Tienes un familiar hospitalizado y te piden ir a tramitar la autorización a otra oficina? Quédate, porque no te toca.\n\nLaura pasa la noche en la clínica con su familiar, y le piden ir a tramitar la autorización a otra oficina.\n\nPrimero: la autorización la tramita la clínica con la EPS. Lo dice el Decreto-ley 019 de 2012, artículo 120.\n\nSegundo: sí puedes hacer reclamos a la EPS por tu familiar.\n\nTercero: si él no puede defenderse por sí mismo, puedes presentar una tutela como agente oficioso. Lo dice el Decreto 2591 de 1991, artículo 10.\n\nCuarto: guarda todo por escrito. Cada papel y cada radicado cuenta.\n\nEn resumen: la clínica tramita la autorización; tú puedes reclamar por tu familiar y, si hace falta, poner una tutela por él.\n\nLas fuentes: Decreto-ley 019 de 2012, artículo 120 y Decreto 2591 de 1991, artículo 10. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 183
+}

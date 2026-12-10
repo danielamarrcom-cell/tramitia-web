@@ -1,0 +1,52 @@
+{
+ "n": 20,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Tienes un papá o una mamá mayor de 60 años? Quédate, porque la ley les da una protección especial.",
+   "pantalla": "¿Tienes un papá o una mamá mayor de 60 años? Quédate, porque la ley les da una protección especial."
+  },
+  {
+   "id": "situacion",
+   "voz": "Una familia revisa qué protección tiene un adulto mayor ante las trabas administrativas.",
+   "pantalla": "Una familia revisa qué protección tiene un adulto mayor ante las trabas administrativas."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: adulto mayor es la persona de 60 años o más.",
+   "pantalla": "Primero: adulto mayor es la persona de 60 años o más."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: la ley de salud lo considera sujeto de especial protección. Lo dice la Ley 1751 de 2015, en su artículo 11.",
+   "pantalla": "Segundo: la ley de salud lo considera sujeto de especial protección. Lo dice la Ley 1751 de 2015, en su artículo 11."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: su atención no se puede limitar por restricciones administrativas o económicas.",
+   "pantalla": "Tercero: su atención no se puede limitar por restricciones administrativas o económicas."
+  },
+  {
+   "id": "punto4",
+   "voz": "Y la familia puede reclamar y presentar tutela por él.",
+   "pantalla": "Y la familia puede reclamar y presentar tutela por él."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: a partir de los 60 años hay protección especial, y no pueden limitar la atención por trabas administrativas o económicas.",
+   "pantalla": "En resumen: a partir de los 60 años hay protección especial, y no pueden limitar la atención por trabas administrativas o económicas."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Ley 1751 de 2015, artículo 11 y Ley 1276 de 2009, artículo 7. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Ley 1751 de 2015, artículo 11 y Ley 1276 de 2009, artículo 7. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Tienes un papá o una mamá mayor de 60 años? Quédate, porque la ley les da una protección especial.\n\nUna familia revisa qué protección tiene un adulto mayor ante las trabas administrativas.\n\nPrimero: adulto mayor es la persona de 60 años o más.\n\nSegundo: la ley de salud lo considera sujeto de especial protección. Lo dice la Ley 1751 de 2015, en su artículo 11.\n\nTercero: su atención no se puede limitar por restricciones administrativas o económicas.\n\nY la familia puede reclamar y presentar tutela por él.\n\nEn resumen: a partir de los 60 años hay protección especial, y no pueden limitar la atención por trabas administrativas o económicas.\n\nLas fuentes: Ley 1751 de 2015, artículo 11 y Ley 1276 de 2009, artículo 7. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 163
+}

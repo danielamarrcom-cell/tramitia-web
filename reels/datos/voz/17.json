@@ -1,0 +1,52 @@
+{
+ "n": 17,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Recibiste el fallo de tu tutela y no te dio la razón? Quédate, porque todavía puedes impugnarlo.",
+   "pantalla": "¿Recibiste el fallo de tu tutela y no te dio la razón? Quédate, porque todavía puedes impugnarlo."
+  },
+  {
+   "id": "situacion",
+   "voz": "Héctor recibe el fallo y no le da la razón. No sabe que puede impugnarlo.",
+   "pantalla": "Héctor recibe el fallo y no le da la razón. No sabe que puede impugnarlo."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: puedes impugnar el fallo dentro de los 3 días siguientes a la notificación. Lo dice el Decreto 2591 de 1991.",
+   "pantalla": "Primero: puedes impugnar el fallo dentro de los 3 días siguientes a la notificación. Lo dice el Decreto 2591 de 1991."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: el juez envía el expediente al juez superior en 2 días.",
+   "pantalla": "Segundo: el juez envía el expediente al juez superior en 2 días."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: el juez superior decide en máximo 20 días.",
+   "pantalla": "Tercero: el juez superior decide en máximo 20 días."
+  },
+  {
+   "id": "punto4",
+   "voz": "Y ojo: si el fallo te dio la razón, la EPS debe cumplirlo sin demora, aunque lo impugne.",
+   "pantalla": "Y ojo: si el fallo te dio la razón, la EPS debe cumplirlo sin demora, aunque lo impugne."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: tienes 3 días para impugnar, el superior decide en máximo 20 días, y un fallo a tu favor se cumple sin demora.",
+   "pantalla": "En resumen: tienes 3 días para impugnar, el superior decide en máximo 20 días, y un fallo a tu favor se cumple sin demora."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto 2591 de 1991, artículos 27, 31 y 32. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto 2591 de 1991, artículos 27, 31 y 32. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Recibiste el fallo de tu tutela y no te dio la razón? Quédate, porque todavía puedes impugnarlo.\n\nHéctor recibe el fallo y no le da la razón. No sabe que puede impugnarlo.\n\nPrimero: puedes impugnar el fallo dentro de los 3 días siguientes a la notificación. Lo dice el Decreto 2591 de 1991.\n\nSegundo: el juez envía el expediente al juez superior en 2 días.\n\nTercero: el juez superior decide en máximo 20 días.\n\nY ojo: si el fallo te dio la razón, la EPS debe cumplirlo sin demora, aunque lo impugne.\n\nEn resumen: tienes 3 días para impugnar, el superior decide en máximo 20 días, y un fallo a tu favor se cumple sin demora.\n\nLas fuentes: Decreto 2591 de 1991, artículos 27, 31 y 32. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 166
+}

@@ -1,0 +1,47 @@
+{
+ "n": 2,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Te mandaron a hacer tú la autorización de la cita con el especialista? Quédate, porque ese trámite no te toca a ti.",
+   "pantalla": "¿Te mandaron a hacer tú la autorización de la cita con el especialista? Quédate, porque ese trámite no te toca a ti."
+  },
+  {
+   "id": "situacion",
+   "voz": "Don Jairo va de oficina en oficina con papeles, para que le autoricen una cita con el especialista. Nadie le dice que ese trámite no le corresponde a él.",
+   "pantalla": "Don Jairo va de oficina en oficina con papeles, para que le autoricen una cita con el especialista. Nadie le dice que ese trámite no le corresponde a él."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: si la cita necesita autorización previa, la EPS tiene máximo cinco días hábiles para responder. Lo dice la Resolución 1552 de 2013.",
+   "pantalla": "Primero: si la cita necesita autorización previa, la EPS tiene máximo cinco días hábiles para responder. Lo dice la Resolución 1552 de 2013."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: esa autorización la tramita la clínica, que es la IPS, directamente con la EPS. Tú no tienes que ir de una oficina a otra con papeles.",
+   "pantalla": "Segundo: esa autorización la tramita la clínica, que es la IPS, directamente con la EPS. Tú no tienes que ir de una oficina a otra con papeles."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: ningún trámite se te puede trasladar a ti como usuario. Así lo establece el Decreto-ley 019 de 2012, en su artículo 120.",
+   "pantalla": "Tercero: ningún trámite se te puede trasladar a ti como usuario. Así lo establece el Decreto-ley 019 de 2012, en su artículo 120."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: la EPS responde en máximo cinco días hábiles, y la autorización la tramita la clínica con la EPS. No es un trámite tuyo.",
+   "pantalla": "En resumen: la EPS responde en máximo cinco días hábiles, y la autorización la tramita la clínica con la EPS. No es un trámite tuyo."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Resolución 1552 de 2013, artículo 1, parágrafo 1 y Decreto-ley 019 de 2012, artículo 120. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Resolución 1552 de 2013, artículo 1, parágrafo 1 y Decreto-ley 019 de 2012, artículo 120. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Te mandaron a hacer tú la autorización de la cita con el especialista? Quédate, porque ese trámite no te toca a ti.\n\nDon Jairo va de oficina en oficina con papeles, para que le autoricen una cita con el especialista. Nadie le dice que ese trámite no le corresponde a él.\n\nPrimero: si la cita necesita autorización previa, la EPS tiene máximo cinco días hábiles para responder. Lo dice la Resolución 1552 de 2013.\n\nSegundo: esa autorización la tramita la clínica, que es la IPS, directamente con la EPS. Tú no tienes que ir de una oficina a otra con papeles.\n\nTercero: ningún trámite se te puede trasladar a ti como usuario. Así lo establece el Decreto-ley 019 de 2012, en su artículo 120.\n\nEn resumen: la EPS responde en máximo cinco días hábiles, y la autorización la tramita la clínica con la EPS. No es un trámite tuyo.\n\nLas fuentes: Resolución 1552 de 2013, artículo 1, parágrafo 1 y Decreto-ley 019 de 2012, artículo 120. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 205
+}

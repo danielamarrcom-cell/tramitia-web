@@ -1,0 +1,52 @@
+{
+ "n": 16,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Sientes que tu EPS te pone un trámite tras otro? Quédate, porque hay una ley contra eso: la ley antitrámites.",
+   "pantalla": "¿Sientes que tu EPS te pone un trámite tras otro? Quédate, porque hay una ley contra eso: la ley antitrámites."
+  },
+  {
+   "id": "situacion",
+   "voz": "Gloria siente que la EPS le pone un trámite tras otro, de ida y vuelta.",
+   "pantalla": "Gloria siente que la EPS le pone un trámite tras otro, de ida y vuelta."
+  },
+  {
+   "id": "punto1",
+   "voz": "El Decreto-ley 019 de 2012 busca suprimir trámites innecesarios. En salud tiene tres artículos clave.",
+   "pantalla": "El Decreto-ley 019 de 2012 busca suprimir trámites innecesarios. En salud tiene tres artículos clave."
+  },
+  {
+   "id": "punto2",
+   "voz": "Artículo 120: la autorización la tramita la clínica con la EPS. No te toca a ti.",
+   "pantalla": "Artículo 120: la autorización la tramita la clínica con la EPS. No te toca a ti."
+  },
+  {
+   "id": "punto3",
+   "voz": "Artículo 123: la cita de medicina general, que según la Resolución 1552 debe darse en 3 días hábiles.",
+   "pantalla": "Artículo 123: la cita de medicina general, que según la Resolución 1552 debe darse en 3 días hábiles."
+  },
+  {
+   "id": "punto4",
+   "voz": "Artículo 131: el medicamento pendiente debe entregarse en máximo 48 horas, y en tu casa si lo autorizas.",
+   "pantalla": "Artículo 131: el medicamento pendiente debe entregarse en máximo 48 horas, y en tu casa si lo autorizas."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: la ley antitrámites dice que la clínica tramita la autorización, y que lo pendiente de un medicamento llega en máximo 48 horas.",
+   "pantalla": "En resumen: la ley antitrámites dice que la clínica tramita la autorización, y que lo pendiente de un medicamento llega en máximo 48 horas."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto-ley 019 de 2012, artículos 120, 123 y 131. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto-ley 019 de 2012, artículos 120, 123 y 131. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Sientes que tu EPS te pone un trámite tras otro? Quédate, porque hay una ley contra eso: la ley antitrámites.\n\nGloria siente que la EPS le pone un trámite tras otro, de ida y vuelta.\n\nEl Decreto-ley 019 de 2012 busca suprimir trámites innecesarios. En salud tiene tres artículos clave.\n\nArtículo 120: la autorización la tramita la clínica con la EPS. No te toca a ti.\n\nArtículo 123: la cita de medicina general, que según la Resolución 1552 debe darse en 3 días hábiles.\n\nArtículo 131: el medicamento pendiente debe entregarse en máximo 48 horas, y en tu casa si lo autorizas.\n\nEn resumen: la ley antitrámites dice que la clínica tramita la autorización, y que lo pendiente de un medicamento llega en máximo 48 horas.\n\nLas fuentes: Decreto-ley 019 de 2012, artículos 120, 123 y 131. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 177
+}

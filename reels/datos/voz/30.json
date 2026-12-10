@@ -1,0 +1,52 @@
+{
+ "n": 30,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Y si todos los trámites de salud estuvieran en un solo lugar, paso a paso? Quédate, porque ya existe.",
+   "pantalla": "¿Y si todos los trámites de salud estuvieran en un solo lugar, paso a paso? Quédate, porque ya existe."
+  },
+  {
+   "id": "situacion",
+   "voz": "Este es el resumen del mes: lo que aprendiste, ahora en una guía paso a paso.",
+   "pantalla": "Este es el resumen del mes: lo que aprendiste, ahora en una guía paso a paso."
+  },
+  {
+   "id": "punto1",
+   "voz": "Tramitía es una guía paso a paso de trámites de salud para personas de 50 años en adelante y sus familias.",
+   "pantalla": "Tramitia es una guía paso a paso de trámites de salud para personas de 50 años en adelante y sus familias."
+  },
+  {
+   "id": "punto2",
+   "voz": "Tiene una calculadora de plazos con los festivos de Colombia.",
+   "pantalla": "Tiene una calculadora de plazos con los festivos de Colombia."
+  },
+  {
+   "id": "punto3",
+   "voz": "Y todo lo que escribes se procesa en tu navegador. Tramitía no recibe ni guarda datos de salud.",
+   "pantalla": "Y todo lo que escribes se procesa en tu navegador. Tramitia no recibe ni guarda datos de salud."
+  },
+  {
+   "id": "punto4",
+   "voz": "Cada guía incluye sus fuentes oficiales.",
+   "pantalla": "Cada guía incluye sus fuentes oficiales."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: guía paso a paso, calculadora de plazos y tus datos de salud sin salir de tu navegador.",
+   "pantalla": "En resumen: guía paso a paso, calculadora de plazos y tus datos de salud sin salir de tu navegador."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: las normas y canales verificados por Tramitía y las normas y canales verificados por Tramitía. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: las normas y canales verificados por Tramitia y las normas y canales verificados por Tramitia. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Y si todos los trámites de salud estuvieran en un solo lugar, paso a paso? Quédate, porque ya existe.\n\nEste es el resumen del mes: lo que aprendiste, ahora en una guía paso a paso.\n\nTramitía es una guía paso a paso de trámites de salud para personas de 50 años en adelante y sus familias.\n\nTiene una calculadora de plazos con los festivos de Colombia.\n\nY todo lo que escribes se procesa en tu navegador. Tramitía no recibe ni guarda datos de salud.\n\nCada guía incluye sus fuentes oficiales.\n\nEn resumen: guía paso a paso, calculadora de plazos y tus datos de salud sin salir de tu navegador.\n\nLas fuentes: las normas y canales verificados por Tramitía y las normas y canales verificados por Tramitía. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 170
+}

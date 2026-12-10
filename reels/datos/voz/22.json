@@ -1,0 +1,47 @@
+{
+ "n": 22,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Te piden la autorización de la EPS antes de atenderte en urgencias? Quédate, porque no pueden hacerlo.",
+   "pantalla": "¿Te piden la autorización de la EPS antes de atenderte en urgencias? Quédate, porque no pueden hacerlo."
+  },
+  {
+   "id": "situacion",
+   "voz": "A la puerta de urgencias, le piden a Carlos la autorización de la EPS antes de atenderlo.",
+   "pantalla": "A la puerta de urgencias, le piden a Carlos la autorización de la EPS antes de atenderlo."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: en una urgencia no te pueden exigir ninguna autorización administrativa para atenderte. Lo dice la Ley 1751 de 2015, artículo 14.",
+   "pantalla": "Primero: en una urgencia no te pueden exigir ninguna autorización administrativa para atenderte. Lo dice la Ley 1751 de 2015, artículo 14."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: si la vida o la salud de la persona están en peligro ahora mismo, ve directamente a urgencias.",
+   "pantalla": "Segundo: si la vida o la salud de la persona están en peligro ahora mismo, ve directamente a urgencias."
+  },
+  {
+   "id": "punto3",
+   "voz": "No esperes a tener el papel: primero la atención.",
+   "pantalla": "No esperes a tener el papel: primero la atención."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: en urgencias no se exige autorización administrativa. Si hay peligro ahora mismo, ve directo a urgencias.",
+   "pantalla": "En resumen: en urgencias no se exige autorización administrativa. Si hay peligro ahora mismo, ve directo a urgencias."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Ley 1751 de 2015, artículo 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Ley 1751 de 2015, artículo 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Te piden la autorización de la EPS antes de atenderte en urgencias? Quédate, porque no pueden hacerlo.\n\nA la puerta de urgencias, le piden a Carlos la autorización de la EPS antes de atenderlo.\n\nPrimero: en una urgencia no te pueden exigir ninguna autorización administrativa para atenderte. Lo dice la Ley 1751 de 2015, artículo 14.\n\nSegundo: si la vida o la salud de la persona están en peligro ahora mismo, ve directamente a urgencias.\n\nNo esperes a tener el papel: primero la atención.\n\nEn resumen: en urgencias no se exige autorización administrativa. Si hay peligro ahora mismo, ve directo a urgencias.\n\nLas fuentes: Ley 1751 de 2015, artículo 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 150
+}

@@ -1,0 +1,47 @@
+{
+ "n": 29,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Ganaste la tutela y la EPS no cumple? Quédate, porque eso tiene consecuencias.",
+   "pantalla": "¿Ganaste la tutela y la EPS no cumple? Quédate, porque eso tiene consecuencias."
+  },
+  {
+   "id": "situacion",
+   "voz": "Ya hay fallo a favor de Luz, pero pasan los días y la EPS no cumple.",
+   "pantalla": "Ya hay fallo a favor de Luz, pero pasan los días y la EPS no cumple."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: el fallo debe cumplirse en máximo 48 horas.",
+   "pantalla": "Primero: el fallo debe cumplirse en máximo 48 horas."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: incumplirlo es desacato, con arresto de hasta 6 meses y multa de hasta 20 salarios mínimos. Lo dice el Decreto 2591 de 1991.",
+   "pantalla": "Segundo: incumplirlo es desacato, con arresto de hasta 6 meses y multa de hasta 20 salarios mínimos. Lo dice el Decreto 2591 de 1991."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: para que el juez actúe, infórmale por escrito que el fallo no se ha cumplido, con el número del proceso.",
+   "pantalla": "Tercero: para que el juez actúe, infórmale por escrito que el fallo no se ha cumplido, con el número del proceso."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: 48 horas para cumplir; si no, desacato; y tú informas al juez por escrito con el número del proceso.",
+   "pantalla": "En resumen: 48 horas para cumplir; si no, desacato; y tú informas al juez por escrito con el número del proceso."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto 2591 de 1991, artículos 27 y 52. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto 2591 de 1991, artículos 27 y 52. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Ganaste la tutela y la EPS no cumple? Quédate, porque eso tiene consecuencias.\n\nYa hay fallo a favor de Luz, pero pasan los días y la EPS no cumple.\n\nPrimero: el fallo debe cumplirse en máximo 48 horas.\n\nSegundo: incumplirlo es desacato, con arresto de hasta 6 meses y multa de hasta 20 salarios mínimos. Lo dice el Decreto 2591 de 1991.\n\nTercero: para que el juez actúe, infórmale por escrito que el fallo no se ha cumplido, con el número del proceso.\n\nEn resumen: 48 horas para cumplir; si no, desacato; y tú informas al juez por escrito con el número del proceso.\n\nLas fuentes: Decreto 2591 de 1991, artículos 27 y 52. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 153
+}

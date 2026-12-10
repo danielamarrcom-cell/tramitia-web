@@ -1,0 +1,47 @@
+{
+ "n": 12,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Pasaron las horas y tu reclamo sigue sin respuesta? Quédate, porque esto es lo que sigue.",
+   "pantalla": "¿Pasaron las horas y tu reclamo sigue sin respuesta? Quédate, porque esto es lo que sigue."
+  },
+  {
+   "id": "situacion",
+   "voz": "Pasaron las horas y el reclamo de Andrés sigue sin respuesta, incluso en un día festivo.",
+   "pantalla": "Pasaron las horas y el reclamo de Andrés sigue sin respuesta, incluso en un día festivo."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: verifica el plazo. La EPS tiene 24, 48 o 72 horas corridas para responder, según el riesgo.",
+   "pantalla": "Primero: verifica el plazo. La EPS tiene 24, 48 o 72 horas corridas para responder, según el riesgo."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: con el número de radicado, informa a la Supersalud que la EPS no respondió.",
+   "pantalla": "Segundo: con el número de radicado, informa a la Supersalud que la EPS no respondió."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: si el caso es urgente, o si nada ha funcionado, puedes presentar una tutela, sin abogado.",
+   "pantalla": "Tercero: si el caso es urgente, o si nada ha funcionado, puedes presentar una tutela, sin abogado."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: revisa el plazo, informa a la Supersalud con el radicado, y si es urgente, tutela sin abogado.",
+   "pantalla": "En resumen: revisa el plazo, informa a la Supersalud con el radicado, y si es urgente, tutela sin abogado."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Supersalud, preguntas frecuentes y Supersalud, página Contáctenos. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Supersalud, preguntas frecuentes y Supersalud, página Contáctenos. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Pasaron las horas y tu reclamo sigue sin respuesta? Quédate, porque esto es lo que sigue.\n\nPasaron las horas y el reclamo de Andrés sigue sin respuesta, incluso en un día festivo.\n\nPrimero: verifica el plazo. La EPS tiene 24, 48 o 72 horas corridas para responder, según el riesgo.\n\nSegundo: con el número de radicado, informa a la Supersalud que la EPS no respondió.\n\nTercero: si el caso es urgente, o si nada ha funcionado, puedes presentar una tutela, sin abogado.\n\nEn resumen: revisa el plazo, informa a la Supersalud con el radicado, y si es urgente, tutela sin abogado.\n\nLas fuentes: Supersalud, preguntas frecuentes y Supersalud, página Contáctenos. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 154
+}

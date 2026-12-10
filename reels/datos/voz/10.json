@@ -1,0 +1,47 @@
+{
+ "n": 10,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿En qué departamento se ponen más tutelas de salud? Quédate, porque uno de cada cinco está en Antioquia.",
+   "pantalla": "¿En qué departamento se ponen más tutelas de salud? Quédate, porque uno de cada cinco está en Antioquia."
+  },
+  {
+   "id": "situacion",
+   "voz": "Un mapa de Colombia muestra los departamentos que más acuden al juez por su salud.",
+   "pantalla": "Un mapa de Colombia muestra los departamentos que más acuden al juez por su salud."
+  },
+  {
+   "id": "punto1",
+   "voz": "En 2023, según la Defensoría del Pueblo, Antioquia concentró el 18,79 % de las tutelas en salud, y el Valle del Cauca, el 10,83 %.",
+   "pantalla": "En 2023, según la Defensoría del Pueblo, Antioquia concentró el 18,79 % de las tutelas en salud, y el Valle del Cauca, el 10,83 %."
+  },
+  {
+   "id": "punto2",
+   "voz": "Le siguieron Bogotá con el 9,61 %, Norte de Santander con el 7,35 % y Santander con el 5,75 %.",
+   "pantalla": "Le siguieron Bogotá con el 9,61 %, Norte de Santander con el 7,35 % y Santander con el 5,75 %."
+  },
+  {
+   "id": "punto3",
+   "voz": "Ojo: Vichada, La Guajira y Chocó tienen tasas más bajas, pero con más barreras para llegar al juez.",
+   "pantalla": "Ojo: Vichada, La Guajira y Chocó tienen tasas más bajas, pero con más barreras para llegar al juez."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: pocas tutelas no significa mejor salud. Puede significar más barreras para reclamar.",
+   "pantalla": "En resumen: pocas tutelas no significa mejor salud. Puede significar más barreras para reclamar."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Defensoría del Pueblo, comunicado 600 y Defensoría del Pueblo, 23 de abril de 2026. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Defensoría del Pueblo, comunicado 600 y Defensoría del Pueblo, 23 de abril de 2026. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿En qué departamento se ponen más tutelas de salud? Quédate, porque uno de cada cinco está en Antioquia.\n\nUn mapa de Colombia muestra los departamentos que más acuden al juez por su salud.\n\nEn 2023, según la Defensoría del Pueblo, Antioquia concentró el 18,79 % de las tutelas en salud, y el Valle del Cauca, el 10,83 %.\n\nLe siguieron Bogotá con el 9,61 %, Norte de Santander con el 7,35 % y Santander con el 5,75 %.\n\nOjo: Vichada, La Guajira y Chocó tienen tasas más bajas, pero con más barreras para llegar al juez.\n\nEn resumen: pocas tutelas no significa mejor salud. Puede significar más barreras para reclamar.\n\nLas fuentes: Defensoría del Pueblo, comunicado 600 y Defensoría del Pueblo, 23 de abril de 2026. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 166
+}

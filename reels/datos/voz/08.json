@@ -1,0 +1,47 @@
+{
+ "n": 8,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Cuentan los festivos para el plazo de tu cita o tu reclamo? Quédate, porque depende de cómo esté medido.",
+   "pantalla": "¿Cuentan los festivos para el plazo de tu cita o tu reclamo? Quédate, porque depende de cómo esté medido."
+  },
+  {
+   "id": "situacion",
+   "voz": "Es diciembre, y Pedro no sabe si el 24 y el 25 cuentan para el plazo de su cita.",
+   "pantalla": "Es diciembre, y Pedro no sabe si el 24 y el 25 cuentan para el plazo de su cita."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: los plazos en días hábiles no cuentan sábados, domingos ni festivos. Así funciona, por ejemplo, la cita de medicina general.",
+   "pantalla": "Primero: los plazos en días hábiles no cuentan sábados, domingos ni festivos. Así funciona, por ejemplo, la cita de medicina general."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: en diciembre de 2026, los festivos son el martes 8 y el viernes 25, además del 1 de enero. El 24 y el 31 cuentan como hábiles si caen entre semana.",
+   "pantalla": "Segundo: en diciembre de 2026, los festivos son el martes 8 y el viernes 25, además del 1 de enero. El 24 y el 31 cuentan como hábiles si caen entre semana."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: los plazos en horas, como la respuesta a un reclamo de 24, 48 o 72 horas, son horas corridas. Siguen contando en festivos y fines de semana.",
+   "pantalla": "Tercero: los plazos en horas, como la respuesta a un reclamo de 24, 48 o 72 horas, son horas corridas. Siguen contando en festivos y fines de semana."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: los días hábiles no cuentan fines de semana ni festivos; las horas del reclamo sí corren todos los días.",
+   "pantalla": "En resumen: los días hábiles no cuentan fines de semana ni festivos; las horas del reclamo sí corren todos los días."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Resolución 1552 de 2013, Supersalud, Circular Externa de 2023 y Calendario de festivos de Colombia. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Resolución 1552 de 2013, Supersalud, Circular Externa de 2023 y Calendario de festivos de Colombia. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Tienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+   "pantalla": "Tienes la guía completa y gratis en tramitia.org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite."
+  }
+ ],
+ "texto": "¿Cuentan los festivos para el plazo de tu cita o tu reclamo? Quédate, porque depende de cómo esté medido.\n\nEs diciembre, y Pedro no sabe si el 24 y el 25 cuentan para el plazo de su cita.\n\nPrimero: los plazos en días hábiles no cuentan sábados, domingos ni festivos. Así funciona, por ejemplo, la cita de medicina general.\n\nSegundo: en diciembre de 2026, los festivos son el martes 8 y el viernes 25, además del 1 de enero. El 24 y el 31 cuentan como hábiles si caen entre semana.\n\nTercero: los plazos en horas, como la respuesta a un reclamo de 24, 48 o 72 horas, son horas corridas. Siguen contando en festivos y fines de semana.\n\nEn resumen: los días hábiles no cuentan fines de semana ni festivos; las horas del reclamo sí corren todos los días.\n\nLas fuentes: Resolución 1552 de 2013, Supersalud, Circular Externa de 2023 y Calendario de festivos de Colombia. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nTienes la guía completa y gratis en tramitía punto org. Compártelo con tu familia, guárdalo para tu próximo trámite y mándaselo a quien lo necesite.",
+ "palabras": 196
+}

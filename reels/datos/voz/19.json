@@ -1,0 +1,57 @@
+{
+ "n": 19,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Conoces tus derechos en salud? Quédate, porque estos cinco los debes saber antes de tu primer trámite del año.",
+   "pantalla": "¿Conoces tus derechos en salud? Quédate, porque estos cinco los debes saber antes de tu primer trámite del año."
+  },
+  {
+   "id": "situacion",
+   "voz": "Año nuevo: una lista corta para guardar antes del primer trámite del año.",
+   "pantalla": "Año nuevo: una lista corta para guardar antes del primer trámite del año."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: la salud es un derecho fundamental. Lo dice la Ley 1751 de 2015.",
+   "pantalla": "Primero: la salud es un derecho fundamental. Lo dice la Ley 1751 de 2015."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: tu cita de medicina general debe darse en máximo 3 días hábiles, y un medicamento pendiente, en máximo 48 horas.",
+   "pantalla": "Segundo: tu cita de medicina general debe darse en máximo 3 días hábiles, y un medicamento pendiente, en máximo 48 horas."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: las autorizaciones las tramita la clínica, no te las pueden pasar a ti.",
+   "pantalla": "Tercero: las autorizaciones las tramita la clínica, no te las pueden pasar a ti."
+  },
+  {
+   "id": "punto4",
+   "voz": "Cuarto: en urgencias no te pueden pedir autorización.",
+   "pantalla": "Cuarto: en urgencias no te pueden pedir autorización."
+  },
+  {
+   "id": "punto5",
+   "voz": "Y quinto: si no cumplen, tienes el reclamo, la Supersalud y la tutela, sin abogado.",
+   "pantalla": "Y quinto: si no cumplen, tienes el reclamo, la Supersalud y la tutela, sin abogado."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: cita en 3 días, medicamento en 48 horas, autorizaciones de la clínica, urgencias sin autorización y la tutela sin abogado.",
+   "pantalla": "En resumen: cita en 3 días, medicamento en 48 horas, autorizaciones de la clínica, urgencias sin autorización y la tutela sin abogado."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Resolución 1552 de 2013, Decreto-ley 019 de 2012 y Ley 1751 de 2015, artículos 2 y 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Resolución 1552 de 2013, Decreto-ley 019 de 2012 y Ley 1751 de 2015, artículos 2 y 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Conoces tus derechos en salud? Quédate, porque estos cinco los debes saber antes de tu primer trámite del año.\n\nAño nuevo: una lista corta para guardar antes del primer trámite del año.\n\nPrimero: la salud es un derecho fundamental. Lo dice la Ley 1751 de 2015.\n\nSegundo: tu cita de medicina general debe darse en máximo 3 días hábiles, y un medicamento pendiente, en máximo 48 horas.\n\nTercero: las autorizaciones las tramita la clínica, no te las pueden pasar a ti.\n\nCuarto: en urgencias no te pueden pedir autorización.\n\nY quinto: si no cumplen, tienes el reclamo, la Supersalud y la tutela, sin abogado.\n\nEn resumen: cita en 3 días, medicamento en 48 horas, autorizaciones de la clínica, urgencias sin autorización y la tutela sin abogado.\n\nLas fuentes: Resolución 1552 de 2013, Decreto-ley 019 de 2012 y Ley 1751 de 2015, artículos 2 y 14. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 185
+}

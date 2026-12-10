@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "marca": "Tramitia",
+    "sitio": "tramitia.org",
+    "inicio": "2026-12-14",
+    "tono": "tú (cercano, frases cortas). El sitio usa «usted»: decisión pendiente de la marca.",
+    "avisoLegal": "Información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica. Tramitia no es una entidad del Estado ni una EPS. En una urgencia, ve directo a urgencias: allí no pueden pedirte autorización."
+  },
+  "reels": [
+    {
+      "n": 1, "fecha": "2026-12-14", "serie": "SABÍAS QUE",
+      "hook": "¿Tu EPS te dijo «no hay agenda»? Esto dice la norma",
+      "titulo": "«NO HAY\nAGENDA»", "sub": "¿Pueden decirte eso?", "icono": "calendario",
+      "situacion": "Marta, 67 años, llama a su EPS por una cita con el especialista y le responden: «no hay agenda, llame el próximo mes».",
+      "resumen": "«No hay agenda» no es una respuesta válida. Las EPS deben tener agendas abiertas todos los días hábiles del año y no pueden negarse a recibir tu solicitud ni a fijarte la fecha.",
+      "puntos": ["Agendas abiertas todos los días hábiles del año", "No pueden negarse a recibir tu solicitud ni a fijar la fecha", "Medicina general y odontología: máximo 3 días hábiles", "Si la cita necesita autorización: máximo 5 días hábiles"],
+      "fuentes": ["Resolución 1552 de 2013, art. 1", "Decreto-ley 019 de 2012, art. 120"],
+      "guia": "cita-con-especialista-la-eps-no-tiene-agenda", "keyword": "cita con especialista EPS no hay agenda",
+      "tags": ["CitaMedica", "EPSColombia", "NoHayAgenda"], "prueba": true
+    },
+    {
+      "n": 2, "fecha": "2026-12-15", "serie": "SITUACIÓN REAL",
+      "hook": "¿Te mandaron a hacer tú la autorización de la cita con el especialista?",
+      "titulo": "LA AUTORIZACIÓN\nNO ES TUYA", "sub": "5 días hábiles para responder", "icono": "documento",
+      "situacion": "Don Jairo va de oficina en oficina con papeles para que le «autoricen» una cita con el especialista.",
+      "resumen": "Si la cita necesita autorización previa, la EPS debe responder en máximo 5 días hábiles. Y la autorización la tramita la clínica directamente con la EPS: ningún trámite se te puede trasladar.",
+      "puntos": ["Autorización previa: máximo 5 días hábiles", "La tramita la clínica (IPS) con la EPS", "Ningún trámite se puede trasladar al usuario"],
+      "fuentes": ["Resolución 1552 de 2013, art. 1, par. 1", "Decreto-ley 019 de 2012, art. 120"],
+      "guia": "autorizacion-de-cita-con-especialista-plazo", "keyword": "autorización cita especialista EPS plazo",
+      "tags": ["AutorizacionEPS", "CitaConEspecialista", "Decreto019"]
+    },
+    {
+      "n": 3, "fecha": "2026-12-16", "serie": "DATO OFICIAL",
+      "hook": "¿Cuántas tutelas de salud se pusieron en Colombia en 2025?",
+      "titulo": "312.500\nTUTELAS", "sub": "Cifra aproximada · solo salud · 2025", "icono": "grafico",
+      "situacion": "Una familia revisa los datos de la Defensoría del Pueblo para entender cuántas personas tuvieron que ir al juez.",
+      "resumen": "Según la Defensoría del Pueblo, las tutelas en salud pasaron de 197.765 en 2023 a más de 265.000 en 2024 y cerca de 312.500 en 2025. Hoy son el 34 % de todas las tutelas y los jueces conceden cerca del 74,3 %.",
+      "puntos": ["2023: 197.765 tutelas en salud", "2024: más de 265.000", "2025: cerca de 312.500 (aumento cercano al 18 %)", "Son el 34 % de todas las tutelas; se concede cerca del 74,3 %"],
+      "fuentes": ["Defensoría del Pueblo, 23 de abril de 2026 (informe de tutelas en salud 2024)", "Defensoría del Pueblo, comunicado 600 de 2024"],
+      "guia": "tutelas-en-salud-en-colombia-cifras-2024-2025", "keyword": "tutelas en salud en Colombia cifras",
+      "tags": ["TutelasEnSalud", "DefensoriaDelPueblo", "DatosOficiales"]
+    },
+    {
+      "n": 4, "fecha": "2026-12-17", "serie": "MITO O VERDAD",
+      "hook": "¿Si no sabes escribir, no puedes poner una tutela? MITO",
+      "titulo": "TUTELA\nVERBAL", "sub": "Sin abogado y sin escribir", "icono": "megafono",
+      "situacion": "Doña Elvia, 72 años, no sabe escribir y cree que no puede reclamar su medicamento por tutela.",
+      "resumen": "La tutela se presenta por escrito, pero si es urgente o la persona no sabe escribir, también puede hacerse de forma verbal. No necesita abogado ni formalidades (Decreto 2591 de 1991, art. 14).",
+      "puntos": ["Sin abogado y sin formalidades", "Verbal si es urgente o no sabes escribir", "Cuenta qué pasó, qué derecho se vulneró, quién y tus datos"],
+      "fuentes": ["Decreto 2591 de 1991, art. 14"],
+      "guia": "tutela-verbal-si-no-sabe-escribir", "keyword": "tutela verbal",
+      "tags": ["TutelaVerbal", "TutelaSinAbogado", "AdultoMayor"]
+    },
+    {
+      "n": 5, "fecha": "2026-12-18", "serie": "PASO A PASO",
+      "hook": "¿Cómo hacer un reclamo a tu EPS paso a paso?",
+      "titulo": "RECLAMO A LA EPS\nEN 3 PASOS", "sub": "Sin abogado", "icono": "documento",
+      "situacion": "Camila quiere reclamar por la demora de la cita de su papá y no sabe por dónde empezar.",
+      "resumen": "Presenta el reclamo en la oficina de atención al usuario, en la web (PQR) o por la línea de la EPS, y pide siempre el número de radicado. La EPS responde en 24, 48 o 72 horas corridas según el riesgo.",
+      "puntos": ["1. Preséntalo: oficina, web (PQR) o línea de la EPS", "2. Pide siempre el número de radicado", "3. Cuenta el plazo: 24, 48 o 72 horas corridas según el riesgo"],
+      "fuentes": ["Supersalud, Circular Externa 2023151000000010-5 de 2023", "Supersalud, preguntas frecuentes (act. 16/04/2026)"],
+      "guia": "como-hacer-un-reclamo-a-la-eps", "keyword": "cómo hacer un reclamo a la EPS",
+      "tags": ["ReclamoEPS", "PQR", "Supersalud"]
+    },
+    {
+      "n": 6, "fecha": "2026-12-19", "serie": "PARA FAMILIAS",
+      "hook": "¿A tu mamá no le entregaron completo el medicamento?",
+      "titulo": "MEDICAMENTO\nINCOMPLETO", "sub": "48 horas para entregar lo pendiente", "icono": "pastillas",
+      "situacion": "Sofía va a la farmacia por la fórmula de su mamá y le entregan la mitad: «lo demás, no ha llegado».",
+      "resumen": "La farmacia debe registrar la cantidad formulada y la entregada. La EPS tiene máximo 48 horas, contadas desde que fuiste a reclamarlo, para entregar lo que falta, y en tu casa o trabajo si lo autorizas.",
+      "puntos": ["La farmacia registra lo formulado y lo entregado", "48 horas máximo desde que fuiste a reclamar", "En casa o trabajo, si tú lo autorizas"],
+      "fuentes": ["Resolución 1604 de 2013, art. 1 y 8", "Decreto-ley 019 de 2012, art. 131"],
+      "guia": "farmacia-no-entrega-completo-el-medicamento", "keyword": "farmacia no entrega completo el medicamento",
+      "tags": ["MedicamentosEPS", "Farmacia", "Familias"]
+    },
+    {
+      "n": 7, "fecha": "2026-12-20", "serie": "GUÁRDALO",
+      "hook": "¿Qué documentos necesitas para cualquier trámite con la EPS?",
+      "titulo": "LA CARPETA\nDE SALUD", "sub": "Guárdalo en el celular", "icono": "carpeta",
+      "situacion": "Julián llega a un trámite y le falta la fórmula y el radicado del reclamo anterior.",
+      "resumen": "Casi todo trámite necesita el documento de identidad del paciente, el nombre de su EPS, la orden médica o la fórmula, y los radicados y fechas de lo que ya pediste.",
+      "puntos": ["Documento de identidad del paciente", "Nombre de la EPS", "Orden médica o fórmula", "Radicados y fechas de lo que ya pediste"],
+      "fuentes": ["Guía de Tramitia basada en los trámites verificados (FUENTES.md · Salud)"],
+      "guia": "documentos-para-tramites-de-salud-lista", "keyword": "documentos para trámites de salud EPS",
+      "tags": ["TramitesDeSalud", "Documentos", "Guardalo"]
+    },
+    {
+      "n": 8, "fecha": "2026-12-21", "serie": "SABÍAS QUE",
+      "hook": "¿Los festivos cuentan en los plazos de tu EPS?",
+      "titulo": "¿CUENTAN\nLOS FESTIVOS?", "sub": "Días hábiles vs. horas corridas", "icono": "calendario",
+      "situacion": "Es diciembre y Pedro no sabe si el 24 y el 25 cuentan para el plazo de su cita.",
+      "resumen": "Los plazos en días hábiles no cuentan sábados, domingos ni festivos. Los plazos en horas, como la respuesta a un reclamo (24, 48 o 72 h), son horas corridas: siguen corriendo en festivos y fines de semana.",
+      "puntos": ["Días hábiles: sin sábados, domingos ni festivos", "En diciembre de 2026: festivos el martes 8 y el viernes 25 (y el 1 de enero)", "El 24 y el 31 cuentan como hábiles si caen entre semana", "Horas del reclamo: corridas, también en festivos"],
+      "fuentes": ["Resolución 1552 de 2013", "Supersalud, Circular Externa 2023151000000010-5 de 2023", "Calendario de festivos de Colombia (tests/ del proyecto)"],
+      "guia": "plazos-de-la-eps-en-diciembre-festivos", "keyword": "plazos EPS festivos diciembre",
+      "tags": ["PlazosEPS", "Festivos", "DiasHabiles"]
+    },
+    {
+      "n": 9, "fecha": "2026-12-22", "serie": "SITUACIÓN REAL",
+      "hook": "La EPS no te entregó el medicamento y es urgente: ¿qué haces?",
+      "titulo": "TUTELA PARA\nMEDICAMENTOS", "sub": "El juez decide en máximo 10 días", "icono": "balanza",
+      "situacion": "Pasaron las 48 horas y Rosa sigue sin el medicamento de su papá; no puede esperar.",
+      "resumen": "Si la EPS no entregó el medicamento en las 48 horas que fija la norma y es urgente o el reclamo no funcionó, puedes presentar una tutela sin abogado. Si no se puede esperar, pide medidas provisionales.",
+      "puntos": ["Primero: el plazo de 48 horas (y el reclamo si no es urgente)", "Tutela sin abogado: pide el medicamento formulado", "Si no se puede esperar: medidas provisionales", "El juez decide en máximo 10 días; la EPS cumple en máximo 48 horas"],
+      "fuentes": ["Decreto 2591 de 1991, arts. 7, 14 y 29", "Decreto-ley 019 de 2012, art. 131"],
+      "guia": "tutela-para-medicamentos", "keyword": "tutela para medicamentos EPS",
+      "tags": ["TutelaMedicamentos", "MedidasProvisionales", "EPSColombia"]
+    },
+    {
+      "n": 10, "fecha": "2026-12-23", "serie": "DATO OFICIAL",
+      "hook": "¿En qué departamento se ponen más tutelas de salud?",
+      "titulo": "ANTIOQUIA:\n1 DE CADA 5", "sub": "Tutelas en salud 2023", "icono": "mapa",
+      "situacion": "Mapa de Colombia con los departamentos que más acuden al juez por su salud.",
+      "resumen": "En 2023, Antioquia concentró el 18,79 % de las tutelas en salud, seguida de Valle del Cauca (10,83 %), Bogotá (9,61 %), Norte de Santander (7,35 %) y Santander (5,75 %). Pocas tutelas no significa mejor salud: puede significar más barreras.",
+      "puntos": ["Antioquia 18,79 % · Valle del Cauca 10,83 %", "Bogotá 9,61 % · Norte de Santander 7,35 % · Santander 5,75 %", "Vichada, La Guajira y Chocó: tasas más bajas, con más barreras"],
+      "fuentes": ["Defensoría del Pueblo, comunicado 600 (2023)", "Defensoría del Pueblo, 23 de abril de 2026"],
+      "guia": "tutelas-en-salud-por-departamento", "keyword": "tutelas en salud por departamento",
+      "tags": ["TutelasPorDepartamento", "Antioquia", "DatosOficiales"]
+    },
+    {
+      "n": 11, "fecha": "2026-12-24", "serie": "PARA FAMILIAS",
+      "hook": "Tu papá está hospitalizado. ¿Qué trámites te tocan a ti?",
+      "titulo": "FAMILIAR\nHOSPITALIZADO", "sub": "Lo que sí y lo que no te toca", "icono": "hospital",
+      "situacion": "Laura pasa la noche en la clínica y le piden «ir a tramitar la autorización» a otra oficina.",
+      "resumen": "Las autorizaciones las tramita la clínica con la EPS, no tú. Sí puedes hacer reclamos por tu familiar y, si él no puede defenderse, presentar una tutela como agente oficioso. Guarda todo por escrito.",
+      "puntos": ["La autorización la tramita la clínica con la EPS", "Puedes reclamar a la EPS por tu familiar", "Si él no puede defenderse: tutela como agente oficioso", "Guarda todo por escrito"],
+      "fuentes": ["Decreto-ley 019 de 2012, art. 120", "Decreto 2591 de 1991, art. 10"],
+      "guia": "familiar-hospitalizado-tramites-de-salud", "keyword": "familiar hospitalizado trámites EPS",
+      "tags": ["FamiliarHospitalizado", "AgenteOficioso", "Familias"]
+    },
+    {
+      "n": 12, "fecha": "2026-12-25", "serie": "PASO A PASO",
+      "hook": "¿La EPS no responde tu reclamo? Qué hacer ahora",
+      "titulo": "SIN RESPUESTA\n¿Y AHORA QUÉ?", "sub": "Del reclamo a la Supersalud", "icono": "telefono",
+      "situacion": "Pasaron las horas y el reclamo de Andrés sigue sin respuesta. Programar a las 7 p. m. (día festivo).",
+      "resumen": "Si la EPS no responde en el plazo (24, 48 o 72 horas corridas), informa a la Supersalud con el número de radicado. Si el caso es urgente o nada funcionó, la tutela no necesita abogado.",
+      "puntos": ["Verifica el plazo: 24, 48 o 72 horas corridas", "Con el radicado, informa a la Supersalud", "Si es urgente: tutela, sin abogado"],
+      "fuentes": ["Supersalud, preguntas frecuentes (act. 16/04/2026)", "Supersalud – Contáctenos"],
+      "guia": "la-eps-no-responde-el-reclamo", "keyword": "la EPS no responde el reclamo",
+      "tags": ["ReclamoEPS", "Supersalud", "QuejaSupersalud"]
+    },
+    {
+      "n": 13, "fecha": "2026-12-26", "serie": "PARA FAMILIAS",
+      "hook": "¿Puedes poner una tutela por tu mamá?",
+      "titulo": "TUTELA\nPOR TU MAMÁ", "sub": "Agente oficioso", "icono": "familia",
+      "situacion": "Santiago ve que su mamá, mayor y enferma, no puede hacer el trámite por sí misma.",
+      "resumen": "Sí. Si tu familiar no puede defender sus derechos por sí mismo, puedes presentar la tutela como agente oficioso. Debes decirlo en la tutela y explicar por qué él no puede presentarla.",
+      "puntos": ["Sí se puede, como agente oficioso", "Debes decirlo en la tutela", "Explica por qué tu familiar no puede presentarla"],
+      "fuentes": ["Decreto 2591 de 1991, art. 10"],
+      "guia": "tutela-por-un-familiar-agente-oficioso", "keyword": "tutela por un familiar agente oficioso",
+      "tags": ["AgenteOficioso", "TutelaPorUnFamiliar", "Familias"]
+    },
+    {
+      "n": 14, "fecha": "2026-12-27", "serie": "GUÁRDALO",
+      "hook": "Las 4 reglas de las citas médicas (guárdalo)",
+      "titulo": "CITAS MÉDICAS:\nLAS 4 REGLAS", "sub": "Resolución 1552 de 2013", "icono": "calendario",
+      "situacion": "Resumen visual para guardar: lo que la EPS debe cumplir al darte una cita.",
+      "resumen": "La Resolución 1552 de 2013 fija 3 días hábiles para medicina general y odontología, agendas abiertas para especialistas, 5 días hábiles si requiere autorización y canales no presenciales.",
+      "puntos": ["Medicina general y odontología: 3 días hábiles", "Especialistas: agendas abiertas todos los días hábiles", "Autorización previa: 5 días hábiles", "Canales no presenciales para pedir cita"],
+      "fuentes": ["Resolución 1552 de 2013, arts. 1 y 2"],
+      "guia": "resolucion-1552-de-2013-citas-medicas", "keyword": "Resolución 1552 de 2013",
+      "tags": ["Resolucion1552", "CitasMedicas", "Guardalo"]
+    },
+    {
+      "n": 15, "fecha": "2026-12-28", "serie": "SABÍAS QUE",
+      "hook": "¿Por qué la gente pone tutelas de salud en Colombia?",
+      "titulo": "¿POR QUÉ SE\nTUTELA LA SALUD?", "sub": "Datos de la Defensoría", "icono": "grafico",
+      "situacion": "Un barrio entero comparte la misma queja: servicios que no llegan a tiempo.",
+      "resumen": "En 2023 las tutelas en salud fueron principalmente por prestación de servicios (45,58 %), tratamientos integrales (14,01 %) y medicamentos (12,23 %), según la Defensoría del Pueblo.",
+      "puntos": ["Prestación de servicios: 45,58 %", "Tratamientos integrales: 14,01 %", "Medicamentos: 12,23 %", "La hipertensión es el diagnóstico más frecuente (informe 2026)"],
+      "fuentes": ["Defensoría del Pueblo, comunicado 600 (2023)", "Defensoría del Pueblo, 23 de abril de 2026"],
+      "guia": "motivos-de-tutelas-en-salud", "keyword": "motivos de tutelas en salud",
+      "tags": ["TutelasEnSalud", "DefensoriaDelPueblo", "DatosOficiales"]
+    },
+    {
+      "n": 16, "fecha": "2026-12-29", "serie": "SABÍAS QUE",
+      "hook": "¿Sabías que existe una norma «antitrámites» en salud?",
+      "titulo": "LA LEY\nANTITRÁMITES", "sub": "Decreto-ley 019 de 2012", "icono": "escudo",
+      "situacion": "Gloria siente que la EPS le pone un trámite tras otro, ida y vuelta.",
+      "resumen": "El Decreto-ley 019 de 2012 busca suprimir trámites innecesarios. En salud dice que la autorización la tramita la clínica con la EPS (art. 120) y que lo pendiente de un medicamento se entrega en máximo 48 horas (art. 131).",
+      "puntos": ["Art. 120: la autorización la tramita la clínica, no tú", "Art. 123: cita de medicina general (3 días hábiles según la Res. 1552)", "Art. 131: medicamento pendiente en máximo 48 horas, en casa si lo autorizas"],
+      "fuentes": ["Decreto-ley 019 de 2012, arts. 120, 123 y 131 (Función Pública)"],
+      "guia": "decreto-019-de-2012-en-salud", "keyword": "Decreto 019 de 2012 salud",
+      "tags": ["Decreto019", "Antitramites", "DerechosEnSalud"]
+    },
+    {
+      "n": 17, "fecha": "2026-12-30", "serie": "PASO A PASO",
+      "hook": "¿No estás de acuerdo con el fallo de tu tutela? Tienes 3 días",
+      "titulo": "IMPUGNAR\nUN FALLO", "sub": "3 días desde la notificación", "icono": "balanza",
+      "situacion": "Héctor recibe el fallo y no le da la razón. No sabe que puede impugnarlo.",
+      "resumen": "Puedes impugnar el fallo dentro de los 3 días siguientes a la notificación. El juez envía el expediente al superior en 2 días y este decide en máximo 20 días. Si el fallo te dio la razón, la EPS debe cumplir aunque lo impugne.",
+      "puntos": ["Plazo: 3 días siguientes a la notificación", "El expediente pasa al juez superior en 2 días", "El superior decide en máximo 20 días", "Un fallo a tu favor se cumple sin demora"],
+      "fuentes": ["Decreto 2591 de 1991, arts. 27, 31 y 32"],
+      "guia": "impugnar-un-fallo-de-tutela", "keyword": "impugnar fallo de tutela",
+      "tags": ["ImpugnarTutela", "FalloDeTutela", "TutelaSalud"]
+    },
+    {
+      "n": 18, "fecha": "2026-12-31", "serie": "SABÍAS QUE",
+      "hook": "¿Qué es la Supersalud y cuándo acudir a ella?",
+      "titulo": "¿QUÉ ES LA\nSUPERSALUD?", "sub": "Quién vigila a las EPS", "icono": "escudo",
+      "situacion": "Don Alberto reclamó a la EPS y no le resolvieron; no sabe a quién más acudir.",
+      "resumen": "La Superintendencia Nacional de Salud vigila a las EPS. Acude a ella cuando la EPS no responde tu reclamo a tiempo o no te resuelve. Publica además un reporte de reclamos por EPS desde 2017.",
+      "puntos": ["Vigila a las EPS", "Se acude cuando la EPS no responde o no resuelve", "Línea gratuita: 01 8000 513 700", "Reporte de reclamos por EPS, régimen y departamento"],
+      "fuentes": ["Supersalud – Contáctenos", "Supersalud, Abecé del reporte de reclamos en salud (oct. 2024)"],
+      "guia": "que-es-la-supersalud", "keyword": "qué es la Supersalud",
+      "tags": ["Supersalud", "QuejaSupersalud", "EPSColombia"]
+    },
+    {
+      "n": 19, "fecha": "2027-01-01", "serie": "GUÁRDALO",
+      "hook": "Tus derechos en salud para empezar 2027",
+      "titulo": "5 DERECHOS\nQUE DEBES SABER", "sub": "Para empezar el año", "icono": "corazon",
+      "situacion": "Año nuevo: una lista corta para guardar antes del primer trámite del año.",
+      "resumen": "La salud es un derecho fundamental. Tu EPS debe darte cita de medicina general en máximo 3 días hábiles, entregar un medicamento pendiente en máximo 48 horas, tramitar las autorizaciones sin pasártelas y atenderte en urgencias sin autorización.",
+      "puntos": ["Cita de medicina general: máximo 3 días hábiles", "Medicamento pendiente: máximo 48 horas", "Las autorizaciones las tramita la clínica", "En urgencias no te pueden pedir autorización", "Si no cumplen: reclamo, Supersalud y tutela, sin abogado"],
+      "fuentes": ["Resolución 1552 de 2013", "Decreto-ley 019 de 2012", "Ley 1751 de 2015, arts. 2 y 14"],
+      "guia": "derechos-del-paciente-frente-a-la-eps", "keyword": "derechos del paciente EPS",
+      "tags": ["DerechosDelPaciente", "AñoNuevo", "Guardalo"]
+    },
+    {
+      "n": 20, "fecha": "2027-01-02", "serie": "PARA FAMILIAS",
+      "hook": "¿Tus papás tienen 60 años o más? Esto dice la ley de salud",
+      "titulo": "ADULTO MAYOR:\nPROTECCIÓN ESPECIAL", "sub": "Ley 1751 de 2015", "icono": "familia",
+      "situacion": "Una familia revisa qué protección tiene un adulto mayor ante trabas administrativas.",
+      "resumen": "Adulto mayor es la persona de 60 años o más. La ley de salud lo considera sujeto de especial protección: su atención no puede limitarse por restricciones administrativas o económicas.",
+      "puntos": ["Adulto mayor: 60 años o más", "Sujeto de especial protección", "Su atención no se limita por trabas administrativas o económicas", "La familia puede reclamar y presentar tutela por él"],
+      "fuentes": ["Ley 1751 de 2015, art. 11", "Ley 1276 de 2009, art. 7"],
+      "guia": "derechos-en-salud-del-adulto-mayor", "keyword": "derechos en salud del adulto mayor",
+      "tags": ["AdultoMayor", "Ley1751", "Familias"]
+    },
+    {
+      "n": 21, "fecha": "2027-01-03", "serie": "GUÁRDALO",
+      "hook": "Reclamo, queja o tutela: ¿cuál usar y cuándo?",
+      "titulo": "RECLAMO, QUEJA\nO TUTELA", "sub": "Cuál usar y cuándo", "icono": "balanza",
+      "situacion": "Tres caminos, un mismo problema: aprende cuál va primero.",
+      "resumen": "El reclamo va ante la EPS y es el primer paso. La queja va ante la Supersalud si la EPS no responde o no resuelve. La tutela va ante un juez si es urgente o nada funcionó. Ninguno necesita abogado.",
+      "puntos": ["Reclamo: ante la EPS, primer paso", "Queja: ante la Supersalud si no responde o no resuelve", "Tutela: ante un juez si es urgente o nada funcionó", "Ninguno necesita abogado"],
+      "fuentes": ["Supersalud, preguntas frecuentes", "Decreto 2591 de 1991"],
+      "guia": "reclamo-queja-o-tutela-diferencias", "keyword": "diferencia entre reclamo, queja y tutela",
+      "tags": ["ReclamoQuejaTutela", "Supersalud", "Guardalo"]
+    },
+    {
+      "n": 22, "fecha": "2027-01-04", "serie": "SABÍAS QUE",
+      "hook": "¿En urgencias te pueden pedir autorización de la EPS?",
+      "titulo": "URGENCIAS:\nSIN AUTORIZACIÓN", "sub": "Ley 1751 de 2015, art. 14", "icono": "hospital",
+      "situacion": "A la puerta de urgencias, le piden a Carlos «la autorización de la EPS» antes de atenderlo.",
+      "resumen": "En una urgencia no te pueden exigir ninguna autorización administrativa para atenderte. Si la vida o la salud de la persona están en peligro ahora mismo, ve directamente a urgencias.",
+      "puntos": ["No se exige autorización administrativa en urgencias", "Si hay peligro ahora mismo, ve directo a urgencias"],
+      "fuentes": ["Ley 1751 de 2015, art. 14"],
+      "guia": "urgencias-sin-autorizacion-de-la-eps", "keyword": "urgencias sin autorización EPS",
+      "tags": ["Urgencias", "Ley1751", "DerechosEnSalud"]
+    },
+    {
+      "n": 23, "fecha": "2027-01-05", "serie": "SITUACIÓN REAL",
+      "hook": "Tu médico ordenó una cirugía y la EPS no la autoriza. ¿Qué haces?",
+      "titulo": "LA EPS NO\nAUTORIZA TU CIRUGÍA", "sub": "Reclamo → Supersalud → tutela", "icono": "hospital",
+      "situacion": "A Mercedes le ordenaron una cirugía; pasan las semanas y no la autorizan ni le dan respuesta.",
+      "resumen": "La autorización la tramita la clínica con la EPS. Si no autoriza o no responde: reclamo formal; si no resuelve: Supersalud; si es urgente: tutela sin abogado, con la orden médica y la historia del trámite.",
+      "puntos": ["La clínica tramita la autorización, no tú", "Reclamo formal a la EPS (con radicado)", "Si no te resuelven: Supersalud", "Si no se puede aplazar: tutela y medidas provisionales"],
+      "fuentes": ["Decreto-ley 019 de 2012, art. 120", "Decreto 2591 de 1991, arts. 7 y 29"],
+      "guia": "tutela-para-una-cirugia", "keyword": "tutela para cirugía EPS",
+      "tags": ["TutelaCirugia", "AutorizacionEPS", "MedidasProvisionales"]
+    },
+    {
+      "n": 24, "fecha": "2027-01-06", "serie": "DATO OFICIAL",
+      "hook": "¿Qué EPS tuvo más tutelas en 2023? Mira los dos rankings",
+      "titulo": "¿QUÉ EPS TIENE\nMÁS TUTELAS?", "sub": "Defensoría del Pueblo · datos 2023", "icono": "grafico",
+      "situacion": "Dos formas de medir lo mismo: el total y por cada 10.000 afiliados.",
+      "resumen": "En 2023 la EPS con más tutelas fue Nueva EPS (44.323, 27,37 %). Pero por cada 10.000 afiliados, la más alta fue Savia Salud (85). Importa cómo se mide: total o por afiliados.",
+      "puntos": ["Total 2023: Nueva EPS 44.323 · Sanitas 16.212 · Sura 15.170", "Por cada 10.000 afiliados: Savia Salud 85 · Asmet Salud 68 · Comfaoriente 57", "Datos de 2023 (comunicado de la Defensoría, abril de 2024)"],
+      "fuentes": ["Defensoría del Pueblo, comunicado 600 del 28 de abril de 2024"],
+      "guia": "eps-con-mas-tutelas-en-colombia", "keyword": "EPS con más tutelas",
+      "tags": ["EPSConMasTutelas", "DefensoriaDelPueblo", "DatosOficiales"]
+    },
+    {
+      "n": 25, "fecha": "2027-01-07", "serie": "MITO O VERDAD",
+      "hook": "¿Necesitas un abogado para poner una tutela de salud? MITO",
+      "titulo": "TUTELA\nSIN ABOGADO", "sub": "El juez decide en 10 días", "icono": "balanza",
+      "situacion": "Ana cree que debe pagar un abogado para reclamar el tratamiento de su mamá.",
+      "resumen": "La tutela de salud no necesita abogado ni formalidades. El juez debe decidir en máximo 10 días y la EPS cumplir en máximo 48 horas.",
+      "puntos": ["No necesitas abogado ni formalidades", "Se presenta por escrito, en línea o verbal si es urgente", "El juez decide dentro de los 10 días siguientes", "La EPS cumple el fallo en máximo 48 horas"],
+      "fuentes": ["Decreto 2591 de 1991, arts. 14 y 29"],
+      "guia": "como-hacer-una-tutela-de-salud-sin-abogado", "keyword": "tutela de salud sin abogado",
+      "tags": ["TutelaSinAbogado", "TutelaSalud", "MitosYVerdades"]
+    },
+    {
+      "n": 26, "fecha": "2027-01-08", "serie": "PASO A PASO",
+      "hook": "¿Cómo poner una queja ante la Supersalud?",
+      "titulo": "QUEJA ANTE\nLA SUPERSALUD", "sub": "Paso a paso", "icono": "telefono",
+      "situacion": "Teresa ya reclamó a la EPS, pasó el plazo y nadie le respondió.",
+      "resumen": "Pon la queja cuando ya reclamaste a la EPS y no te respondió a tiempo o no te resolvió. Puedes hacerlo por el formulario PQRD, la línea gratuita 01 8000 513 700 o en persona. Ten a mano el radicado.",
+      "puntos": ["Primero, el reclamo a la EPS", "Formulario PQRD de la Supersalud o línea 01 8000 513 700", "Ten a mano el radicado de tu reclamo", "Si es urgente: tutela"],
+      "fuentes": ["Supersalud – Contáctenos"],
+      "guia": "como-poner-una-queja-ante-la-supersalud", "keyword": "queja ante la Supersalud",
+      "tags": ["QuejaSupersalud", "Supersalud", "PQRD"]
+    },
+    {
+      "n": 27, "fecha": "2027-01-09", "serie": "PARA FAMILIAS",
+      "hook": "¿Cómo ayudar a tus papás con los trámites de la EPS?",
+      "titulo": "AYUDA A TUS\nPAPÁS CON LA EPS", "sub": "Todo organizado en un solo lugar", "icono": "familia",
+      "situacion": "Mateo vive en otra ciudad y quiere ayudar a sus papás sin perderse entre papeles.",
+      "resumen": "Puedes pedir citas, reclamar medicamentos y hacer reclamos por tus papás y, si ellos no pueden defenderse, presentar una tutela como agente oficioso. Lo que más ayuda es tener todo en un solo lugar.",
+      "puntos": ["Pide citas y reclama medicamentos por ellos", "Haz reclamos a su nombre", "Tutela como agente oficioso si no pueden defenderse", "Órdenes, fórmulas, radicados y fechas en un solo lugar"],
+      "fuentes": ["Resolución 1552 de 2013, art. 2", "Decreto 2591 de 1991, art. 10"],
+      "guia": "como-ayudar-a-sus-papas-con-los-tramites-de-la-eps", "keyword": "ayudar a mis papás con la EPS",
+      "tags": ["AyudarAMisPapas", "AdultoMayor", "Familias"]
+    },
+    {
+      "n": 28, "fecha": "2027-01-10", "serie": "GUÁRDALO",
+      "hook": "Qué escribir en un reclamo a la EPS (modelo en 5 partes)",
+      "titulo": "TU RECLAMO\nEN 5 PARTES", "sub": "Corto, concreto y con pruebas", "icono": "documento",
+      "situacion": "Un reclamo bien escrito se entiende a la primera.",
+      "resumen": "Un buen reclamo tiene cinco partes: quién es el paciente, qué pasó con fechas, qué norma o plazo se incumplió, qué pides exactamente y cómo contactarte. Corto, concreto y con los documentos adjuntos.",
+      "puntos": ["1. Quién es el paciente", "2. Qué pasó, con fechas", "3. Qué norma o plazo se incumplió", "4. Qué pides exactamente", "5. Cómo contactarte (y adjunta los documentos)"],
+      "fuentes": ["Guía de Tramitia basada en las normas verificadas (FUENTES.md · Salud)"],
+      "guia": "que-escribir-en-un-reclamo-a-la-eps", "keyword": "modelo de reclamo a la EPS",
+      "tags": ["ModeloDeReclamo", "ReclamoEPS", "Guardalo"]
+    },
+    {
+      "n": 29, "fecha": "2027-01-11", "serie": "SABÍAS QUE",
+      "hook": "¿Y si la EPS no cumple el fallo de tu tutela?",
+      "titulo": "DESACATO:\nLA EPS NO CUMPLIÓ", "sub": "Arresto hasta de 6 meses", "icono": "balanza",
+      "situacion": "Ya hay fallo a favor de Luz, pero pasan los días y la EPS no cumple.",
+      "resumen": "Si la EPS no cumple el fallo, incurre en desacato: arresto hasta de 6 meses y multa hasta de 20 salarios mínimos. Para que el juez actúe, infórmale por escrito que el fallo no se ha cumplido, con el número del proceso.",
+      "puntos": ["El fallo debe cumplirse en máximo 48 horas", "Incumplir es desacato: arresto hasta 6 meses y multa hasta 20 SMMLV", "Informa al juez por escrito, con el número del proceso"],
+      "fuentes": ["Decreto 2591 de 1991, arts. 27 y 52"],
+      "guia": "desacato-de-tutela-cuando-la-eps-no-cumple", "keyword": "desacato de tutela EPS",
+      "tags": ["DesacatoTutela", "TutelaSalud", "EPSColombia"]
+    },
+    {
+      "n": 30, "fecha": "2027-01-12", "serie": "TRAMITIA",
+      "hook": "¿Y si tu trámite de salud fuera paso a paso, sin dar tus datos de salud?",
+      "titulo": "TU TRÁMITE\nPASO A PASO", "sub": "Gratis en tramitia.org", "icono": "corazon",
+      "situacion": "Resumen del mes: lo que aprendiste, ahora en una guía paso a paso.",
+      "resumen": "Tramitia es una guía paso a paso de trámites de salud para personas de 50 años en adelante y sus familias. Todo lo que escribes se procesa en tu navegador: Tramitia no recibe ni guarda datos de salud.",
+      "puntos": ["Guía paso a paso para tu trámite de salud", "Calculadora de plazos con festivos de Colombia", "Tus datos de salud no salen de tu navegador", "Fuentes oficiales en cada guía"],
+      "fuentes": ["Normas y canales verificados (FUENTES.md)", "Regla de oro de privacidad (SEGURIDAD-Y-DATOS.md)"],
+      "guia": "derechos-del-paciente-frente-a-la-eps", "keyword": "trámites de salud paso a paso",
+      "tags": ["Tramitia", "TramitesDeSalud", "PrivacidadEnSalud"]
+    }
+  ],
+  "reserva": [
+    "Medidas provisionales en la tutela (guía 2026-12-14)",
+    "Tutela en línea paso a paso (guía 2026-12-10)",
+    "Qué pasa después de poner una tutela (guía 2026-12-06)",
+    "Defensoría y Personería: ayuda con la tutela (guía 2026-12-18)",
+    "Pedir cita por teléfono o internet (guía 2026-12-11)",
+    "Medicamentos a domicilio (guía 2026-12-08)",
+    "Cuántos reclamos tiene su EPS: reporte Supersalud (guía 2026-12-02)",
+    "La salud es un derecho fundamental (guía 2026-12-13)"
+  ]
+}

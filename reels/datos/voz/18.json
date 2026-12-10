@@ -1,0 +1,52 @@
+{
+ "n": 18,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Sabes qué es la Supersalud y cuándo acudir a ella? Quédate, porque puede ayudarte cuando la EPS no responde.",
+   "pantalla": "¿Sabes qué es la Supersalud y cuándo acudir a ella? Quédate, porque puede ayudarte cuando la EPS no responde."
+  },
+  {
+   "id": "situacion",
+   "voz": "Don Alberto reclamó a la EPS y no le resolvieron. No sabe a quién más acudir.",
+   "pantalla": "Don Alberto reclamó a la EPS y no le resolvieron. No sabe a quién más acudir."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: la Superintendencia Nacional de Salud, la Supersalud, vigila a las EPS.",
+   "pantalla": "Primero: la Superintendencia Nacional de Salud, la Supersalud, vigila a las EPS."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: se acude a ella cuando la EPS no responde tu reclamo a tiempo o no te lo resuelve.",
+   "pantalla": "Segundo: se acude a ella cuando la EPS no responde tu reclamo a tiempo o no te lo resuelve."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: tiene una línea gratuita: cero uno, ocho mil, quinientos trece, setecientos.",
+   "pantalla": "Tercero: tiene una línea gratuita: 01 8000 513 700."
+  },
+  {
+   "id": "punto4",
+   "voz": "Cuarto: desde 2017 publica un reporte de reclamos por EPS, por régimen y por departamento.",
+   "pantalla": "Cuarto: desde 2017 publica un reporte de reclamos por EPS, por régimen y por departamento."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: la Supersalud vigila a las EPS, y te atiende cuando tu reclamo no tiene respuesta o solución.",
+   "pantalla": "En resumen: la Supersalud vigila a las EPS, y te atiende cuando tu reclamo no tiene respuesta o solución."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Supersalud, página Contáctenos y Supersalud, Abecé del reporte de reclamos en salud. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Supersalud, página Contáctenos y Supersalud, Abecé del reporte de reclamos en salud. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Sabes qué es la Supersalud y cuándo acudir a ella? Quédate, porque puede ayudarte cuando la EPS no responde.\n\nDon Alberto reclamó a la EPS y no le resolvieron. No sabe a quién más acudir.\n\nPrimero: la Superintendencia Nacional de Salud, la Supersalud, vigila a las EPS.\n\nSegundo: se acude a ella cuando la EPS no responde tu reclamo a tiempo o no te lo resuelve.\n\nTercero: tiene una línea gratuita: cero uno, ocho mil, quinientos trece, setecientos.\n\nCuarto: desde 2017 publica un reporte de reclamos por EPS, por régimen y por departamento.\n\nEn resumen: la Supersalud vigila a las EPS, y te atiende cuando tu reclamo no tiene respuesta o solución.\n\nLas fuentes: Supersalud, página Contáctenos y Supersalud, Abecé del reporte de reclamos en salud. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 170
+}

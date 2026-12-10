@@ -1,0 +1,52 @@
+{
+ "n": 25,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Crees que necesitas pagar un abogado para poner una tutela por salud? Quédate, porque no es así.",
+   "pantalla": "¿Crees que necesitas pagar un abogado para poner una tutela por salud? Quédate, porque no es así."
+  },
+  {
+   "id": "situacion",
+   "voz": "Ana cree que debe pagar un abogado para reclamar el tratamiento de su mamá.",
+   "pantalla": "Ana cree que debe pagar un abogado para reclamar el tratamiento de su mamá."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: no necesitas abogado ni formalidades. Lo dice el Decreto 2591 de 1991, artículo 14.",
+   "pantalla": "Primero: no necesitas abogado ni formalidades. Lo dice el Decreto 2591 de 1991, artículo 14."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: se presenta por escrito, en línea, o de forma verbal si es urgente.",
+   "pantalla": "Segundo: se presenta por escrito, en línea, o de forma verbal si es urgente."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: el juez debe decidir dentro de los 10 días siguientes.",
+   "pantalla": "Tercero: el juez debe decidir dentro de los 10 días siguientes."
+  },
+  {
+   "id": "punto4",
+   "voz": "Cuarto: la EPS debe cumplir el fallo en máximo 48 horas.",
+   "pantalla": "Cuarto: la EPS debe cumplir el fallo en máximo 48 horas."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: sin abogado, el juez decide en 10 días, y la EPS cumple en máximo 48 horas.",
+   "pantalla": "En resumen: sin abogado, el juez decide en 10 días, y la EPS cumple en máximo 48 horas."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Decreto 2591 de 1991, artículos 14 y 29. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Decreto 2591 de 1991, artículos 14 y 29. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Encuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+   "pantalla": "Encuentra la guía paso a paso, gratis, en tramitia.org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto."
+  }
+ ],
+ "texto": "¿Crees que necesitas pagar un abogado para poner una tutela por salud? Quédate, porque no es así.\n\nAna cree que debe pagar un abogado para reclamar el tratamiento de su mamá.\n\nPrimero: no necesitas abogado ni formalidades. Lo dice el Decreto 2591 de 1991, artículo 14.\n\nSegundo: se presenta por escrito, en línea, o de forma verbal si es urgente.\n\nTercero: el juez debe decidir dentro de los 10 días siguientes.\n\nCuarto: la EPS debe cumplir el fallo en máximo 48 horas.\n\nEn resumen: sin abogado, el juez decide en 10 días, y la EPS cumple en máximo 48 horas.\n\nLas fuentes: Decreto 2591 de 1991, artículos 14 y 29. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nEncuentra la guía paso a paso, gratis, en tramitía punto org. Guarda este video para cuando lo necesites y mándaselo a quien esté pasando por esto.",
+ "palabras": 150
+}

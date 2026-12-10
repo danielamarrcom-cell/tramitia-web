@@ -1,0 +1,47 @@
+{
+ "n": 3,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Cuántas tutelas de salud se pusieron en Colombia en 2025? Quédate, porque la cifra te va a sorprender.",
+   "pantalla": "¿Cuántas tutelas de salud se pusieron en Colombia en 2025? Quédate, porque la cifra te va a sorprender."
+  },
+  {
+   "id": "situacion",
+   "voz": "Una familia revisa los datos de la Defensoría del Pueblo para entender cuántas personas tuvieron que ir al juez por su salud.",
+   "pantalla": "Una familia revisa los datos de la Defensoría del Pueblo para entender cuántas personas tuvieron que ir al juez por su salud."
+  },
+  {
+   "id": "punto1",
+   "voz": "En 2023, según la Defensoría del Pueblo, hubo 197.765 tutelas en salud. Cada una es una persona que necesitó acudir a un juez.",
+   "pantalla": "En 2023, según la Defensoría del Pueblo, hubo 197.765 tutelas en salud. Cada una es una persona que necesitó acudir a un juez."
+  },
+  {
+   "id": "punto2",
+   "voz": "En 2024 pasaron de 265.000. Y en 2025 llegaron a cerca de 312.500, un aumento cercano al 18 %. Es una cifra aproximada.",
+   "pantalla": "En 2024 pasaron de 265.000. Y en 2025 llegaron a cerca de 312.500, un aumento cercano al 18 %. Es una cifra aproximada."
+  },
+  {
+   "id": "punto3",
+   "voz": "Las tutelas en salud ya son el 34 % de todas las tutelas del país, y los jueces conceden cerca del 74,3 % de ellas.",
+   "pantalla": "Las tutelas en salud ya son el 34 % de todas las tutelas del país, y los jueces conceden cerca del 74,3 % de ellas."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: de 197.765 tutelas en 2023 a cerca de 312.500 en 2025, y los jueces conceden cerca de tres de cada cuatro.",
+   "pantalla": "En resumen: de 197.765 tutelas en 2023 a cerca de 312.500 en 2025, y los jueces conceden cerca de tres de cada cuatro."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Defensoría del Pueblo, 23 de abril de 2026 y Defensoría del Pueblo, comunicado 600 de 2024. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Defensoría del Pueblo, 23 de abril de 2026 y Defensoría del Pueblo, comunicado 600 de 2024. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Cuántas tutelas de salud se pusieron en Colombia en 2025? Quédate, porque la cifra te va a sorprender.\n\nUna familia revisa los datos de la Defensoría del Pueblo para entender cuántas personas tuvieron que ir al juez por su salud.\n\nEn 2023, según la Defensoría del Pueblo, hubo 197.765 tutelas en salud. Cada una es una persona que necesitó acudir a un juez.\n\nEn 2024 pasaron de 265.000. Y en 2025 llegaron a cerca de 312.500, un aumento cercano al 18 %. Es una cifra aproximada.\n\nLas tutelas en salud ya son el 34 % de todas las tutelas del país, y los jueces conceden cerca del 74,3 % de ellas.\n\nEn resumen: de 197.765 tutelas en 2023 a cerca de 312.500 en 2025, y los jueces conceden cerca de tres de cada cuatro.\n\nLas fuentes: Defensoría del Pueblo, 23 de abril de 2026 y Defensoría del Pueblo, comunicado 600 de 2024. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 196
+}

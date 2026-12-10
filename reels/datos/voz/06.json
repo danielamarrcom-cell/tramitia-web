@@ -1,0 +1,47 @@
+{
+ "n": 6,
+ "tramos": [
+  {
+   "id": "gancho",
+   "voz": "¿Te entregaron solo la mitad del medicamento y te dijeron que lo demás no ha llegado? Quédate, porque hay un plazo.",
+   "pantalla": "¿Te entregaron solo la mitad del medicamento y te dijeron que lo demás no ha llegado? Quédate, porque hay un plazo."
+  },
+  {
+   "id": "situacion",
+   "voz": "Sofía va a la farmacia por la fórmula de su mamá y le entregan la mitad. Le dicen: lo demás, no ha llegado.",
+   "pantalla": "Sofía va a la farmacia por la fórmula de su mamá y le entregan la mitad. Le dicen: lo demás, no ha llegado."
+  },
+  {
+   "id": "punto1",
+   "voz": "Primero: la farmacia debe registrar la cantidad que te formularon y la cantidad que te entregaron. Lo dice la Resolución 1604 de 2013.",
+   "pantalla": "Primero: la farmacia debe registrar la cantidad que te formularon y la cantidad que te entregaron. Lo dice la Resolución 1604 de 2013."
+  },
+  {
+   "id": "punto2",
+   "voz": "Segundo: la EPS tiene máximo 48 horas, contadas desde que fuiste a reclamarlo, para entregar lo que falta.",
+   "pantalla": "Segundo: la EPS tiene máximo 48 horas, contadas desde que fuiste a reclamarlo, para entregar lo que falta."
+  },
+  {
+   "id": "punto3",
+   "voz": "Tercero: si tú lo autorizas, te lo pueden entregar en tu casa o en tu trabajo. Así lo establece el Decreto-ley 019 de 2012, artículo 131.",
+   "pantalla": "Tercero: si tú lo autorizas, te lo pueden entregar en tu casa o en tu trabajo. Así lo establece el Decreto-ley 019 de 2012, artículo 131."
+  },
+  {
+   "id": "resumen",
+   "voz": "En resumen: la farmacia registra lo entregado, y lo pendiente debe llegar en máximo 48 horas, incluso a tu casa si lo autorizas.",
+   "pantalla": "En resumen: la farmacia registra lo entregado, y lo pendiente debe llegar en máximo 48 horas, incluso a tu casa si lo autorizas."
+  },
+  {
+   "id": "fuentes",
+   "voz": "Las fuentes: Resolución 1604 de 2013, artículo 1 y 8 y Decreto-ley 019 de 2012, artículo 131. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.",
+   "pantalla": "Las fuentes: Resolución 1604 de 2013, artículo 1 y 8 y Decreto-ley 019 de 2012, artículo 131. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica."
+  },
+  {
+   "id": "cierre",
+   "voz": "Calcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+   "pantalla": "Calcula tu fecha límite gratis en tramitia.org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo."
+  }
+ ],
+ "texto": "¿Te entregaron solo la mitad del medicamento y te dijeron que lo demás no ha llegado? Quédate, porque hay un plazo.\n\nSofía va a la farmacia por la fórmula de su mamá y le entregan la mitad. Le dicen: lo demás, no ha llegado.\n\nPrimero: la farmacia debe registrar la cantidad que te formularon y la cantidad que te entregaron. Lo dice la Resolución 1604 de 2013.\n\nSegundo: la EPS tiene máximo 48 horas, contadas desde que fuiste a reclamarlo, para entregar lo que falta.\n\nTercero: si tú lo autorizas, te lo pueden entregar en tu casa o en tu trabajo. Así lo establece el Decreto-ley 019 de 2012, artículo 131.\n\nEn resumen: la farmacia registra lo entregado, y lo pendiente debe llegar en máximo 48 horas, incluso a tu casa si lo autorizas.\n\nLas fuentes: Resolución 1604 de 2013, artículo 1 y 8 y Decreto-ley 019 de 2012, artículo 131. Esta es información general basada en fuentes oficiales. No reemplaza asesoría jurídica ni médica.\n\nCalcula tu fecha límite gratis en tramitía punto org. Guarda este video y compártelo con quien cuide de sus papás. Si conoces a alguien que está pasando por esto, mándaselo.",
+ "palabras": 195
+}
