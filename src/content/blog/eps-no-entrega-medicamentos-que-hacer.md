@@ -1,7 +1,7 @@
 ---
 titulo: "La EPS no entrega los medicamentos: qué hacer y en cuánto tiempo deben entregarlos"
-tituloSeo: "EPS no entrega medicamentos: qué hacer"
-descripcion: "Si la farmacia de la EPS le entregó incompleto un medicamento, la EPS tiene máximo 48 horas para entregar lo pendiente, incluso en su casa. Qué hacer."
+tituloSeo: "EPS no entrega medicamentos: plazo de 48 horas"
+descripcion: "Si la farmacia le entregó incompleto, la EPS tiene máximo 48 horas para darle lo que falta, incluso en su casa. Calcule su plazo y reclame paso a paso."
 palabraClave: "EPS no entrega medicamentos"
 publicado: "2026-11-28"
 categoria: "tramites"

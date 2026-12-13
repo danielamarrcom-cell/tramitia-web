@@ -33,7 +33,7 @@ export const quejaSupersalud: Flujo = {
   tituloCorto: 'Queja ante la Supersalud',
   palabraClave: 'queja ante la Supersalud',
   h1: 'Cómo poner una queja ante la Supersalud',
-  tituloSeo: 'Queja ante la Supersalud: cómo ponerla',
+  tituloSeo: 'Cómo poner una queja ante la Supersalud',
   // Preguntas frecuentes: solo datos registrados en FUENTES.md
   preguntas: [
     { p: '¿Cuándo puedo poner una queja ante la Supersalud?', r: 'Cuando ya le reclamó a la EPS y no le respondió a tiempo o no le resolvió. Si la EPS no responde, puede informar la situación a la Superintendencia Nacional de Salud.' },

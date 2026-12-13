@@ -30,7 +30,6 @@ claves:
   - "La EPS debe cumplir el fallo en máximo 48 horas."
 relacionados:
   - "derechos-del-paciente-frente-a-la-eps"
-  - "como-poner-una-queja-ante-la-supersalud"
 ---
 
 La tutela es el mecanismo que más usan los colombianos para hacer valer su salud: en 2025 se presentaron **cerca de 312.500 tutelas en salud**, y los jueces conceden **cerca del 74,3 %**, según la Defensoría del Pueblo. Y la puede presentar usted mismo.
@@ -73,7 +72,7 @@ Incumplir el fallo de tutela es **desacato**, que se castiga con arresto hasta d
 
 ## Tramitia le ayuda a escribirla
 
-Tramitia le hace preguntas sencillas y arma la tutela en PDF, lista para presentar. Si la tutela es para su mamá o su papá y ellos no pueden presentarla, usted puede hacerlo como **agente oficioso** (artículo 10). Antes de la tutela, si no es urgente, conviene haber hecho el reclamo a la EPS y, si hace falta, [la queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/).
+Tramitia le hace preguntas sencillas y arma la tutela en PDF, lista para presentar. Si la tutela es para su mamá o su papá y ellos no pueden presentarla, usted puede hacerlo como **agente oficioso** (artículo 10). Antes de la tutela, si no es urgente, conviene haber hecho el reclamo a la EPS y, si hace falta, [la queja ante la Supersalud](/salud/queja-supersalud/).
 
 ## Errores comunes
 

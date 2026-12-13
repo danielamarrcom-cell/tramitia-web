@@ -29,7 +29,6 @@ claves:
   - "Ninguno de los tres necesita abogado."
 relacionados:
   - "como-hacer-un-reclamo-a-la-eps"
-  - "como-poner-una-queja-ante-la-supersalud"
   - "como-hacer-una-tutela-de-salud-sin-abogado"
 ---
 
@@ -52,7 +51,7 @@ Se presenta ante la **EPS** por la oficina de atención al usuario, la página w
 
 ## 2. La queja ante la Supersalud: cuando la EPS no responde
 
-La **Superintendencia Nacional de Salud** vigila a las EPS. Si su reclamo no tuvo respuesta o no le resolvieron, puede informarlo allí por el formulario de PQRD, la línea gratuita **01 8000 513 700** o en persona en Bogotá. Vea [cómo poner una queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/).
+La **Superintendencia Nacional de Salud** vigila a las EPS. Si su reclamo no tuvo respuesta o no le resolvieron, puede informarlo allí por el formulario de PQRD, la línea gratuita **01 8000 513 700** o en persona en Bogotá. Vea [cómo poner una queja ante la Supersalud](/salud/queja-supersalud/).
 
 ## 3. La tutela: cuando es urgente o nada funcionó
 

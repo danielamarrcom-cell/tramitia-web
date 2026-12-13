@@ -27,7 +27,6 @@ fuentes:
   - texto: "Supersalud: Abecé del reporte de reclamos en salud (versión 03, octubre de 2024)"
     url: "https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/Abec%C3%A9%20reporte%20PQRD.pdf"
 relacionados:
-  - "como-poner-una-queja-ante-la-supersalud"
   - "la-eps-no-responde-el-reclamo"
   - "como-consultar-los-reclamos-de-su-eps"
 ---
@@ -54,7 +53,7 @@ La **Superintendencia Nacional de Salud** (Supersalud) es la entidad que **vigil
 - **Línea gratuita nacional: 01 8000 513 700.**
 - **En persona:** Carrera 13 n.° 28-08, locales 21 y 22, Bogotá. Lunes a viernes, 8:00 a. m. a 4:00 p. m.
 
-Confirme siempre los canales en la página oficial: a veces tienen mantenimiento. Vea [cómo poner una queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/).
+Confirme siempre los canales en la página oficial: a veces tienen mantenimiento. Vea [cómo poner una queja ante la Supersalud](/salud/queja-supersalud/).
 
 ## Lo que publica: el reporte de reclamos
 

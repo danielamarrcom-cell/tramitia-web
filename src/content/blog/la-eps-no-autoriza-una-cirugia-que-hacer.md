@@ -1,7 +1,7 @@
 ---
 titulo: "La EPS no autoriza una cirugía o un examen: qué hacer"
-tituloSeo: "EPS no autoriza su cirugía: qué dice la ley"
-descripcion: "Si la EPS no autoriza una cirugía, examen o procedimiento, sepa que el trámite lo hace la clínica, no usted. Qué hacer y a quién reclamar, paso a paso."
+tituloSeo: "EPS no autoriza su cirugía: qué hacer y reclamar"
+descripcion: "Si la EPS no autoriza su cirugía o examen, el trámite lo hace la clínica, no usted. Vea los pasos, a quién reclamar y cómo preparar el reclamo gratis."
 palabraClave: "la EPS no autoriza una cirugía"
 publicado: "2026-11-30"
 categoria: "tramites"

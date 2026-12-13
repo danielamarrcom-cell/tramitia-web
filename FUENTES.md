@@ -22,6 +22,11 @@
 | Adulto mayor: persona de **60 años o más** | Ley 1251 de 2008; Ley 1276 de 2009, art. 7 | [Función Pública – Ley 1276](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=34495) (vía búsqueda) | 2026-11-26 |
 | Reclamos ante la EPS: respuesta en máximo **24 h (riesgo vital), 48 h (riesgo priorizado) y 72 h (riesgo simple)**, en **horas corridas** | Supersalud, Circular Externa 2023151000000010-5 de 2023; Concepto 20231600001323481 de 2023 | [Supersalud – preguntas frecuentes](https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes) (actualizada 16/04/2026); [Concepto](https://normograma.supersalud.gov.co/compilacion/docs/concepto_supersalud_1323481_2023.htm) | 2026-11-26 |
 | Si la EPS no responde, se puede informar a la Supersalud | Supersalud, preguntas frecuentes | Ídem | 2026-11-26 |
+| Derecho de petición: toda persona puede presentar peticiones respetuosas y obtener **pronta resolución completa y de fondo**; es **gratis** y **no requiere abogado** | Ley 1755 de 2015, art. 13 | [Alcaldía de Bogotá – texto](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=62152) | 2026-12-13 |
+| El derecho de petición se puede ejercer ante **organizaciones privadas** para garantizar derechos fundamentales | Ley 1755 de 2015, art. 32 | Ídem | 2026-12-13 |
+| Plazos del derecho de petición, salvo norma especial: **15 días** (regla general), **10 días** (documentos e información), **30 días** (consultas), contados desde la recepción. Si no puede responder a tiempo, la entidad debe avisar antes del vencimiento, con un plazo que **no puede exceder el doble** del inicial | Ley 1755 de 2015, art. 14 y parágrafo | Ídem | 2026-12-13 |
+| La petición se puede presentar **verbalmente** (con constancia) **o por escrito** | Ley 1755 de 2015, art. 15 | Ídem | 2026-12-13 |
+| Contenido mínimo de la petición: a quién va, nombre e identificación de quien la presenta, objeto, razones, documentos que anexa y firma cuando aplique | Ley 1755 de 2015, art. 16 | Ídem | 2026-12-13 |
 
 ## Canales oficiales
 

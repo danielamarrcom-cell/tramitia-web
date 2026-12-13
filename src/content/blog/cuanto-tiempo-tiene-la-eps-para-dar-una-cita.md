@@ -1,7 +1,7 @@
 ---
 titulo: "¿Cuánto tiempo tiene la EPS para darme una cita médica?"
-tituloSeo: "Cita médica general EPS: máximo 3 días hábiles"
-descripcion: "La EPS debe darle cita de medicina general en máximo 3 días hábiles y no puede cerrarle la agenda del especialista. Plazos, norma y qué hacer si no cumple."
+tituloSeo: "¿Cuánto tiempo tiene la EPS para dar una cita?"
+descripcion: "La EPS debe darle cita de medicina general en máximo 3 días hábiles y no puede cerrarle la agenda del especialista. Calcule su plazo y vea qué hacer."
 palabraClave: "cuánto tiempo tiene la EPS para dar una cita"
 publicado: "2026-11-28"
 categoria: "tramites"

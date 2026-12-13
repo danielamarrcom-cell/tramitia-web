@@ -154,6 +154,10 @@ function accesoPiloto(request: Request, env: Env): Response | null {
 }
 
 const DOMINIO = 'tramitia.org';
+// Guías del blog que se unieron a otra página (SEO: dos páginas competían por la misma búsqueda).
+const REDIRECCIONES: Record<string, string> = {
+  '/blog/como-poner-una-queja-ante-la-supersalud/': '/salud/queja-supersalud/', // unida el 2026-12-13
+};
 
 const EVENTOS = new Set([
   'vista', 'llegada', 'flujo_inicio', 'flujo_fin', 'pdf', 'imprimir', 'copiar', 'util_si', 'util_no', 'siguiente',
@@ -295,6 +299,8 @@ export default {
     if (env.ENTORNO === 'produccion' && (url.hostname === `www.${DOMINIO}` || (url.hostname === DOMINIO && !https))) {
       return Response.redirect(`https://${DOMINIO}${url.pathname}${url.search}`, 301);
     }
+    const destino = REDIRECCIONES[url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`];
+    if (destino) return Response.redirect(new URL(destino, url).toString(), 301);
     const cerrada = accesoPiloto(request, env);
     if (cerrada) return cabecerasSeguridad(cerrada, https);
     let respuesta: Response;

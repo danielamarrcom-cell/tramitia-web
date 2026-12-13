@@ -20,7 +20,6 @@ fuentes:
     url: "https://www.supersalud.gov.co/"
 relacionados:
   - "eps-con-mas-tutelas-en-colombia"
-  - "como-poner-una-queja-ante-la-supersalud"
 ---
 
 ¿Su EPS tiene muchos reclamos o pocos? No hace falta guiarse por rumores: la Superintendencia Nacional de Salud publica un reporte oficial.
@@ -54,4 +53,4 @@ La Defensoría del Pueblo publica las EPS con más tutelas. Vea la [comparativa 
 
 ## Si usted tiene un problema con su EPS
 
-Su reclamo cuenta. Si la EPS no le responde, puede [poner una queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/), y esa queja entra en estas estadísticas.
+Su reclamo cuenta. Si la EPS no le responde, puede [poner una queja ante la Supersalud](/salud/queja-supersalud/), y esa queja entra en estas estadísticas.

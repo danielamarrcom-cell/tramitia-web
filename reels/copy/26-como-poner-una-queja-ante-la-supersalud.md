@@ -34,7 +34,7 @@ Pon la queja cuando ya reclamaste a la EPS y no te respondió a tiempo o no te r
 
 📜 Fuente oficial: Supersalud – Contáctenos
 
-🔎 Guía completa y calculadora de plazos gratis: tramitia.org/blog/como-poner-una-queja-ante-la-supersalud (enlace en la bio)
+🔎 Guía completa y calculadora de plazos gratis: tramitia.org/salud/queja-supersalud (enlace en la bio)
 
 💾 Guarda este video para cuando lo necesites y compártelo con quien cuide de sus papás.
 
@@ -48,7 +48,7 @@ Información general basada en fuentes oficiales. No reemplaza asesoría jurídi
 - **Título para YouTube Shorts (≤ 70 caracteres):** Cómo poner una queja ante la Supersalud | Tramitia
 - **Texto alternativo de la portada:** Portada de Tramitia con el título «QUEJA ANTE LA SUPERSALUD» y la pregunta «¿Cómo poner una queja ante la Supersalud?».
 - **Nombre del archivo de video:** 26-como-poner-una-queja-ante-la-supersalud.mp4
-- **Guía que respalda el video (incrustar el reel ahí):** tramitia.org/blog/como-poner-una-queja-ante-la-supersalud (publicada 2026-11-28)
+- **Guía que respalda el video (incrustar el reel ahí):** tramitia.org/salud/queja-supersalud (la guía del blog se unió a esta página el 2026-12-13)
 - **Comentario fijado:** «Fuente: Supersalud – Contáctenos. Guía completa en tramitia.org»
 
 ## Antes de publicar

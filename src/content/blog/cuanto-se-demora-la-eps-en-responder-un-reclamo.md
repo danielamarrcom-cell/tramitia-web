@@ -22,7 +22,6 @@ fuentes:
 calculadora: "reclamo"
 relacionados:
   - "como-hacer-un-reclamo-a-la-eps"
-  - "como-poner-una-queja-ante-la-supersalud"
 ---
 
 Después de radicar un reclamo, la pregunta es: ¿cuánto hay que esperar? La Superintendencia Nacional de Salud fijó plazos según el riesgo.
@@ -53,4 +52,4 @@ Vea [cómo hacer un reclamo a la EPS](/blog/como-hacer-un-reclamo-a-la-eps/) par
 
 ## Si el plazo se vence
 
-Con el número de radicado en la mano, puede [poner una queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/). Tramitia le calcula la fecha y hora en que vence el plazo de su reclamo.
+Con el número de radicado en la mano, puede [poner una queja ante la Supersalud](/salud/queja-supersalud/). Tramitia le calcula la fecha y hora en que vence el plazo de su reclamo.

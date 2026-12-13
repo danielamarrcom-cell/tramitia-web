@@ -58,6 +58,8 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 
 **Datos estructurados de cada guía:** `BlogPosting` (titular, descripción, fechas, autor «Equipo Tramitia», editor con logo, palabra clave, sección, número de palabras, citas de las fuentes), `WebPage`, `BreadcrumbList` y `FAQPage`. El blog tiene `Blog`. Todas las páginas indexables tienen `WebPage`.
 
+> 2026-12-13: la guía «Cómo poner una queja ante la Supersalud» se unió a /salud/queja-supersalud/ (redirección 301 en el Worker), porque las dos páginas competían por la misma búsqueda en Search Console.
+
 ## Grupos de temas (clusters)
 
 | Grupo | Guía principal | Trámite al que lleva |
@@ -78,7 +80,6 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | 2026-11-28 | ¿Cuánto tiempo tiene la EPS para darme una cita médica? | cuánto tiempo tiene la EPS para dar una cita |
 | 2026-11-28 | La EPS no entrega los medicamentos: qué hacer | EPS no entrega medicamentos |
 | 2026-11-28 | Cómo hacer un reclamo a la EPS paso a paso | cómo hacer un reclamo a la EPS |
-| 2026-11-28 | Cómo poner una queja ante la Supersalud | queja ante la Supersalud |
 | 2026-11-28 | Cómo hacer una tutela de salud sin abogado | tutela de salud sin abogado |
 | 2026-11-28 | EPS con más tutelas en Colombia (comparativa) | EPS con más tutelas |
 | 2026-11-28 | Reclamo, queja o tutela: diferencias (comparativa) | diferencia entre reclamo, queja y tutela |
@@ -97,6 +98,7 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | 2026-12-11 | Pedir cita por teléfono o internet | pedir cita EPS por teléfono o internet |
 | 2026-12-12 | Tutelas en salud: cifras 2023-2025 (comparativa) | tutelas en salud en Colombia cifras |
 | 2026-12-13 | La salud es un derecho fundamental (Ley 1751) | salud derecho fundamental Ley 1751 |
+| 2026-12-13 | Derecho de petición a la EPS | derecho de petición EPS |
 | 2026-12-14 | Medidas provisionales en la tutela | medidas provisionales tutela salud |
 | 2026-12-15 | Autorización de cita con especialista: 5 días | autorización cita especialista EPS plazo |
 | 2026-12-16 | Qué escribir en un reclamo a la EPS | modelo de reclamo a la EPS |

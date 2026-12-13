@@ -25,6 +25,7 @@ const NORMAS_VERIFICADAS = [
   'Ley 1581 de 2012',
   'Ley 1712 de 2014',
   'Ley 1966 de 2019',
+  'Ley 1755 de 2015',
 ];
 const CIRCULARES_VERIFICADAS = ['2023151000000010-5'];
 

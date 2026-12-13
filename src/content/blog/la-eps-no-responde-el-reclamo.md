@@ -29,7 +29,6 @@ fuentes:
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
 relacionados:
   - "cuanto-se-demora-la-eps-en-responder-un-reclamo"
-  - "como-poner-una-queja-ante-la-supersalud"
   - "reclamo-queja-o-tutela-diferencias"
 ---
 
@@ -53,7 +52,7 @@ Si la EPS no responde a tiempo, puede **informar la situación a la Superintende
 - Línea gratuita nacional **01 8000 513 700**.
 - En persona en la **Carrera 13 n.° 28-08, Bogotá**.
 
-Lleve el **número de radicado** del reclamo y la **fecha**. Vea [cómo poner una queja ante la Supersalud](/blog/como-poner-una-queja-ante-la-supersalud/).
+Lleve el **número de radicado** del reclamo y la **fecha**. Vea [cómo poner una queja ante la Supersalud](/salud/queja-supersalud/).
 
 ## Paso 3: si es urgente, la tutela
 
