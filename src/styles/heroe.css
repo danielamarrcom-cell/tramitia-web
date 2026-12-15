@@ -66,6 +66,8 @@
 @media (max-width: 560px) {
   .conversacion__pie { flex-direction: column-reverse; align-items: stretch; }
   .conversacion__pie .boton { width: 100%; }
+  /* En columna, la base de 16rem se volvía altura y dejaba un hueco blanco bajo la nota */
+  .conversacion__nota { flex: none; }
 }
 
 .heroe__ayuda { margin: 2rem auto 0; max-width: 40rem; font-size: 0.94rem; color: var(--tinta-suave); }
