@@ -27,6 +27,7 @@
 | Plazos del derecho de petición, salvo norma especial: **15 días** (regla general), **10 días** (documentos e información), **30 días** (consultas), contados desde la recepción. Si no puede responder a tiempo, la entidad debe avisar antes del vencimiento, con un plazo que **no puede exceder el doble** del inicial | Ley 1755 de 2015, art. 14 y parágrafo | Ídem | 2026-12-13 |
 | La petición se puede presentar **verbalmente** (con constancia) **o por escrito** | Ley 1755 de 2015, art. 15 | Ídem | 2026-12-13 |
 | Contenido mínimo de la petición: a quién va, nombre e identificación de quien la presenta, objeto, razones, documentos que anexa y firma cuando aplique | Ley 1755 de 2015, art. 16 | Ídem | 2026-12-13 |
+| Autorizaciones (desde 2025-2026): la solicitud de atención electiva la hace **el prestador**, sin trasladarla al paciente o acudiente; la EPS responde en máximo **2 días calendario** (atención prioritaria o población de especial protección) y **5 días calendario** (electiva no prioritaria); después de urgencias sin egreso, **2 horas**. Deroga la Res. 4331 de 2012 desde el 1 de abril de 2026 | Res. 2335 de 2023, arts. 8, 9 y 20 (modificada por la Res. 1886 de 2024) | [Normograma Supersalud](https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsaludps_2335_2023.htm) | 2026-12-15 |
 
 ## Canales oficiales
 
@@ -38,6 +39,12 @@
 | Supersalud – presencial | Carrera 13 n.° 28-08, locales 21 y 22, Bogotá; lunes a viernes, 8:00 a. m. a 4:00 p. m. | Ídem | 2026-11-26 |
 | Tutela en línea (Rama Judicial) | https://procesojudicial.ramajudicial.gov.co/TutelaEnLinea (responde 200) | Portal oficial | 2026-11-26 |
 | Defensoría del Pueblo | https://www.defensoria.gov.co/ | Portal oficial | 2026-11-26 |
+| Comfamiliar Risaralda – WhatsApp de citas médicas (bot con formulario) | 317 244 9933 (botón «Agenda tu cita médica») | [Comfamiliar – salud](https://www.comfamiliar.com/salud) | 2026-12-15 |
+| Comfamiliar Risaralda – conmutador clínico | (606) 313 8700 | Ídem | 2026-12-15 |
+| Salud Total – WhatsApp de direccionamientos para Valle del Cauca, Risaralda y Quindío | 333 033 4094 («exclusiva para la radicación de direccionamientos») | [Salud Total – preguntas frecuentes del 11 de septiembre de 2026](https://saludtotal.com.co/wp-content/uploads/2026/09/Preguntas-Frecuentes-Situacion-11-septiembre-2026.pdf) | 2026-12-15 |
+| Salud Total – direccionamientos por Oficina Virtual y app (menús «Solicitar Servicio», «Generar Direccionamiento», «Consultar Estado Solicitudes») | — | [Salud Total – Direccionamientos](https://saludtotal.com.co/direccionamientos/) | 2026-12-15 |
+| Salud Total – Línea Total nacional y PQRD | 018000 114524, opción 7 para PQRD | [Salud Total – cómo radicar una PQRD](https://saludtotal.com.co/plan-de-beneficios-en-salud/como-radicar-pqrd-salud-total-eps-s/) | 2026-12-15 |
+| Salud Total – Centro de Soluciones de Pereira (Av. 30 de Agosto) | **Cerrado** tras el sismo de agosto de 2026 | Preguntas frecuentes del 11 de septiembre de 2026 | 2026-12-15 |
 
 > Nota: en octubre de 2026 la Supersalud suspendió temporalmente sus canales digitales de PQRD por mantenimiento ([Blu Radio](https://www.bluradio.com/nacion/supersalud-suspendera-temporalmente-sus-servicios-de-pqrd-estas-son-las-fechas-rg10)). La web siempre invita a confirmar en el sitio de la Supersalud.
 
@@ -86,5 +93,6 @@ Fuente leída: [Función Pública](https://www.funcionpublica.gov.co/eva/gestorn
 
 ## Pendiente de verificar (no se publica hasta verificar)
 
-- Resolución 4331 de 2012 (plazos de autorizaciones de servicios electivos y prioritarios): la fuente oficial no cargó. **La web no muestra esos plazos.**
+- Resolución 4331 de 2012: derogada desde el 1 de abril de 2026 por la Res. 2335 de 2023 (ver tabla de Salud).
+- Salud Total – número de WhatsApp de Pablo: dos fuentes de Salud Total dan números distintos (3107737993 y 3107379939). **La web no lo publica**; remite a la página de canales.
 - Decreto 333 de 2021 (reparto de tutelas): la web dice solo que la oficina de reparto asigna el juez.

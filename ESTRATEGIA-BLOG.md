@@ -51,6 +51,7 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | `claves` | 3 a 5 puntos clave («Lo que debe saber en 30 segundos») |
 | `calculadora` | `cita`, `autorizacion`, `medicamento` o `reclamo`: calculadora de plazo dentro de la guía |
 | Final del cuerpo | Sección «Errores comunes» (consejos prácticos, sin datos nuevos) |
+| Capturas (opcional) | En `public/imagenes/guias/`, WebP de 720 px de ancho, recortadas sin barra de estado ni datos personales (nombres, números, documentos, salud); formularios siempre vacíos. Texto alternativo que describa lo que se ve |
 
 **Lo que cada guía suma para posicionar a Tramitia (plantilla, automático):** respuesta corta, puntos clave, calculadora de plazos (en el navegador), bloque «Resuélvalo con Tramitia» con el trámite, «Cómo hacemos esta guía» (confianza para Google), fuentes oficiales, «¿Le sirvió esta guía?» y compartir por WhatsApp (contadores anónimos `guia_util_si`, `guia_util_no`, `compartir`, `calculadora` con la página), barra de lectura e índice que marca la sección actual.
 
@@ -72,7 +73,7 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | Comparativas y datos | EPS con más tutelas en Colombia | — |
 | Familias | Cómo ayudar a sus papás con la EPS | Para familias |
 
-## Calendario publicado (41 guías)
+## Calendario publicado (43 guías)
 
 | Fecha | Guía | Palabra clave |
 |---|---|---|
@@ -101,6 +102,8 @@ Igual que Barda: las guías se escriben por adelantado con su fecha y el sitio l
 | 2026-12-13 | Derecho de petición a la EPS | derecho de petición EPS |
 | 2026-12-14 | Medidas provisionales en la tutela | medidas provisionales tutela salud |
 | 2026-12-15 | Autorización de cita con especialista: 5 días | autorización cita especialista EPS plazo |
+| 2026-12-15 | Cita con especialista en Comfamiliar Risaralda por WhatsApp (con capturas del chat) | cita Comfamiliar Risaralda WhatsApp |
+| 2026-12-15 | Autorizaciones en Salud Total: el direccionamiento | autorización Salud Total direccionamiento |
 | 2026-12-16 | Qué escribir en un reclamo a la EPS | modelo de reclamo a la EPS |
 | 2026-12-17 | Tutela verbal | tutela verbal |
 | 2026-12-18 | Defensoría y Personería: ayuda con la tutela | Defensoría del Pueblo tutela salud |
@@ -127,7 +130,7 @@ Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato
 - Reembolso de medicamentos que la EPS no entregó (verificar la norma vigente).
 - Portabilidad y traslado de EPS (verificar la norma vigente).
 - Régimen contributivo y subsidiado: diferencias (verificar).
-- Plazos de autorizaciones de servicios (Resolución 4331 de 2012: hoy NO verificada).
+- Plazos de autorizaciones de servicios: la Resolución 2335 de 2023 ya está verificada (reemplazó a la 4331 de 2012). Ojo: para citas con especialista la web usa los 5 días hábiles de la Res. 1552 de 2013; revisar si conviene unificar.
 - Una guía por EPS grande («Nueva EPS: cómo reclamar…») solo con canales oficiales verificados de cada EPS.
 
 **Ritmo:** una guía diaria. Para no quedarse sin guías, programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2026-12-31).

@@ -61,6 +61,9 @@ a.etiqueta-cat:hover { background: rgb(35 163 216 / 0.18); }
 .prosa a { font-weight: 600; }
 .prosa blockquote { margin: 1.6rem 0; padding: 1rem 1.3rem; border-radius: var(--radio); background: var(--azul-claro); border: 1px solid var(--borde-marca); }
 .prosa blockquote p { margin: 0; }
+.prosa blockquote p + p { margin-top: 0.35rem; }
+/* Capturas de pantalla (WhatsApp, formularios): angostas como un celular y centradas */
+.prosa img { display: block; width: 100%; max-width: 360px; height: auto; margin: 1.4rem auto; border-radius: var(--radio); border: 1px solid var(--borde-suave); box-shadow: 0 8px 24px rgba(15, 40, 80, 0.08); }
 .prosa table { width: 100%; margin: 1.4rem 0; border-collapse: separate; border-spacing: 0; font-size: 0.94rem; border: 1px solid var(--borde-suave); border-radius: var(--radio); overflow: hidden; }
 /* En celular, las tablas anchas se desplazan de lado sin romper la página */
 @media (max-width: 640px) { .prosa table { display: block; overflow-x: auto; } }
@@ -240,3 +243,17 @@ a.tarjeta-guia:hover .tarjeta-guia__flecha { background: var(--degradado-marca);
 .boton--whatsapp { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--whatsapp); }
 .boton--whatsapp svg { color: var(--whatsapp); }
 .boton--whatsapp:hover { background: #effaf3; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--whatsapp); }
+
+/* Animaciones «motion» de las guías: video corto sin sonido, vertical */
+.prosa video.motion {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 1.4rem auto;
+  border-radius: var(--radio);
+  border: 1px solid var(--borde-suave);
+  background: var(--fondo-suave);
+  box-shadow: 0 8px 24px rgba(15, 40, 80, 0.08);
+}
