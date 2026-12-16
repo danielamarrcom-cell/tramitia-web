@@ -393,3 +393,6 @@ a.tarjeta:hover .icono-tile { background: var(--degradado-marca); color: #fff; }
   .hoja { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
   a { color: #000; }
 }
+
+/* Video explicativo horizontal (página en inglés) */
+.video-explicativo { display: block; width: 100%; height: auto; border-radius: 1rem; background: var(--fondo-suave); box-shadow: 0 18px 48px rgba(16, 42, 67, 0.12); }

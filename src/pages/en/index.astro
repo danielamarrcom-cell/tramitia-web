@@ -34,6 +34,18 @@ const ux = [
   'Built for the family too: an adult child can do it with a parent, side by side or by sharing the link.',
 ];
 
+const sistema = [
+  { cifra: '52.4 million', texto: 'people affiliated to the health system at the end of 2025. Almost everyone is covered on paper.' },
+  { cifra: '28', texto: 'EPS, the health insurers, authorized to operate in 2025. Each one has its own network, forms and channels.' },
+  { cifra: '10,839', texto: 'IPS, the clinics, hospitals and labs that deliver care, registered in June 2025. 332 closed in the first half of that year.' },
+];
+
+const tutelas = [
+  { cifra: '312,500', texto: 'tutelas filed to protect the right to health in 2025, up 18% from 2024. That is more than 850 a day.' },
+  { cifra: '26.4%', texto: 'of those tutelas were about specialist appointments, the most common reason.' },
+  { cifra: '23.6%', texto: 'were about medicines, the second most common reason.' },
+];
+
 const poblacion = [
   { cifra: '7.9 million', texto: 'people aged 60 or older in Colombia in 2024, 15% of the population.' },
   { cifra: '10.3 million', texto: 'by 2036, the first year Colombia will have more people over 60 than children under 15.' },
@@ -47,6 +59,10 @@ const brecha = [
 ];
 
 const fuentes = [
+  { texto: 'La República, 28 January 2026, on Ministry of Health affiliation figures for December 2025', url: 'https://www.larepublica.co/empresas/el-gobierno-tiene-a-cargo-mas-de-64-de-los-afiliados-al-sistema-de-salud-4313767' },
+  { texto: 'Infobae, 9 July 2025, on the 28 EPS authorized by the Ministry of Health', url: 'https://www.infobae.com/colombia/2025/07/09/solo-28-eps-estan-autorizadas-para-funcionar-en-colombia-en-2025-segun-el-ministerio-de-salud-este-es-el-listado-actualizado/' },
+  { texto: 'ConsultorSalud, 8 October 2025, on the UNIPS report on registered and closed IPS', url: 'https://consultorsalud.com/unips-primer-semestre-de-2025-cerraron-332-ips/' },
+  { texto: 'El Espectador, 23 April 2026, on the Defensoría del Pueblo report on health tutelas in 2025', url: 'https://www.elespectador.com/salud/tutelas-en-salud-aumentaron-en-un-1792-en-2025-defensoria/' },
   { texto: 'DANE, Indicadores básicos de tenencia y uso de TIC en hogares y personas, 2025 (internet and computer use by age)', url: 'https://www.dane.gov.co/files/operaciones/TICH/bol-TICH-2025.pdf' },
   { texto: 'DANE, ENTIC Hogares 2024 (reasons for not using the internet; messaging and video calls)', url: 'https://www.dane.gov.co/files/operaciones/ENTIC/bol-ENTICHogares-2024.pdf' },
   { texto: 'Ministerio de Salud, Boletín de personas mayores, December 2024 (DANE population figures for 2024)', url: 'https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/PS/boletines-personas-mayores-dic-2024.pdf' },
@@ -79,13 +95,55 @@ const plan = [
     </p>
   </CabeceraPagina>
 
-  <section class="seccion" aria-labelledby="titulo-por-que">
+  <section class="seccion" aria-labelledby="titulo-video">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <p class="antetitulo">In under two minutes</p>
+        <h2 id="titulo-video">The story behind Tramitia, <span class="resaltado">and what it does</span></h2>
+      </div>
+      <video class="video-explicativo" controls muted playsinline preload="none" width="1920" height="1080" poster="/videos/motion/tramitia-en.jpg" aria-label="Silent animation, 1 minute 44 seconds: why getting health care in Colombia is so hard, why older people are left behind online, and how Tramitia helps with medicines, deadlines, tutelas, privacy and large, simple screens.">
+        <source src="/videos/motion/tramitia-en.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </section>
+
+  <section class="seccion seccion--suave" aria-labelledby="titulo-por-que">
     <div class="contenedor documento-legal">
       <p class="antetitulo">Why it exists</p>
       <h2 id="titulo-por-que">Getting care you already have a right to should not take a lawyer in the family</h2>
       <p>In Colombia, getting care you are already entitled to often means fighting your EPS, the health insurer: appointments that never come, medicines delivered by halves, surgeries that are never authorized. The law sets clear deadlines, but people over 50, and the adult children who help them, rarely know them. Many end up filing a tutela, a constitutional lawsuit, just to be heard.</p>
       <p>Tramitia comes from my own life. For years I have managed appointments and health paperwork for my parents, grandparents, aunts, uncles and in-laws, because they could not get through the system alone. Tramitia puts everything I learned in one place, explained for older people, with type and buttons they can use on their own phone, or with their children.</p>
       <p>Tramitia is an independent non-profit project. It is not a government agency and it is not sold to health insurers: it works on the patient's side.</p>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-sistema">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <p class="antetitulo">The maze</p>
+        <h2 id="titulo-sistema">A health system <span class="resaltado">almost no one can navigate alone</span></h2>
+        <p>Colombia covers almost everyone on paper. In practice, getting care depends on knowing which insurer, which clinic, which form and which deadline applies to you.</p>
+      </div>
+      <ul class="tarjetas tarjetas--centradas">
+        {sistema.map((c) => (
+          <li class="tarjeta">
+            <span class="numero-grande resaltado">{c.cifra}</span>
+            <span class="tarjeta__texto">{c.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="rejilla__titulo">People sue to get care they already have a right to</h3>
+      <ul class="tarjetas tarjetas--centradas">
+        {tutelas.map((c) => (
+          <li class="tarjeta">
+            <span class="numero-grande resaltado">{c.cifra}</span>
+            <span class="tarjeta__texto">{c.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="documento-legal">
+        <p>According to the Defensoría del Pueblo, Colombia's human rights ombudsman, health tutelas were 34% of all tutelas filed in the country in 2025. A tutela is meant to be a last resort. For many families it has become the only way to get an appointment or a medicine.</p>
+      </div>
     </div>
   </section>
 
@@ -113,7 +171,9 @@ const plan = [
           </li>
         ))}
       </ul>
+      <h3 class="rejilla__titulo">Digital-only access is the new discrimination</h3>
       <div class="documento-legal">
+        <p>When appointments, claims and complaints move to websites, apps and online forms, the people who need care most are the ones shut out. Nobody decided to exclude them. It happens because each new channel assumes a computer, an email address and confidence with digital forms.</p>
         <p>Health paperwork in Colombia has moved to insurer websites, apps and online forms that assume a computer, an email address and confidence with digital forms. Many older people depend on a son or daughter to get through them, and many simply give up. Meanwhile, messaging is the one digital habit almost everyone shares: 87% of Colombians who use the internet use it for messaging or video calls (DANE, 2024), and WhatsApp is the most used app for both calls and messages (CRC, 2025).</p>
       </div>
     </div>
