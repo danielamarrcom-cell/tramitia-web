@@ -15,8 +15,11 @@ interface Props {
   palabraClave?: string;
   /** Fecha (AAAA-MM-DD) en que se revisó el contenido con las fuentes oficiales. */
   revisado?: string;
+  /** Idioma de la página. Casi todo el sitio está en español; 'en' es para la página en inglés (/en/). */
+  idioma?: 'es' | 'en';
 }
-const { titulo, descripcion, indexar = true, jsonLd, palabraClave, revisado } = Astro.props;
+const { titulo, descripcion, indexar = true, jsonLd, palabraClave, revisado, idioma = 'es' } = Astro.props;
+const ingles = idioma === 'en';
 const canonica = new URL(Astro.url.pathname, Astro.site).toString();
 const tituloCompleto = titulo.includes('Tramitia') ? titulo : `${titulo} | Tramitia`;
 // Datos estructurados de cada página (WebPage), enlazados con el sitio y la organización del inicio.
@@ -27,7 +30,7 @@ const pagina = {
   url: canonica,
   name: tituloCompleto,
   description: descripcion,
-  inLanguage: 'es-CO',
+  inLanguage: ingles ? 'en' : 'es-CO',
   isPartOf: { '@id': 'https://tramitia.org/#sitio' },
   publisher: { '@id': 'https://tramitia.org/#organizacion' },
   ...(palabraClave ? { keywords: palabraClave } : {}),
@@ -35,7 +38,7 @@ const pagina = {
 };
 ---
 <!doctype html>
-<html lang="es-CO">
+<html lang={ingles ? 'en' : 'es-CO'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,21 +55,21 @@ const pagina = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tramitia" />
-    <meta property="og:locale" content="es_CO" />
+    <meta property="og:locale" content={ingles ? 'en_US' : 'es_CO'} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={new URL('/og.png', Astro.site).toString()} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Logo de Tramitia sobre el degradado verde y azul de la marca" />
+    <meta property="og:image:alt" content={ingles ? 'Tramitia logo on the green and blue brand gradient' : 'Logo de Tramitia sobre el degradado verde y azul de la marca'} />
     <meta name="twitter:card" content="summary_large_image" />
     <script src="/js/preferencias.js" is:inline></script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {indexar && <script type="application/ld+json" set:html={JSON.stringify(pagina)} />}
   </head>
   <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="saltar" href="#contenido">{ingles ? 'Skip to content' : 'Saltar al contenido'}</a>
     <Encabezado />
     <main id="contenido" tabindex="-1">
       <slot />
