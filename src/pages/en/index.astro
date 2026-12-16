@@ -25,6 +25,36 @@ const privacidad = [
   'A strict Content Security Policy only lets the page talk to tramitia.org.',
 ];
 
+const ux = [
+  'Large text by default (18 px), and a button at the top of every page to make it bigger.',
+  'One question at a time, in plain Spanish. You do not need to know what the procedure is called.',
+  'Big buttons and high contrast, designed first for a basic Android phone, not a computer.',
+  'Narrated video guides for people who prefer to listen rather than read.',
+  'No animations for people who turn them off on their phone, and no pop-ups or cookie banners.',
+  'Built for the family too: an adult child can do it with a parent, side by side or by sharing the link.',
+];
+
+const poblacion = [
+  { cifra: '7.9 million', texto: 'people aged 60 or older in Colombia in 2024, 15% of the population.' },
+  { cifra: '10.3 million', texto: 'by 2036, the first year Colombia will have more people over 60 than children under 15.' },
+  { cifra: '13.7 million', texto: 'by 2050, almost one in four Colombians (24.6%).' },
+];
+
+const brecha = [
+  { cifra: '63%', texto: 'of people aged 55 or older used the internet in 2025, against 91% of people aged 25 to 54.' },
+  { cifra: '14%', texto: 'of people aged 55 or older use a computer. For them, the phone is the screen.' },
+  { cifra: '56%', texto: 'of Colombians who do not use the internet say the reason is that they do not know how.' },
+];
+
+const fuentes = [
+  { texto: 'DANE, Indicadores básicos de tenencia y uso de TIC en hogares y personas, 2025 (internet and computer use by age)', url: 'https://www.dane.gov.co/files/operaciones/TICH/bol-TICH-2025.pdf' },
+  { texto: 'DANE, ENTIC Hogares 2024 (reasons for not using the internet; messaging and video calls)', url: 'https://www.dane.gov.co/files/operaciones/ENTIC/bol-ENTICHogares-2024.pdf' },
+  { texto: 'Ministerio de Salud, Boletín de personas mayores, December 2024 (DANE population figures for 2024)', url: 'https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/PS/boletines-personas-mayores-dic-2024.pdf' },
+  { texto: 'La República, 24 April 2026, on DANE projections for 2036', url: 'https://www.larepublica.co/especiales/una-colombia-mas-vieja/desde-2036-habra-mas-adultos-mayores-de-60-anos-que-ninos-entre-cero-y-14-anos-4378345' },
+  { texto: 'Portafolio, 31 August 2026, on DANE projections for 2050', url: 'https://www.portafolio.co/mis-finanzas/jubilacion/colombia-tendra-13-7-millones-de-adultos-mayores-en-2050-cada-vez-habra-menos-personas-para-cuidarlos-501532' },
+  { texto: 'El Tiempo, 16 April 2026, on the CRC study of messaging apps in Colombia (2025)', url: 'https://www.eltiempo.com/economia/sectores/el-79-de-colombianos-ya-mueve-su-dinero-por-aplicaciones-pero-4-de-cada-10-aun-prefieren-llamar-asi-cambian-los-habitos-de-comunicacion-en-el-pais-3548343' },
+];
+
 const plan = [
   { etapa: 'Q1 · June to August 2027', texto: 'Co-design sessions with 30 older adults and caregivers in Pereira, usability tests of the six health flows, all health deadlines published as an open dataset, and the code published under an open-source license.' },
   { etapa: 'Q2 · September to November 2027', texto: 'Test an open medical model that runs entirely on the phone, such as MedGemma 2, with older adults, with every answer tied to an official source. Launch the pensions module and share early results at MozFest.' },
@@ -59,7 +89,37 @@ const plan = [
     </div>
   </section>
 
-  <section class="seccion seccion--suave" aria-labelledby="titulo-que-hace">
+  <section class="seccion seccion--suave" aria-labelledby="titulo-cifras">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <p class="antetitulo">The numbers</p>
+        <h2 id="titulo-cifras">Colombia is aging fast, <span class="resaltado">and online paperwork leaves older people behind</span></h2>
+        <p>Under Colombian law, a "persona mayor" is anyone aged 60 or older. Official projections from DANE, the national statistics office, show how fast that group is growing.</p>
+      </div>
+      <ul class="tarjetas tarjetas--centradas">
+        {poblacion.map((c) => (
+          <li class="tarjeta">
+            <span class="numero-grande resaltado">{c.cifra}</span>
+            <span class="tarjeta__texto">{c.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="rejilla__titulo">The digital gap</h3>
+      <ul class="tarjetas tarjetas--centradas">
+        {brecha.map((c) => (
+          <li class="tarjeta">
+            <span class="numero-grande resaltado">{c.cifra}</span>
+            <span class="tarjeta__texto">{c.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="documento-legal">
+        <p>Health paperwork in Colombia has moved to insurer websites, apps and online forms that assume a computer, an email address and confidence with digital forms. Many older people depend on a son or daughter to get through them, and many simply give up. Meanwhile, messaging is the one digital habit almost everyone shares: 87% of Colombians who use the internet use it for messaging or video calls (DANE, 2024), and WhatsApp is the most used app for both calls and messages (CRC, 2025).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-que-hace">
     <div class="contenedor">
       <div class="seccion__cabeza">
         <p class="antetitulo">What it does</p>
@@ -75,6 +135,15 @@ const plan = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--suave" aria-labelledby="titulo-ux">
+    <div class="contenedor documento-legal">
+      <p class="antetitulo">Designed for older adults</p>
+      <h2 id="titulo-ux">UX and UI built around how older people actually use a phone</h2>
+      <p>Most government and insurer sites are designed for people who already know the system. Tramitia starts from the other end: someone in their 60s or 70s, on a phone, who does not know the name of what they need.</p>
+      <ul class="lista-check">{ux.map((x) => <li><Icono nombre="check" />{x}</li>)}</ul>
     </div>
   </section>
 
@@ -136,8 +205,11 @@ const plan = [
       <h2 id="titulo-plan">What I would do with the Mozilla Fellowship</h2>
       <p>Over 12 months, I would expand Tramitia from health to pensions and subsidies, co-designed with older adults and caregivers in Pereira, and turn it into open, citizen-side infrastructure for exercising rights that other Latin American countries can copy.</p>
       <ul>{plan.map((p) => <li><strong>{p.etapa}:</strong> {p.texto}</li>)}</ul>
+      <h3>Where Tramitia is going: voice and chat on WhatsApp</h3>
+      <p>The long-term goal is to bring Tramitia to the tools older people and their families already use every day, like WhatsApp, so they can manage everything by voice note and chat instead of web forms. Someone could send a voice message saying "my EPS still has not given me the appointment" and get back the deadline, the next step and the document, or a family member could do it for them.</p>
+      <p>That move comes once there is funding and a strong framework for personal and health data in place, because a chat channel means messages pass through a third-party platform. The on-device model tested during the Fellowship is the first step: it shows whether people can describe their problem in their own words while their data stays on their phone.</p>
       <h3>After the Fellowship</h3>
-      <p>Tramitia needs a sustainable model that keeps it free for users. The next step is a partnership with organizations that serve older adults, such as cajas de compensación, senior centers or a foundation, to fund assisted use and new modules. A WhatsApp channel could follow, but only with funding and a strong framework for personal and health data in place first.</p>
+      <p>Tramitia needs a sustainable model that keeps it free for users. The next step is a partnership with organizations that serve older adults, such as cajas de compensación, senior centers or a foundation, to fund assisted use, new modules and the voice and chat channel.</p>
     </div>
   </section>
 
@@ -147,6 +219,10 @@ const plan = [
       <h2 id="titulo-contacto">Who is behind Tramitia</h2>
       <p>Tramitia was designed and built by Daniela Marín Ramírez, a product manager in Pereira, Colombia, with more than nine years building digital products in AI, health and education.</p>
       <p>Write to <a href="mailto:info@tramitia.org">info@tramitia.org</a>.</p>
+      <section class="fuentes" aria-labelledby="titulo-fuentes">
+        <h2 id="titulo-fuentes">Sources for the numbers</h2>
+        <ol>{fuentes.map((f) => <li><a href={f.url} rel="noopener noreferrer">{f.texto}</a></li>)}</ol>
+      </section>
     </div>
   </section>
 </Base>
