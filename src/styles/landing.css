@@ -419,3 +419,5 @@
 .landing .arriba svg{width:1.5rem;height:1.5rem}
 .landing .arriba:hover,.landing .arriba:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px -6px #0b3b5c99,0 2px 4px #0b3b5c33}
 .landing .arriba[hidden]{display:none}
+
+.landing .acciones{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}

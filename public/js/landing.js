@@ -12,7 +12,7 @@
         { n: 1.5, color: '#0a75b6', answer: '7,9 millones tienen 60 años o más.', detail: 'Son el 15 % del país.', src: 'Cada figura es uno de cada diez colombianos. DANE.' },
         { n: 7.4, color: '#0a7d69', answer: '7 de cada 10 habían ido a un servicio de salud en el último mes.', detail: 'El 85 % vive con más de una condición crónica. Por alguien de 75, el sistema paga casi 5 veces más que por un adulto joven.', src: 'Personas de 60+: encuesta SABE, Minsalud, 2015. Pago por persona: UPC 2026.' },
         { n: 3.7, color: '#8a5a00', answer: 'Casi 4 de cada 10 no usan internet.', detail: 'Y las EPS y las IPS ya atienden por apps y web. Para una cita en línea le pueden pedir:', src: 'Personas de 55 años o más. DANE, 2025. La lista es un ejemplo.', chips: true },
-        { answer: 'Quien más necesita la salud es quien menos puede pedirla sin ayuda.', detail: 'Cuando nada funciona, queda la tutela.', src: 'Tutelas de 2025, de todas las edades. Defensoría del Pueblo.' }
+        { answer: 'Quien más necesita la salud es quien menos puede pedirla sin ayuda.', detail: 'En 2025 hubo unas 312.500 tutelas de salud, 18 % más que en 2024. Las EPS conocen los plazos; la mayoría de los pacientes no.', src: 'Tutelas de 2025, de todas las edades. Defensoría del Pueblo.' }
       ],
       temas: {
         salud: ['Salud', 'Citas, medicamentos, autorizaciones, reclamos, quejas y tutelas.'],
@@ -35,7 +35,7 @@
         { n: 1.5, color: '#0a75b6', answer: '7.9 million people are 60 or older.', detail: 'That is 15% of the country.', src: 'Each figure is one in ten Colombians. DANE.' },
         { n: 7.4, color: '#0a7d69', answer: '7 in 10 had used a health service in the last month.', detail: '85% live with more than one chronic condition. For someone aged 75, the system pays almost 5 times more than for a young adult.', src: 'People 60+: SABE survey, Ministry of Health, 2015. Payment per person: UPC 2026.' },
         { n: 3.7, color: '#8a5a00', answer: 'Almost 4 in 10 do not use the internet.', detail: 'And EPS and IPS already serve people by app and web. To book an online appointment they may ask for:', src: 'People aged 55 or older. DANE, 2025. The list is an example.', chips: true },
-        { answer: 'Those who need health care most are those who can least ask for it without help.', detail: 'When nothing works, there is the tutela.', src: 'Tutelas in 2025, all ages. Defensoría del Pueblo.' }
+        { answer: 'Those who need health care most are those who can least ask for it without help.', detail: 'In 2025 there were about 312,500 health tutelas, 18% more than in 2024. Health insurers (EPS) know the deadlines; most patients do not.', src: 'Tutelas in 2025, all ages. Defensoría del Pueblo.' }
       ],
       temas: {
         salud: ['Health', 'Appointments, medicines, authorizations, claims, complaints and tutelas.'],
