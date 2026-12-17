@@ -1,4 +1,4 @@
-// Interacciones de la portada: caso paso a paso, etapas, figuras de «la necesidad», temas y barra inferior.
+// Interacciones de la portada: caso paso a paso, etapas, figuras de «la necesidad», temas y botón para volver arriba.
 // Todo ocurre en el navegador; no envía nada a ningún servidor.
 (function () {
   'use strict';
@@ -25,9 +25,7 @@
         transito: ['Tránsito', 'Licencia de conducción, comparendos y certificados.']
       },
       entrar: function (tema, lista) { return 'Para <b>' + tema.toLowerCase() + '</b> hoy tendría que entrar a: <b>' + lista + '</b>.'; },
-      empezar: 'Empezar ahora →', pronto: 'Pronto en Tramitia',
-      partes: [['story', 'La historia'], ['one', 'El problema'], ['need', 'La necesidad'], ['maze', 'Un caso'], ['today', 'Lo que ya funciona'], ['roadmap', 'Hacia dónde va'], ['offline', 'Sin tecnología'], ['trust', 'Confianza'], ['fellowship', 'Lo que sigue'], ['who', 'Quién está detrás']],
-      sigue: 'Sigue: ', arriba: '↑ Volver arriba'
+      empezar: 'Empezar ahora →', pronto: 'Pronto en Tramitia'
     },
     en: {
       noSolved: 'Not solved', solvedHere: 'Solved here', here: 'You are here', notNeeded: 'Not needed', onlyIf: 'Only if the previous step fails',
@@ -50,9 +48,7 @@
         transito: ['Traffic', 'Driver\'s license, fines and certificates.']
       },
       entrar: function (tema, lista) { return 'For <b>' + tema.toLowerCase() + '</b> today you would have to log in to: <b>' + lista + '</b>.'; },
-      empezar: 'Start now →', pronto: 'Soon on Tramitia',
-      partes: [['story', 'The story'], ['one', 'The problem'], ['need', 'The need'], ['maze', 'A case'], ['today', 'What works today'], ['roadmap', 'Where it goes'], ['offline', 'Without technology'], ['trust', 'Trust'], ['fellowship', 'What comes next'], ['who', 'Who is behind it']],
-      sigue: 'Next: ', arriba: '↑ Back to top'
+      empezar: 'Start now →', pronto: 'Soon on Tramitia'
     }
   };
   var T = TXT[EN ? 'en' : 'es'] || TXT.es;
@@ -159,21 +155,15 @@
     tema('salud');
   }
 
-  // Avance y siguiente parte
-  var barra = byId('barra'), siguiente = byId('siguiente'), avance = byId('avance'), video = document.querySelector('.videobox--historia'), historia = byId('story');
-  if (barra && siguiente && avance && video && historia) {
-    var destino = 'story';
+  // Barra de avance arriba y botón flotante para volver arriba
+  var arriba = byId('arriba'), avance = byId('avance');
+  if (arriba && avance) {
     var seguir = function () {
       var tope = document.documentElement.scrollHeight - innerHeight;
       avance.style.width = (tope ? Math.min(100, scrollY / tope * 100) : 0) + '%';
-      var v = video.getBoundingClientRect();
-      var viendo = Math.min(v.bottom, innerHeight) - Math.max(v.top, 0) > v.height * 0.5;
-      barra.hidden = viendo || historia.getBoundingClientRect().top > innerHeight * 0.6 || document.querySelector('.pie') && document.querySelector('.pie').getBoundingClientRect().top < innerHeight * 0.5;
-      var s = T.partes.filter(function (p) { var e = byId(p[0]); return e && e.getBoundingClientRect().top > 120; })[0];
-      destino = s ? s[0] : '';
-      siguiente.textContent = s ? T.sigue + s[1] + ' ↓' : T.arriba;
+      arriba.hidden = scrollY < innerHeight * 0.8;
     };
-    siguiente.addEventListener('click', function () { if (destino) byId(destino).scrollIntoView(); else scrollTo(0, 0); });
+    arriba.addEventListener('click', function () { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     addEventListener('scroll', seguir, { passive: true });
     addEventListener('resize', seguir);
     seguir();

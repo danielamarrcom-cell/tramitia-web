@@ -169,15 +169,11 @@
 .landing .portales li.off{opacity:.8}
 .landing .avance{height:4px;background:var(--line)}
 .landing .avance i{display:block;height:100%;width:0;background:linear-gradient(90deg,#23a3d8,#4fcbb4)}
-.landing .barra{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:#fffffff5;border-top:1px solid #e2e8f0;box-shadow:0 -6px 20px -12px #2378b466}
-.landing .barra .btn{flex:1 1 0;max-width:18rem;min-height:3.2rem;padding:.4rem .6rem;font-size:.82rem;line-height:1.2;text-align:center}
-body:has(.barra:not([hidden])){padding-bottom:5.2rem}
 .landing .tag,.landing .channels .tag{font-size:.78rem}
 .landing .cats li{font-size:.78rem}
 .landing #who a[href^=mailto]{display:inline-block;padding:.6rem 0}
 @media (max-width:30rem){.landing .cats{grid-template-columns:repeat(auto-fit,minmax(5.2rem,1fr))}}
 .landing .hero .opciones .itile{flex:none}
-.landing .barra .btn{min-width:0;overflow-wrap:anywhere}
 .landing .urg a{display:inline;padding:.85rem 0}
 @media (max-width:30rem){.landing .channels div{flex-wrap:wrap}.landing .channels div .tag{margin-left:auto}}
 .landing .modos{margin-top:1.6rem;background:#fff;border:2px solid #cfe6f5;border-radius:24px;box-shadow:0 8px 30px -8px #23a3d833;padding:1rem}
@@ -202,9 +198,6 @@ body:has(.barra:not([hidden])){padding-bottom:5.2rem}
 .landing .escribe path:nth-child(3){animation-delay:.7s}
 .landing .ondas path{animation:parpadea 1.2s ease-in-out infinite}
 .landing .ondas path:nth-child(2){animation-delay:.3s}
-.landing .barras rect{transform-box:fill-box;transform-origin:bottom;animation:barra .9s ease-in-out infinite alternate}
-.landing .barras rect:nth-child(2n){animation-delay:.3s}
-.landing .barras rect:nth-child(3n){animation-delay:.6s}
 .landing .chat{display:flex;flex-direction:column;gap:.45rem;width:100%;max-width:20rem}
 .landing .chat span{align-self:flex-start;background:#fff;color:var(--ink);border-radius:14px 14px 14px 4px;padding:.5rem .8rem;font-size:.84rem;font-weight:600;animation:entra .4s ease backwards}
 .landing .chat span:nth-child(2){animation-delay:.6s}
@@ -422,3 +415,7 @@ body:has(.barra:not([hidden])){padding-bottom:5.2rem}
 @media (max-width:40rem){.landing--en .hero .opciones a::after{content:"→";flex:none;margin:0 0 0 auto;font-size:1.2rem}}
 @media (min-width:40.01rem){.landing--en .oscura .opciones a.luz::after{content:"Start →"}}
 .landing .mt15{margin-top:1.5rem}.landing .mt08{margin-top:.8rem}.landing .mt1{margin-top:1rem}
+.landing .arriba{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:6;width:3.4rem;height:3.4rem;padding:0;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;color:#fff;background:linear-gradient(120deg,#0a75b6,#0a7d69);box-shadow:0 8px 22px -6px #0b3b5c88,0 2px 4px #0b3b5c33;transition:transform .2s,box-shadow .2s}
+.landing .arriba svg{width:1.5rem;height:1.5rem}
+.landing .arriba:hover,.landing .arriba:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px -6px #0b3b5c99,0 2px 4px #0b3b5c33}
+.landing .arriba[hidden]{display:none}
