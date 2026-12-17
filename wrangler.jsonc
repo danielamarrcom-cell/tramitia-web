@@ -1,6 +1,6 @@
 {
   // Tramitia en Cloudflare Workers: sitio estático + una API mínima (/api/*).
-  // Se despliega desde GitHub con Cloudflare Workers Builds (ver README.md).
+  // Se publica a mano con «npm run deploy» (ver README.md).
   "name": "tramitia-web",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",

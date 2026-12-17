@@ -3,7 +3,10 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "Tramitia: guía paso a paso de trámites de salud para personas de 50+ y sus familias. Piloto.",
+  "description": "Tramitia: a free, private web assistant that helps older Colombians and their families prepare their procedures, starting with health.",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://tramitia.org",
+  "repository": { "type": "git", "url": "git+https://github.com/danielamarrcom-cell/tramitia-web.git" },
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/indice-blog.mjs && astro build && node scripts/verificar-dist.mjs",
