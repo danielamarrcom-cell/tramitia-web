@@ -67,16 +67,14 @@ La web se diseña para que la persona mayor pueda usarla sola, pero tiene un **m
 
 ---
 
-## 4. Modelo de negocio
+## 4. Cómo crece Tramitia
 
 ### Fase 1: piloto gratis (para el fellowship)
-Todo el flujo de salud, guías y documentos en PDF, **gratis, sin cuenta y sin que Tramitia reciba datos de salud**. Los objetivos son demostrar tracción, validar qué trámites se usan más y si las familias pagarían, y ganar confianza.
+Todo el flujo de salud, guías y documentos en PDF, **gratis, sin cuenta y sin que Tramitia reciba datos de salud**. Los objetivos son demostrar tracción, validar qué trámites se usan más y ganar confianza.
 
-Para medir la disposición a pagar sin cobrar todavía, hay una **lista de espera de «Tramitia Familia»**: correo y, opcionales, celular, nombre y ciudad, con autorización expresa y **sin datos de salud**.
+Hay una **lista de espera de «Tramitia Familia»** (hoy apagada): correo y, opcionales, celular, nombre y ciudad, con autorización expresa y **sin datos de salud**. Sirve para avisar a las familias cuando esa herramienta esté lista.
 
-El modelo de pago de abajo es una **hipótesis que el piloto debe validar**.
-
-### Fase 2: **Tramitia Familia, unos $15.000 al mes**
+### Fase 2: **Tramitia Familia** (próximamente)
 Para el familiar que gestiona por sus papás:
 - Cuenta con **varias personas a cargo** (papá, mamá, abuela).
 - **Casos guardados**: qué se radicó, cuándo, el número de radicado y la respuesta.
@@ -84,12 +82,8 @@ Para el familiar que gestiona por sus papás:
 - Escalamiento automático del caso: se pasa de reclamo a queja y a tutela con los datos ya cargados.
 - Historial de medicamentos pendientes y de citas por pedir.
 
-Referencia de precio: un modelo de consultas a $15.000 al mes ya tiene más de 30.000 usuarios ([Publimetro](https://www.publimetro.co/noticias/2026/07/28/pagar-15000-al-mes-para-acceder-a-consultas-medicas-este-modelo-ya-suma-mas-de-30000-usuarios/)).
-
-**Cuentas rápidas:** 1.000 familias suscritas son unos **$15 millones de COP al mes**. Los costos de infraestructura en Cloudflare y del correo son bajos (menos de USD 20 al mes en esa escala). La pasarela de pago cobra cerca del 3 %.
-
-### Fase 3 (más adelante): instituciones
-Ofrecer Tramitia Familia como beneficio a través de **cajas de compensación, fondos de pensiones, asociaciones de pensionados, alcaldías o aseguradoras**, como hizo Ruah 60+ con Colmédica. El usuario no paga y la institución paga por afiliado.
+### Fase 3 (más adelante): alianzas
+Llevar Tramitia a más personas con **cajas de compensación, fondos de pensiones, asociaciones de pensionados, alcaldías o fundaciones**, para financiar el acompañamiento y los nuevos módulos sin costo para quien lo usa.
 
 ### Lo que **no** hacemos
 - No cobramos por trámites gratuitos ni hacemos el trámite en nombre de la persona.
@@ -172,7 +166,7 @@ Inicio: **«¿Qué te está pasando con la salud?»**, con botones grandes. Si l
 | Analítica | Solo contadores anónimos propios con una lista cerrada de eventos en Workers Analytics Engine (nunca texto ni identificadores); sin script de terceros | Mide tracción para el fellowship sin datos personales y sin banner de cookies |
 | Lista de espera | Formulario propio que guarda en Cloudflare D1 (correo; celular, nombre y ciudad opcionales) con casilla de autorización | El único dato personal que se guarda en el piloto, y no es sensible |
 | Seguridad | CSP estricta, HSTS, `Referrer-Policy: no-referrer`, sin terceros, verificación en dos pasos en todas las cuentas, `npm audit` y Dependabot, y una **prueba automática de privacidad** que detiene el despliegue si detecta una fuga | Detalle en [SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md) |
-| Fase 2 | Cloudflare D1 (base de datos), inicio de sesión con enlace al correo, Cron Triggers para recordatorios, correo transaccional y pasarela de pagos colombiana (Wompi o Mercado Pago, a decidir) | Todo dentro de Cloudflare |
+| Fase 2 | Cloudflare D1 (base de datos), inicio de sesión con enlace al correo, Cron Triggers para recordatorios y correo transaccional | Todo dentro de Cloudflare |
 
 **Arquitectura de URLs para SEO (implementada el 27 de noviembre de 2026):**
 ```
@@ -221,9 +215,9 @@ El detalle completo está en **[SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md)**. E
 | **0 · Preparación** | Repo en GitHub, proyecto en Cloudflare conectado al repo, correo `info@`, verificación en dos pasos, verificación de normas y plazos, responsable de los datos definido | Infraestructura lista |
 | **1 · Piloto de salud** | 6 flujos de salud, escalera, PDF, calculadora de plazos, modo familiar, 6 guías SEO, páginas legales y de privacidad, analítica anónima, lista de espera, prueba automática de privacidad, revisión del abogado | **tramitia.org en vivo** |
 | **1.5 · Medir tracción** | 4–8 semanas midiendo; pruebas con tus papás y 5–10 personas de 50+ con consentimiento firmado; testimonios autorizados | **Evidencia para el fellowship** y datos para decidir la fase 2 |
-| **2 · Tramitia Familia** | Cuentas, personas a cargo, casos guardados, recordatorios, pagos ($15.000 al mes) | Primeros ingresos |
+| **2 · Tramitia Familia** | Cuentas, personas a cargo, casos guardados, recordatorios | Herramientas para familias |
 | **3 · Más trámites** | Pensión (Colpensiones), Colombia Mayor, certificados, cédula y pasaporte, servicios públicos, bancos; y migrar RUT, licencia y antecedentes desde la web vieja | Tramitia completa |
-| **4 · Instituciones** | Propuesta para cajas de compensación, fondos y alcaldías | Ingresos B2B |
+| **4 · Instituciones** | Propuesta para cajas de compensación, fondos y alcaldías | Alianzas |
 
 **Cómo medimos el piloto (sin datos personales):** visitantes por semana, flujos iniciados frente a terminados, PDF descargados, qué flujo se usa más, porcentaje de «¿Te sirvió? Sí», inscritos en la lista de espera, desde dónde llega la gente (Google o enlaces compartidos), entrevistas hechas y testimonios autorizados. Son los números que piden los fellowships y las convocatorias.
 
@@ -233,13 +227,12 @@ El detalle completo está en **[SEGURIDAD-Y-DATOS.md](SEGURIDAD-Y-DATOS.md)**. E
 
 | Tema | Decisión |
 |---|---|
-| Usuario | La persona mayor y su familiar; el familiar decide y paga |
-| Modelo | Gratis más plan de pago; **el plan de pago llega en la fase 2** |
-| Precio fase 2 | Suscripción de unos $15.000 al mes |
+| Usuario | La persona mayor y su familiar; el familiar decide |
+| Modelo | Gratis para las personas; las herramientas para familias llegan en la fase 2 |
 | Canal | **Solo web** (sin WhatsApp como canal) |
 | Alcance salud | Citas y medicamentos, autorizaciones y cirugías, reclamo a EPS y Supersalud, tutela |
 | IA | **Sin IA al inicio**: flujos guiados y plantillas |
-| Cuentas | Sin cuenta en lo gratis; cuenta en el plan de pago |
+| Cuentas | Sin cuenta en el piloto; las cuentas llegan con Tramitia Familia |
 | Acompañamiento humano | No por ahora |
 | Marca | Mismo nombre y logo, rediseño para 50+ |
 | Infra | `tramitia.org` comprado y en Cloudflare |

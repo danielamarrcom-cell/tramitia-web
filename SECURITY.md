@@ -5,7 +5,7 @@ seriously even though the system is small and, by design, does not receive healt
 
 ## Reporting a vulnerability or privacy problem
 
-Please write to **info@tramitia.org** with the subject "Security". Include:
+Please write to **danielamarr.com@gmail.com** with the subject "Security". Include:
 
 - what you found and where (URL or file);
 - steps to reproduce it;

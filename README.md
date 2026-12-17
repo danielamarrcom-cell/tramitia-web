@@ -7,7 +7,7 @@ pensions, subsidies and other procedures that weigh most in old age.
 
 - Live site (Spanish): <https://tramitia.org>
 - Live site (English overview): <https://tramitia.org/en/>
-- Built by [Daniela Marín Ramírez](https://danielamarr.com), Pereira, Colombia. Contact: info@tramitia.org
+- Built by [Daniela Marín Ramírez](https://danielamarr.com), Pereira, Colombia. Contact: danielamarr.com@gmail.com
 - Status: pilot. Six guided health procedures and a growing library of guides are live (since November 2026).
   A first round of interviews and usability tests with 30 to 50 older adults in Pereira is planned for the first
   half of 2027.
@@ -160,7 +160,7 @@ server, or adds a third-party service, will not be accepted. To report a securit
 
 The source code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-or-later).
 The written guides, the Tramitia name, logo and wordmark, and the explainer video are not covered by that
-license unless a file says otherwise; write to info@tramitia.org to reuse them.
+license unless a file says otherwise; write to danielamarr.com@gmail.com to reuse them.
 
 Tramitia is an independent project. It is not a government agency, not an EPS or a health provider, and it
 does not give legal or medical advice. Always check information against the official sources it links.

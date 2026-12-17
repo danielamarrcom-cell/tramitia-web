@@ -43,7 +43,6 @@ Lo que sí recibe Tramitia en el piloto es poco y no sensible: estadísticas an�
 | **Ley 1273 de 2009** | Delitos informáticos, entre ellos la violación de datos personales (art. 269F) | Protege a Tramitia y también la obliga |
 | **Ley 527 de 1999** | Validez de los mensajes de datos y de la aceptación electrónica | Las casillas de autorización en la web son válidas si se pueden probar |
 | **Ley 1996 de 2019** | Todos los adultos tienen capacidad legal. Existen los **apoyos** formales para quien los necesita | **Fase 2**: cuando un hijo o hija gestione los datos de su papá o mamá |
-| **Ley 1480 de 2011** (Estatuto del Consumidor) | Información clara, retracto y reversión en ventas en línea | **Fase 2**, cuando haya cobros |
 
 **No aplican a Tramitia**, porque son para prestadores de salud: Ley 23 de 1981, Resolución 1995 de 1999 y Ley 2015 de 2020 (historia clínica). Aun así, **Tramitia nunca pide ni guarda la historia clínica**.
 
@@ -159,10 +158,9 @@ La fase 2 (cuentas, casos guardados y recordatorios) **no se lanza** hasta cumpl
 7. **Nadie del equipo lee los casos.** El acceso administrativo es excepcional y queda registrado.
 8. **Los recordatorios por correo no llevan detalles de salud** en el asunto ni en el texto: «Tienes un plazo pendiente en Tramitia».
 9. **Retención y borrado**: al borrar la cuenta se elimina todo en un máximo de 30 días, y los casos cerrados se borran solos después de un tiempo definido.
-10. **Contratos de transmisión** con cada proveedor (Cloudflare, correo, pasarela de pagos) y evaluación de las cláusulas modelo de la Circular 003 de 2025.
-11. **Pagos**: la pasarela maneja la tarjeta. Tramitia nunca ve ni guarda números de tarjeta.
-12. **Prueba de seguridad** (revisión externa o *pentest*) antes de abrir las cuentas al público.
-13. **Si algún día se agrega IA**: aplicar la Circular 002 de 2024, usar un proveedor que no retenga ni entrene con los datos, pedir un consentimiento específico y hacer una evaluación de impacto.
+10. **Contratos de transmisión** con cada proveedor (Cloudflare y correo) y evaluación de las cláusulas modelo de la Circular 003 de 2025.
+11. **Prueba de seguridad** (revisión externa o *pentest*) antes de abrir las cuentas al público.
+12. **Si algún día se agrega IA**: aplicar la Circular 002 de 2024, usar un proveedor que no retenga ni entrene con los datos, pedir un consentimiento específico y hacer una evaluación de impacto.
 
 ---
 

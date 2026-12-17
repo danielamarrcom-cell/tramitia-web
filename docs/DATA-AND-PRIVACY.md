@@ -120,4 +120,4 @@ process personal data (contact details) and is handled under an explicit consent
 ## Reporting a problem
 
 See [../SECURITY.md](../SECURITY.md). To exercise data rights (access, correction, deletion) write to
-info@tramitia.org.
+danielamarr.com@gmail.com or info@tramitia.org.
