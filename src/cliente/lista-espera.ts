@@ -5,10 +5,12 @@ const form = document.querySelector<HTMLFormElement>('#lista-espera');
 const mensaje = document.querySelector<HTMLElement>('#le-mensaje');
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Mientras las inscripciones estén cerradas, se muestra el aviso «abren en pocos días» en vez del formulario.
+// Mientras las inscripciones estén cerradas, se muestra el aviso «Próximamente» en vez del formulario.
 const mostrarCerrada = () => {
   form?.querySelector<HTMLElement>('[data-campos]')?.setAttribute('hidden', '');
   form?.querySelector<HTMLElement>('[data-cerrada]')?.removeAttribute('hidden');
+  const bajada = form?.querySelector<HTMLElement>('.familia-form__bajada');
+  if (bajada) bajada.textContent = 'La lista de espera todavía no está abierta.';
 };
 fetch('/api/lista-espera', { credentials: 'same-origin', cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))

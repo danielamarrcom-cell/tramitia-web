@@ -5,8 +5,6 @@ import Base from '../../layouts/Base.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
 import Icono from '../../components/Icono.astro';
 
-const REPO = 'https://github.com/danielamarrcom-cell/tramitia-web';
-
 const flujos = [
   { icono: 'calendario', titulo: 'A medical appointment that never comes', texto: 'Specialist appointments the EPS does not schedule within the legal deadline.' },
   { icono: 'pastilla', titulo: 'Medicines delivered late or by halves', texto: 'What the pharmacy owes you, and when, for a prescription that is not delivered in full.' },
@@ -73,7 +71,7 @@ const fuentes = [
 
 const plan = [
   { etapa: 'Q1 · June to August 2027', texto: 'Co-design sessions with 30 older adults and caregivers in Pereira, usability tests of the six health flows, all health deadlines published as an open dataset, and the code published under an open-source license.' },
-  { etapa: 'Q2 · September to November 2027', texto: 'Test an open medical model that runs entirely on the phone, such as MedGemma 2, with older adults, with every answer tied to an official source. Launch the pensions module and share early results at MozFest.' },
+  { etapa: 'Q2 · September to November 2027', texto: 'With older adults, test whether an open medical model such as MedGemma 2 can run on the phones they actually own, with every answer tied to an official source. Launch the pensions module and share early results at MozFest.' },
   { etapa: 'Q3 · December 2027 to February 2028', texto: 'Launch the subsidies module, pilot assisted use with a caja de compensación or a senior community group in Pereira, and document the rules engine so others can reuse it.' },
   { etapa: 'Q4 · March to May 2028', texto: 'Measure outcomes with users (deadlines met, cases solved without a tutela), publish a playbook so other countries can adapt Tramitia, and define a sustainability plan that keeps it free for users.' },
 ];
@@ -91,7 +89,6 @@ const plan = [
   >
     <p class="entrada entrada--2">
       <a class="boton" href="/">Visit Tramitia (in Spanish) <Icono nombre="flecha" /></a>
-      <a class="boton boton--secundario" href={REPO} rel="noopener noreferrer">See the source code</a>
     </p>
   </CabeceraPagina>
 
@@ -111,7 +108,7 @@ const plan = [
     <div class="contenedor documento-legal">
       <p class="antetitulo">Why it exists</p>
       <h2 id="titulo-por-que">Getting care you already have a right to should not take a lawyer in the family</h2>
-      <p>In Colombia, getting care you are already entitled to often means fighting your EPS, the health insurer: appointments that never come, medicines delivered by halves, surgeries that are never authorized. The law sets clear deadlines, but people over 50, and the adult children who help them, rarely know them. Many end up filing a tutela, a constitutional lawsuit, just to be heard.</p>
+      <p>In Colombia, getting care you are already entitled to often means fighting your EPS, the health insurer: appointments that never come, medicines delivered by halves, surgeries that are never authorized. The law sets clear deadlines, but older people, and the adult children who help them, rarely know them. Many end up filing a tutela, a constitutional lawsuit, just to be heard.</p>
       <p>Tramitia comes from my own life. For years I have managed appointments and health paperwork for my parents, grandparents, aunts, uncles and in-laws, because they could not get through the system alone. Tramitia puts everything I learned in one place, explained for older people, with type and buttons they can use on their own phone, or with their children.</p>
       <p>Tramitia is an independent non-profit project. It is not a government agency and it is not sold to health insurers: it works on the patient's side.</p>
     </div>
@@ -237,16 +234,15 @@ const plan = [
       <p class="antetitulo">Responsible AI</p>
       <h2 id="titulo-ia">No generative AI deciding about anyone's health, yet</h2>
       <p>I used AI to build Tramitia and to research the rules, always against official sources. The product itself is a rules engine with no generative AI and no agents: in health, rules checked against official sources come first, because a wrong answer can cost someone a treatment.</p>
-      <p>The next step is to test an open medical model that runs entirely on the phone, such as MedGemma 2, so that people can get help in their own words without their data ever leaving the device.</p>
+      <p>The next step is to test whether an open medical model, such as MedGemma 2, can run on the phones older people actually own, so that people can get help in their own words without their data ever leaving the device.</p>
     </div>
   </section>
 
   <section class="seccion seccion--suave" aria-labelledby="titulo-abierto">
     <div class="contenedor documento-legal">
       <p class="antetitulo">Open source</p>
-      <h2 id="titulo-abierto">Built in the open</h2>
-      <p>Tramitia's code is on GitHub, so anyone can check how it protects data and reuse the rules engine, the deadline calculator with Colombian holidays and the PDF generator.</p>
-      <p><a class="boton boton--secundario" href={REPO} rel="noopener noreferrer">Tramitia on GitHub</a></p>
+      <h2 id="titulo-abierto">Open source comes next</h2>
+      <p>The code will be published under an open-source license, so anyone can check how it protects data and reuse the rules engine, the deadline calculator with Colombian holidays and the PDF generator.</p>
       <p>Built with Astro and deployed on Cloudflare.</p>
     </div>
   </section>
@@ -255,7 +251,7 @@ const plan = [
     <div class="contenedor documento-legal">
       <p class="antetitulo">Where it stands</p>
       <h2 id="titulo-traccion">Live since November 2026</h2>
-      <p>Tramitia has been live at tramitia.org since November 2026, with six guided procedures and a growing library of guides. Since 28 November 2026 it has appeared in about 1,000 Google searches and has been used 10 times. Because Tramitia tracks no one and stores nothing on servers, outcomes will be measured through opt-in follow-ups.</p>
+      <p>Tramitia has been live at tramitia.org since November 2026, with six guided procedures and a growing library of guides. Since 28 November 2026 it has appeared in about 1,000 Google searches and has been used 10 times. Because Tramitia tracks no one and stores nothing you type, outcomes will be measured through opt-in follow-ups.</p>
     </div>
   </section>
 
@@ -277,7 +273,7 @@ const plan = [
     <div class="contenedor documento-legal">
       <p class="antetitulo">Contact</p>
       <h2 id="titulo-contacto">Who is behind Tramitia</h2>
-      <p>Tramitia was designed and built by Daniela Marín Ramírez, a product manager in Pereira, Colombia, with more than nine years building digital products in AI, health and education.</p>
+      <p>Tramitia was designed and built by Daniela Marín Ramírez, a Growth Product Manager in Pereira, Colombia, with more than nine years building digital products in AI, health and education. <a href="https://danielamarr.com" rel="noopener noreferrer">See the portfolio at danielamarr.com</a>.</p>
       <p>Write to <a href="mailto:danielamarr.com@gmail.com">danielamarr.com@gmail.com</a>.</p>
       <section class="fuentes" aria-labelledby="titulo-fuentes">
         <h2 id="titulo-fuentes">Sources for the numbers</h2>

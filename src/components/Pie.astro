@@ -135,6 +135,17 @@ const garantias = [
     opacity: 0.85; transition: opacity var(--medio);
   }
   .pie:hover .pie__palabra { opacity: 1; }
+  /* Destello verde menta que sigue al cursor (o al toque) y se ve solo sobre las letras */
+  .pie__palabra { position: relative; }
+  .pie__palabra::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+    background: radial-gradient(circle clamp(7rem, 16vw, 14rem) at var(--bx, 50%) var(--by, 50%), #6ff0cf, #4fe0bcd9 35%, #4fcbb44d 55%, transparent 75%);
+    -webkit-mask: url('/marca/palabra.png') center / contain no-repeat;
+    mask: url('/marca/palabra.png') center / contain no-repeat;
+  }
+  @media (hover: hover) { .pie__palabra:hover::after { opacity: 1; } }
+  .pie__palabra.brilla::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .pie__palabra::after { transition: none; } }
 
   .pie__legal { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.84rem; color: var(--pie-texto-suave); }
   .pie__legal p { max-width: 52rem; }
@@ -161,3 +172,21 @@ const garantias = [
     }
   }
 </style>
+
+<script>
+  // Destello en las letras del pie: sigue al cursor; en celular aparece donde se toca y se apaga solo.
+  const palabra = document.querySelector<HTMLElement>('.pie__palabra');
+  if (palabra) {
+    const mover = (e: PointerEvent) => {
+      const r = palabra.getBoundingClientRect();
+      palabra.style.setProperty('--bx', `${e.clientX - r.left}px`);
+      palabra.style.setProperty('--by', `${e.clientY - r.top}px`);
+    };
+    palabra.addEventListener('pointermove', mover);
+    palabra.addEventListener('pointerdown', (e) => {
+      mover(e);
+      palabra.classList.add('brilla');
+      setTimeout(() => palabra.classList.remove('brilla'), 900);
+    });
+  }
+</script>

@@ -181,9 +181,14 @@ const normalizarCelular = (v: unknown) => {
   return digitos.length === 12 && digitos.startsWith('57') ? digitos.slice(2) : digitos;
 };
 
-function cabecerasSeguridad(respuesta: Response, https: boolean): Response {
+// El video animado del inicio (/video/historia-es/ y /video/historia-en/) se muestra dentro de la propia portada.
+// Solo esas dos páginas pueden ser enmarcadas, y solo por este mismo sitio; todo lo demás sigue sin poder enmarcarse.
+const EMBEBIBLE = /^\/video\/historia-[a-z]{2}\/$/;
+
+function cabecerasSeguridad(respuesta: Response, https: boolean, ruta = ''): Response {
   const r = new Response(respuesta.body, respuesta);
   const h = r.headers;
+  const embebible = EMBEBIBLE.test(ruta);
   const csp = [
     "default-src 'self'",
     "script-src 'self'",
@@ -194,13 +199,13 @@ function cabecerasSeguridad(respuesta: Response, https: boolean): Response {
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
+    embebible ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
     ...(https ? ['upgrade-insecure-requests'] : []),
   ].join('; ');
   h.set('Content-Security-Policy', csp);
   h.set('Referrer-Policy', 'no-referrer');
   h.set('X-Content-Type-Options', 'nosniff');
-  h.set('X-Frame-Options', 'DENY');
+  h.set('X-Frame-Options', embebible ? 'SAMEORIGIN' : 'DENY');
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()');
   h.set('Cross-Origin-Opener-Policy', 'same-origin');
   h.set('Cross-Origin-Resource-Policy', 'same-origin');
@@ -321,6 +326,6 @@ export default {
       const esHtml = url.pathname.endsWith('/') || url.pathname.endsWith('.html');
       respuesta = futura ? await paginaNoEncontrada(request, env) : ocultarFuturas(await env.ASSETS.fetch(esHtml ? sinCondicionales(request) : request), hoy);
     }
-    return cabecerasSeguridad(respuesta, https);
+    return cabecerasSeguridad(respuesta, https, url.pathname);
   },
 };

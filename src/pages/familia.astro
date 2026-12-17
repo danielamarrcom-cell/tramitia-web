@@ -12,7 +12,7 @@ import '../styles/heroe.css';
 const VERSION_AUTORIZACION = 'lista-espera-v2-2026-11'; // v2: agrega el celular opcional (2026-11-28)
 const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Para familias' }];
 const palabras = 'Los trámites de salud de sus papás,'.split(' ');
-const promesas = ['Inscribirse es gratis', 'Solo el correo es obligatorio', 'Nunca datos de salud'];
+const promesas = ['Solo el correo es obligatorio', 'Nunca datos de salud'];
 const beneficios = [
   { icono: 'familia', titulo: 'Toda la familia en un lugar', texto: 'Los trámites de mamá, papá o la abuela, cada uno por separado y sin mezclar papeles.' },
   { icono: 'autorizacion', titulo: 'Qué se radicó y cuándo', texto: 'Guarde el número de radicado y la fecha de cada solicitud para no perder la pista.' },
@@ -25,7 +25,6 @@ const pasos = [
   { titulo: 'Le avisamos', texto: 'Cuando Tramitia Familia esté lista, usted es de las primeras personas en saberlo.' },
 ];
 const preguntas = [
-  { p: '¿Cuesta algo inscribirme?', r: 'No. Inscribirse en la lista de espera es gratis y no lo compromete a nada.' },
   { p: '¿Qué datos me piden?', r: 'Solo el correo electrónico es obligatorio. El celular, el nombre y la ciudad son opcionales. Nunca le pedimos datos de salud en este formulario.' },
   { p: '¿Para qué usan mis datos?', r: 'Para avisarle cuando Tramitia Familia esté lista y para pedirle su opinión sobre el servicio, por correo, llamada o mensaje. No los compartimos ni los vendemos.' },
   { p: '¿Cómo salgo de la lista?', r: 'Escríbanos a info@tramitia.org y le sacamos de la lista. Puede hacerlo en cualquier momento.' },
@@ -43,7 +42,7 @@ const preguntas = [
         <nav class="miga entrada" aria-label="Usted está en">
           <ol>{miga.map((m) => (m.href ? <li><a href={m.href}>{m.texto}</a></li> : <li aria-current="page">{m.texto}</li>))}</ol>
         </nav>
-        <span class="insignia entrada"><Icono nombre="familia" />Tramitia Familia · Muy pronto</span>
+        <span class="insignia entrada"><Icono nombre="familia" />Tramitia Familia · Próximamente</span>
         <h1 id="titulo-familia" class="heroe__titulo familia-heroe__titulo">
           {palabras.map((p) => <><span class="palabra">{p}</span>{' '}</>)}<span class="resaltado heroe__resaltado">en un solo lugar</span>
         </h1>
@@ -103,7 +102,7 @@ const preguntas = [
             <button type="submit" class="boton familia-form__boton">Quiero que me avisen <Icono nombre="flecha" /></button>
           </div>
           <div class="familia-form__cerrada" data-cerrada hidden>
-            <p class="familia-form__aviso"><Icono nombre="reloj" /><span><strong>Las inscripciones abren en pocos días.</strong> Estamos terminando de revisar la protección de sus datos. Vuelva pronto.</span></p>
+            <p class="familia-form__aviso"><Icono nombre="reloj" /><span><strong>Próximamente.</strong> Estamos terminando de revisar la protección de sus datos antes de abrir las inscripciones.</span></p>
             <a class="boton" href="/salud/">Mientras tanto, use los trámites de salud <Icono nombre="flecha" /></a>
           </div>
           <p id="le-mensaje" role="status" class="familia-form__mensaje"></p>

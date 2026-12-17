@@ -149,6 +149,25 @@ test('inicio: un trámite de otra categoría lleva a su landing sin enviar lo es
   revisar();
 });
 
+test('inicio: la portada lleva a la necesidad, responde a los toques y muestra el video sin violar la política de seguridad', async ({ page }) => {
+  const { revisar } = vigilar(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('h1')).toContainText('sí pueden usar');
+  await page.locator('.hero__cta a').click();
+  await expect(page.locator('#need')).toBeInViewport();
+  await page.locator('[data-q4="2"]').click();
+  await expect(page.locator('#answer')).toContainText('no usan internet');
+  await page.locator('[data-cat="pension"]').click();
+  await expect(page.locator('#detalle')).toContainText('Pronto');
+  const video = page.frameLocator('iframe[title^="Video"]');
+  await page.locator('#story').scrollIntoViewIfNeeded();
+  await video.locator('#portada').click();
+  await expect(video.locator('#portada')).toBeHidden();
+  await expect(video.locator('#tiempo')).not.toHaveText(/^0:00 \//, { timeout: 8000 });
+  revisar();
+});
+
 test('menú «Trámites» se abre y lleva a cada categoría', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
