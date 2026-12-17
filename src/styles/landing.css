@@ -418,4 +418,7 @@ body:has(.barra:not([hidden])){padding-bottom:5.2rem}
 .landing .ancla{display:block;position:relative;top:-4rem;height:0}
 .landing .avance{position:fixed;top:0;left:0;right:0;z-index:60;height:4px;background:transparent}
 @media (max-width:40rem){html:is([data-tamano="1"],[data-tamano="2"]) .landing .oscura .opciones a.luz{gap:.5rem;padding:.55rem .65rem;font-size:.95rem;overflow-wrap:anywhere}html:is([data-tamano="1"],[data-tamano="2"]) .landing .oscura .opciones a.luz .itile{flex:none;width:2.7rem;height:2.7rem}html:is([data-tamano="1"],[data-tamano="2"]) .landing .oscura .opciones a.luz::after{flex:none}}
+.landing--en .hero .opciones a::after{content:"Start →"}
+@media (max-width:40rem){.landing--en .hero .opciones a::after{content:"→";flex:none;margin:0 0 0 auto;font-size:1.2rem}}
+@media (min-width:40.01rem){.landing--en .oscura .opciones a.luz::after{content:"Start →"}}
 .landing .mt15{margin-top:1.5rem}.landing .mt08{margin-top:.8rem}.landing .mt1{margin-top:1rem}

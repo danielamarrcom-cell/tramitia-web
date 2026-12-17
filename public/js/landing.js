@@ -29,7 +29,31 @@
       partes: [['story', 'La historia'], ['one', 'El problema'], ['need', 'La necesidad'], ['maze', 'Un caso'], ['today', 'Lo que ya funciona'], ['roadmap', 'Hacia dónde va'], ['offline', 'Sin tecnología'], ['trust', 'Confianza'], ['fellowship', 'Lo que sigue'], ['who', 'Quién está detrás']],
       sigue: 'Sigue: ', arriba: '↑ Volver arriba'
     },
-    en: null
+    en: {
+      noSolved: 'Not solved', solvedHere: 'Solved here', here: 'You are here', notNeeded: 'Not needed', onlyIf: 'Only if the previous step fails',
+      doneOnTime: 'The EPS delivered on time. No claim was needed.', doneAt: function (n) { return 'Solved at step ' + n + '. No need to go further.'; },
+      next: 'Next →', lastBtn: 'See how Tramitia helps →',
+      story: [
+        { n: 1.5, color: '#0a75b6', answer: '7.9 million people are 60 or older.', detail: 'That is 15% of the country.', src: 'Each figure is one in ten Colombians. DANE.' },
+        { n: 7.4, color: '#0a7d69', answer: '7 in 10 had used a health service in the last month.', detail: '85% live with more than one chronic condition. For someone aged 75, the system pays almost 5 times more than for a young adult.', src: 'People 60+: SABE survey, Ministry of Health, 2015. Payment per person: UPC 2026.' },
+        { n: 3.7, color: '#8a5a00', answer: 'Almost 4 in 10 do not use the internet.', detail: 'And EPS and IPS already serve people by app and web. To book an online appointment they may ask for:', src: 'People aged 55 or older. DANE, 2025. The list is an example.', chips: true },
+        { answer: 'Those who need health care most are those who can least ask for it without help.', detail: 'When nothing works, there is the tutela.', src: 'Tutelas in 2025, all ages. Defensoría del Pueblo.' }
+      ],
+      temas: {
+        salud: ['Health', 'Appointments, medicines, authorizations, claims, complaints and tutelas.'],
+        pension: ['Pensions', 'Work history, pension applications and claims to your fund.'],
+        subsidios: ['Subsidies', 'Benefits for older people, Sisbén and payment claims.'],
+        documentos: ['Documents', 'ID card duplicate, passport and civil registry.'],
+        servicios: ['Utilities', 'Claims about water, power and gas bills.'],
+        bancos: ['Banks', 'Unrecognized charges and complaints to the banking regulator.'],
+        impuestos: ['Taxes', 'RUT and income tax return, without the tangle.'],
+        transito: ['Traffic', 'Driver\'s license, fines and certificates.']
+      },
+      entrar: function (tema, lista) { return 'For <b>' + tema.toLowerCase() + '</b> today you would have to log in to: <b>' + lista + '</b>.'; },
+      empezar: 'Start now →', pronto: 'Soon on Tramitia',
+      partes: [['story', 'The story'], ['one', 'The problem'], ['need', 'The need'], ['maze', 'A case'], ['today', 'What works today'], ['roadmap', 'Where it goes'], ['offline', 'Without technology'], ['trust', 'Trust'], ['fellowship', 'What comes next'], ['who', 'Who is behind it']],
+      sigue: 'Next: ', arriba: '↑ Back to top'
+    }
   };
   var T = TXT[EN ? 'en' : 'es'] || TXT.es;
   var $ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };

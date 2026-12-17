@@ -168,6 +168,29 @@ test('inicio: la portada lleva a la necesidad, responde a los toques y muestra e
   revisar();
 });
 
+test('página en inglés: misma portada en inglés, con su video y sin violar la política de seguridad', async ({ page }) => {
+  const { revisar } = vigilar(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/en/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).toContainText('can actually use');
+  await page.locator('.hero__cta a').click();
+  await expect(page.locator('#need')).toBeInViewport();
+  await page.locator('[data-q4="2"]').click();
+  await expect(page.locator('#answer')).toContainText('do not use the internet');
+  await page.locator('[data-cat="pension"]').click();
+  await expect(page.locator('#detalle')).toContainText('Soon');
+  await page.locator('[data-answer="no"]').first().click();
+  await expect(page.locator('.route li.failed')).toHaveCount(1);
+  const video = page.frameLocator('iframe[title^="Video"]');
+  await page.locator('#story').scrollIntoViewIfNeeded();
+  await video.locator('#portada').click();
+  await expect(video.locator('#portada')).toBeHidden();
+  await expect(video.locator('#tiempo')).not.toHaveText(/^0:00 \//, { timeout: 8000 });
+  expect(await page.locator('.landing').innerText()).not.toMatch(/¿|¡|Ver la necesidad|Empezar|Siguiente/);
+  revisar();
+});
+
 test('menú «Trámites» se abre y lleva a cada categoría', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
