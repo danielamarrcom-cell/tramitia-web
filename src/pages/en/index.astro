@@ -72,10 +72,10 @@ const fuentes = [
 ];
 
 const plan = [
-  { etapa: 'Q1 · June to August 2027', texto: 'Co-design sessions with 30 older adults and caregivers in Pereira, usability tests of the six health flows, all health deadlines published as an open dataset, and the code published under an open-source license.' },
-  { etapa: 'Q2 · September to November 2027', texto: 'Test an open medical model that runs entirely on the phone, such as MedGemma 2, with older adults, with every answer tied to an official source. Launch the pensions module and share early results at MozFest.' },
-  { etapa: 'Q3 · December 2027 to February 2028', texto: 'Launch the subsidies module, pilot assisted use with a caja de compensación or a senior community group in Pereira, and document the rules engine so others can reuse it.' },
-  { etapa: 'Q4 · March to May 2028', texto: 'Measure outcomes with users (deadlines met, cases solved without a tutela), publish a playbook so other countries can adapt Tramitia, and define a sustainability plan that keeps it free for users.' },
+  { etapa: 'Validate · June to August 2027', texto: '100 older adults in Pereira try Tramitia with the Santa Cruz Parish and the Club Tigres. UX adjusted and healthcare procedures validated.' },
+  { etapa: 'Formalize · September to November 2027', texto: "Tramitia legally incorporated, complying with Colombia's data protection law. Open-source AI tested on the phone; code and deadlines open." },
+  { etapa: 'Scale · December 2027 to February 2028', texto: 'Pension and subsidy modules tested in pilots, traction reviewed and infrastructure tested at high volume.' },
+  { etapa: 'Consolidate · March to May 2028', texto: 'Results (deadlines met, cases resolved without a tutela) presented at MozFest and a plan to stay free. Goal: 140,000 people aged 50 and over using Tramitia, 1% of that population.' },
 ];
 ---
 <Base
@@ -255,7 +255,7 @@ const plan = [
     <div class="contenedor documento-legal">
       <p class="antetitulo">Where it stands</p>
       <h2 id="titulo-traccion">Live since November 2026</h2>
-      <p>Tramitia has been live at tramitia.org since November 2026, with six guided procedures and a growing library of guides. Since 28 November 2026 it has appeared in about 1,000 Google searches and has been used 10 times. Because Tramitia tracks no one and stores nothing on servers, outcomes will be measured through opt-in follow-ups.</p>
+      <p>Tramitia has been live at tramitia.org since November 2026, with six guided procedures and more than 15 indexed guides. In less than a month it already appears in about 3,000 Google searches, climbing with each optimization, and it has been used more than 20 times. Because Tramitia tracks no one and stores nothing on servers, outcomes will be measured through voluntary follow-ups.</p>
     </div>
   </section>
 
@@ -263,13 +263,15 @@ const plan = [
     <div class="contenedor documento-legal">
       <p class="antetitulo">What's next</p>
       <h2 id="titulo-plan">What I would do with the Mozilla Fellowship</h2>
-      <p>Over 12 months, I would expand Tramitia from health to pensions and subsidies, co-designed with older adults and caregivers in Pereira, and turn it into open, citizen-side infrastructure for exercising rights that other Latin American countries can copy.</p>
+      <p>Over 12 months, I would validate Tramitia with older adults in Pereira, expand it from health to pensions and subsidies, and get it ready for a high volume of users. Success means adoption and a UX built for older adults.</p>
+      <p>From the first month: a monthly live pilot with partners, interviews with real users, outreach on Facebook and WhatsApp groups, measurement, adjustments and infrastructure preparation.</p>
       <ul>{plan.map((p) => <li><strong>{p.etapa}:</strong> {p.texto}</li>)}</ul>
       <h3>Where Tramitia is going: voice and chat on WhatsApp</h3>
       <p>The long-term goal is to bring Tramitia to the tools older people and their families already use every day, like WhatsApp, so they can manage everything by voice note and chat instead of web forms. Someone could send a voice message saying "my EPS still has not given me the appointment" and get back the deadline, the next step and the document, or a family member could do it for them.</p>
       <p>That move comes once there is funding and a strong framework for personal and health data in place, because a chat channel means messages pass through a third-party platform. The on-device model tested during the Fellowship is the first step: it shows whether people can describe their problem in their own words while their data stays on their phone.</p>
       <h3>After the Fellowship</h3>
-      <p>Tramitia needs a sustainable model that keeps it free for users. The next step is a partnership with organizations that serve older adults, such as cajas de compensación, senior centers or a foundation, to fund assisted use, new modules and the voice and chat channel.</p>
+      <p>Tramitia remains free for its users, legally incorporated as a non-profit and compliant with Colombia's data protection law. The pilots with the Santa Cruz Parish and the Club Tigres, which partners with senior centers, leave the healthcare, pension and subsidy procedures validated.</p>
+      <p>To sustain and grow it, the infrastructure must be strengthened, since compute and storage are the biggest costs, and social welfare organizations or foundations must come on board to fund new modules. The plan is to keep scaling and partner with non-profits that work with older adults to reach more regions, and the code will remain open so other teams can replicate Tramitia across Latin America.</p>
     </div>
   </section>
 
