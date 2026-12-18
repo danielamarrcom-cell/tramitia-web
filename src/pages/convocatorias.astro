@@ -1,0 +1,62 @@
+---
+// Tramitia para convocatorias (en español): la historia, la necesidad y lo que ya funciona, la misma portada que se
+// presentó a la Mozilla Fellowship. La versión en inglés es /en/ y no se cambia. El inicio del sitio (/) es la portada
+// de trámites. El diseño y los textos viven en src/landing/inicio.es.html (con su CSS en src/styles/landing.css y sus
+// interacciones en public/js/landing.js). Entre la portada y la historia queda el cuadro para escribir (#hablar).
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import '../styles/heroe.css';
+import '../styles/landing.css';
+import inicio from '../landing/inicio.es.html?raw';
+
+const [portada, resto] = inicio.split('<!--buscador-->');
+const ejemplos = ['La EPS no le entrega un medicamento a mi mamá', 'No me dan cita con el especialista', 'Quiero saber de mi pensión', 'Necesito el duplicado de la cédula'];
+
+---
+<Base
+  titulo="Derechos que las personas mayores sí pueden usar | Tramitia"
+  palabraClave="trámites para personas mayores en Colombia"
+  descripcion="Tramitia reúne en un solo lugar los trámites de las personas mayores y sus familias en Colombia, con pasos sencillos y fuentes oficiales. Hoy empezamos por salud con la EPS."
+>
+  <div class="landing" set:html={portada} />
+
+  <section class="banda buscador-seccion" id="hablar-seccion" aria-labelledby="titulo-hablar">
+    <div class="contenedor">
+      <h2 id="titulo-hablar">¿No ve su caso? Cuéntenos con sus palabras</h2>
+      <div class="conversacion" id="hablar">
+        <form id="buscador" novalidate>
+          <div class="conversacion__saludo">
+            <span class="avatar"><img src="/marca/icono-192.png" width="52" height="52" alt="Tramitia, su asistente" /></span>
+            <label for="que-necesita">Hola, soy Tramitia. ¿Qué le gustaría resolver hoy?</label>
+          </div>
+          <textarea id="que-necesita" maxlength="500" autocomplete="off" rows="2" aria-describedby="nota-privacidad" placeholder="Escriba aquí, con sus propias palabras…"></textarea>
+          <div class="conversacion__pie">
+            <p class="conversacion__nota" id="nota-privacidad"><Icono nombre="candado" /><span>Lo que escribe se queda en su celular. <a href="/tu-privacidad/">¿Cómo lo sabemos?</a></span></p>
+            <button type="submit" class="boton">Empezar <Icono nombre="flecha" /></button>
+          </div>
+        </form>
+      </div>
+      <p id="buscador-mensaje" role="status" class="buscador__mensaje"></p>
+      <p class="heroe__ayuda">No necesita saber cómo se llama el trámite. Cuéntenos qué le pasa o toque un ejemplo:</p>
+      <ul class="chips sugerencias" aria-label="Ejemplos para empezar">
+        {ejemplos.map((e) => <li><button type="button" class="chip" data-ejemplo={e}>«{e}»</button></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <div class="landing" set:html={resto} />
+
+  <script src="/js/landing.js" defer is:inline></script>
+  <script>
+    import '../cliente/inicio.ts';
+  </script>
+</Base>
+
+<style>
+  .buscador-seccion { padding: 3.5rem 0 4rem; background: #fff; text-align: center; }
+  .buscador-seccion h2 { max-width: 34rem; margin: 0 auto; }
+  /* Mismo diseño que el resto de la portada: tarjeta blanca con relieve, sin borde de color */
+  .buscador-seccion .conversacion { margin-top: 1.6rem; box-shadow: 0 6px 22px -8px #0b3b5c3d, 0 1px 3px #0b3b5c1a; border: 0; }
+  .buscador-seccion .conversacion::before { display: none; }
+  .buscador-seccion .conversacion:hover { transform: none; }
+</style>

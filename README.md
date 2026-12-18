@@ -111,12 +111,12 @@ is set with `npx wrangler secret put`.
 | Path | What is there |
 |---|---|
 | `src/pages/` | Astro pages: home, procedure categories, health procedures, blog, legal pages, privacy page, English page |
-| `src/landing/` | Markup of the interactive home page, in Spanish and English |
+| `src/landing/` | Markup of the interactive page for funding calls (/convocatorias/) and the English page (/en/) |
 | `src/tramites/` | One file per procedure: questions, result and document (see below) |
 | `src/cliente/` | Browser code: rules engine, local storage, PDF, anonymous counters, waiting-list form |
 | `src/lib/` | Colombian holidays and deadline calculation, text classifier, blog helpers |
 | `src/content/blog/` | Plain-language guides, one Markdown file each, with a publication date |
-| `public/js/landing.js` | Interactions of the home page (Spanish and English) |
+| `public/js/landing.js` | Interactions of /convocatorias/ and /en/ |
 | `public/video/` | The animated explainer shown on the home page |
 | `worker/index.ts` | The Cloudflare Worker: security headers, `/api/*`, scheduled blog publishing |
 | `migrations/` | D1 schema for the waiting list |

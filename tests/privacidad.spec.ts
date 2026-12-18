@@ -124,7 +124,7 @@ test('capturas en celular', async ({ page }) => {
   await page.screenshot({ path: `${CAPTURAS}/celular-paso.png` });
 });
 
-const LANDINGS = ['/', '/salud/', '/pension/', '/subsidios/', '/documentos/', '/servicios-publicos/', '/bancos/', '/impuestos/', '/transito/'];
+const LANDINGS = ['/', '/convocatorias/', '/salud/', '/pension/', '/subsidios/', '/documentos/', '/servicios-publicos/', '/bancos/', '/impuestos/', '/transito/'];
 
 test('todas las landings cargan, tienen un solo H1 y no violan la política de seguridad', async ({ page }) => {
   const { revisar } = vigilar(page);
@@ -149,10 +149,10 @@ test('inicio: un trámite de otra categoría lleva a su landing sin enviar lo es
   revisar();
 });
 
-test('inicio: la portada lleva a la necesidad, responde a los toques y muestra el video sin violar la política de seguridad', async ({ page }) => {
+test('convocatorias: la portada lleva a la necesidad, responde a los toques y muestra el video sin violar la política de seguridad', async ({ page }) => {
   const { revisar } = vigilar(page);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/');
+  await page.goto('/convocatorias/');
   await expect(page.locator('h1')).toContainText('sí pueden usar');
   await page.locator('.hero__cta a').click();
   await expect(page.locator('#need')).toBeInViewport();

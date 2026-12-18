@@ -37,11 +37,12 @@ page is built ahead of time.
 - `astro.config.mjs`: static output, `build.format: 'directory'`, stylesheets and assets are never inlined, so
   that the Content Security Policy can forbid inline code and styles.
 - Pages in `src/pages/`; layout, header and footer in `src/layouts/Base.astro` and `src/components/`.
-- The home page (`src/pages/index.astro`) and the English page (`src/pages/en/index.astro`) render markup from
-  `src/landing/inicio.es.html` and `inicio.en.html`, styled by `src/styles/landing.css` (everything is
+- The home page (`src/pages/index.astro`) is the procedures home: search box, procedures, how it works, recent
+  guides and FAQ. The page for funding calls (`src/pages/convocatorias.astro`, in Spanish) and the English page
+  (`src/pages/en/index.astro`) render markup from `src/landing/inicio.es.html` and `inicio.en.html`, styled by `src/styles/landing.css` (everything is
   scoped under `.landing`) and driven by `public/js/landing.js`, which switches language from `<html lang>`.
 - The animated explainer is a standalone page under `public/video/historia-<lang>/`, shown in an `iframe` on
-  the home page. Only these pages may be framed, and only by the same origin (see Security headers).
+  /convocatorias/ and /en/. Only these pages may be framed, and only by the same origin (see Security headers).
 - Procedures live in `src/tramites/`. A procedure is a data file (questions, result, document template) and
   the generic engine in `src/cliente/motor.ts` runs it.
 - Guides are Markdown files in `src/content/blog/` with a `publicado` date. `scripts/indice-blog.mjs` builds
