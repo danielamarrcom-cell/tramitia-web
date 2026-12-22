@@ -1,7 +1,7 @@
 ---
 titulo: "Cómo hacer un reclamo a la EPS paso a paso (y en cuánto tiempo deben responder)"
-tituloSeo: "Reclamo a la EPS: plazo máximo de 72 horas"
-descripcion: "Cómo hacer un reclamo a la EPS: dónde presentarlo, qué escribir y cuánto tiempo tiene la EPS para responder (24, 48 o 72 horas según el riesgo)."
+tituloSeo: "Queja o reclamo a la EPS: cómo hacerlo y plazos"
+descripcion: "Haga su queja o reclamo a la EPS paso a paso: dónde presentarlo, qué escribir y cuánto tiene la EPS para responderle. Modelo gratis, sin registrarse."
 palabraClave: "cómo hacer un reclamo a la EPS"
 publicado: "2026-11-28"
 categoria: "tramites"

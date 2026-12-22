@@ -1,7 +1,7 @@
 ---
 titulo: "Reclamo, queja ante la Supersalud o tutela: diferencias y cuál usar"
-tituloSeo: "Reclamo, queja o tutela: diferencias y cuál usar"
-descripcion: "Comparamos el reclamo a la EPS, la queja ante la Supersalud y la tutela: ante quién se presentan, cuándo usarlos, plazos y si necesitan abogado."
+tituloSeo: "Queja, reclamo o tutela en salud: diferencias"
+descripcion: "Diferencia entre queja, reclamo y tutela en salud: ante quién va cada uno, cuándo usarlo, cuánto tardan en responder y si necesita abogado."
 palabraClave: "diferencia entre reclamo, queja y tutela"
 publicado: "2026-11-28"
 categoria: "comparativas"
