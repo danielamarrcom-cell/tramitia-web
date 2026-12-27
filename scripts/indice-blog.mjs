@@ -27,6 +27,9 @@ const NORMAS_VERIFICADAS = [
   'Ley 1966 de 2019',
   'Ley 1755 de 2015',
   'Resolución 2335 de 2023',
+  'Decreto 780 de 2016',
+  'Decreto 2353 de 2015',
+  'Decreto 1683 de 2013',
 ];
 const CIRCULARES_VERIFICADAS = ['2023151000000010-5'];
 

@@ -135,6 +135,34 @@ Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato
 
 **Ritmo:** una guía diaria. Para no quedarse sin guías, programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2026-12-31).
 
+## Calendario de enero de 2027 (propuesta del 2026-12-27, pendiente del sí de Daniela)
+
+Escritas y verificadas (rama `guias-enero`): 1, 2 y 3 de enero. Las demás se escriben solo después de verificar y registrar sus datos en `FUENTES.md`. Varias salen de búsquedas reales de Search Console (27 nov a 15 dic).
+
+| Fecha | Guía | Por qué | Estado |
+|---|---|---|---|
+| 2027-01-01 | Cómo cambiarse de EPS (traslado) | Pendiente de la estrategia | Borrador listo |
+| 2027-01-02 | Portabilidad: atención en otra ciudad | Pendiente de la estrategia | Borrador listo |
+| 2027-01-03 | Régimen contributivo y subsidiado | Pendiente de la estrategia | Borrador listo |
+| 2027-01-04 | Quejas y PQR en Nueva EPS: canales oficiales | Búsqueda «quejas nueva eps» | Verificar canales |
+| 2027-01-05 | PQR en Sanitas: cómo radicarla y consultarla | Búsqueda «pqr sanitas» (posición 3) | Verificar canales |
+| 2027-01-06 | PQR y medicamentos a domicilio en Sura | Búsquedas «domicilios sura», «tutelas sura» | Verificar canales |
+| 2027-01-07 | PQRD en Salud Total: todos los canales | Canales ya verificados | Se puede escribir |
+| 2027-01-08 | Reembolso de lo que pagó y la EPS debía cubrir | Pendiente de la estrategia | Verificar norma |
+| 2027-01-09 | Modelo de tutela de salud para descargar | Búsqueda de competidores | Usa datos verificados |
+| 2027-01-10 | Cuánto tiene la Supersalud para responder | Búsqueda en posición 11 | Verificar |
+| 2027-01-11 | Cómo consultar el estado de su PQRD en la Supersalud | «estado pqr supersalud», «supersalud radicado» | Verificar |
+| 2027-01-12 | Si estoy suspendido en la EPS, ¿me atienden por urgencias? | Búsqueda real | Verificar |
+| 2027-01-13 | Medicamentos agotados: qué hacer | «sura medicamentos agotados» | Verificar |
+| 2027-01-14 | Plazos de autorización con la Resolución 2335 de 2023 | Unificar plazos | Ya verificado |
+| 2027-01-15 | Satisfacción de usuarios por EPS | Comparativa (informe oficial) | Verificar en Minsalud |
+| 2027-01-16 | Reclamos por EPS en el último corte | Comparativa (reporte Supersalud) | Verificar corte |
+| 2027-01-17 | Afiliar a sus papás como beneficiarios | Para familias | Verificar |
+| 2027-01-18 | Qué es el Sisbén y para qué sirve en salud | Contributivo y subsidiado | Verificar |
+| 2027-01-19 | Copagos y cuotas moderadoras | Dudas frecuentes | Verificar |
+| 2027-01-20 | Cuando la EPS lo cambia sin pedirlo | Asignación de afiliados | Verificar norma |
+| 2027-01-21 | Personas mayores: qué cobros no aplican | Público principal | Verificar |
+
 ## Cómo agregar una guía
 
 1. Cree `src/content/blog/<direccion>.md` copiando el encabezado de una guía existente.
