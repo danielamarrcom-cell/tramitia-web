@@ -166,7 +166,6 @@ Prioridad de Daniela: autorizaciones por EPS e IPS, información por región (EP
 | 2027-01-22 | Salud Total en Pereira | 1.600 | Canales ya verificados en parte |
 | 2027-01-23 | Nueva EPS en Bucaramanga | 1.600 | Verificar canales |
 | 2027-01-24 | Coosalud en Medellín | 1.600 | Verificar canales |
-| Sugerencia | Cuota moderadora 2027 | cuota moderadora 2026 tiene 8.100; idea del coordinador, no de Daniela | Solo cuando haya valores oficiales |
 
 Salen del plan: medicamento agotado y las guías por departamento.
 
@@ -176,10 +175,24 @@ Salen del plan: medicamento agotado y las guías por departamento.
 |---|---|---|
 | Direccionamiento de Salud Total | salud total autorizaciones 12.100 | Responder autorizaciones en Salud Total (semana del 4 de enero) |
 | Derecho de petición a la EPS | modelo derecho de peticion 3.600 | El título promete un modelo y la guía no lo trae: agregar un modelo para copiar, con las partes del artículo 16 de la Ley 1755 de 2015 |
-| Desacato de tutela | incidente de desacato 1.600 | La guía no usa la frase «incidente de desacato»: usarla en el texto, una pregunta frecuente y la descripción |
+| Desacato de tutela | incidente de desacato 1.600 | La guía no usa la frase «incidente de desacato» ni trae un modelo: usar la frase en el texto, una pregunta y la descripción, y agregar un modelo para copiar |
+| Medidas provisionales en la tutela | medida provisional tutela 720 | Solo usa el plural: agregar «medida provisional» en singular en el texto y una pregunta |
+| Tutela por un familiar (agente oficioso) | agencia oficiosa 390 | Ya usa «agente oficioso»; agregar «agencia oficiosa» |
 | Impugnar un fallo de tutela | impugnacion de tutela 1.000 | El título lo decide Daniela en su canal principal; no cambiarlo desde aquí |
 
 Bajan de prioridad: unir las guías de reclamo y la página de plazos con tabla.
+
+### Guías nuevas sugeridas (no las pidió Daniela; van si ella dice que sí)
+
+| Guía | Búsqueda | Nota |
+|---|---|---|
+| Carta de autorización para reclamar medicamentos | 590 | Encaja en medicamentos, que Daniela pidió priorizar; propuesta para el 25 de enero |
+| Modelo de derecho de petición | 3.600, más «ejemplo» y «cómo hacer» con 2.400 cada una | Primero mejorar la guía existente; guía aparte solo si competirían poco |
+| Cuotas moderadoras y copagos 2027 | 8.100 (dato de 2026) | Solo cuando haya valores oficiales |
+
+Fuera por poco retorno: estado de la PQRD en la Supersalud, autorizaciones en Coosalud y «suspendido en la EPS».
+
+Enfoque de las guías por EPS (autorizaciones, citas y PQR): cuánto se demora la EPS y qué hacer si no contesta, con los plazos de la norma y los canales oficiales de cada EPS.
 
 ## Cómo agregar una guía
 
