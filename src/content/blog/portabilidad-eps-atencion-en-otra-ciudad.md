@@ -11,7 +11,7 @@ faqs:
     r: "Sí. La norma aplica a todas las EPS, también a Nueva EPS: debe atenderlo en el municipio donde esté y responderle en máximo 10 días hábiles (Decreto 780 de 2016, artículos 2.1.12.4 a 2.1.12.6)."
   - p: "¿Qué es la portabilidad en salud?"
     r: "Es la garantía de que puede usar los servicios de salud en cualquier municipio del país, aunque su EPS esté en otro (Decreto 780 de 2016, artículo 2.1.12.4)."
-  - p: "¿Me voy de vacaciones menos de un mes. ¿Qué pasa si me enfermo?"
+  - p: "Me voy de vacaciones menos de un mes. ¿Qué pasa si me enfermo?"
     r: "Es emigración ocasional. Todas las IPS con servicio de urgencias deben atenderle la urgencia y la atención que siga, sean o no de la red de su EPS, y la EPS paga (Decreto 780 de 2016, artículo 2.1.12.5, numeral 1)."
   - p: "¿Y si me voy varios meses?"
     r: "Si se va más de un mes y menos de doce, es emigración temporal. Su EPS debe asignarle una IPS de atención primaria en el municipio donde está y darle acceso a los servicios desde allí (Decreto 780 de 2016, artículo 2.1.12.5, numeral 2)."

@@ -16,7 +16,7 @@ faqs:
   - p: "¿Qué pasa si alguien de mi familia está hospitalizado?"
     r: "Mientras usted o alguien de su núcleo familiar esté internado en una clínica u hospital, no se puede hacer el traslado (Decreto 780 de 2016, artículo 2.1.7.2)."
   - p: "¿Cuántos días se demora un traslado de EPS?"
-    r: "El traslado empieza a regir el primer día de un mes siguiente a la solicitud. Mientras tanto lo sigue atendiendo su EPS actual (Decreto 780 de 2016, artículo 2.1.7.4)."
+    r: "Si la solicitud queda registrada en los primeros 5 días del mes, el traslado rige desde el primer día del mes siguiente. Si se registra después del día 5, rige desde el primer día del mes subsiguiente. Mientras tanto lo sigue atendiendo su EPS actual (Decreto 780 de 2016, artículo 2.1.7.4)."
   - p: "¿Quién me atiende mientras se hace el cambio?"
     r: "Su EPS actual, hasta el día antes de que el traslado empiece a regir. Desde ese día lo atiende la EPS nueva (Decreto 780 de 2016, artículo 2.1.7.4)."
 fuentes:
@@ -65,7 +65,7 @@ El Ministerio de Salud tiene el **Sistema de Afiliación Transaccional (SAT)**, 
 
 ## Quién lo atiende mientras tanto
 
-El traslado no es inmediato: empieza a regir el primer día de un mes siguiente a la solicitud. **Hasta el día anterior lo sigue atendiendo su EPS actual**, y desde ese día lo atiende la nueva (Decreto 780 de 2016, artículo 2.1.7.4). Si alguien de la familia queda hospitalizado antes de esa fecha, el traslado se aplaza.
+El traslado no es inmediato. Si la solicitud queda registrada **en los primeros 5 días del mes**, rige desde el **primer día del mes siguiente**; si se registra **después del día 5**, desde el **primer día del mes subsiguiente**. Por ejemplo, si la registra el 3 de febrero, la EPS nueva lo atiende desde el 1 de marzo; si la registra el 10 de febrero, desde el 1 de abril. **Hasta el día anterior lo sigue atendiendo su EPS actual**, y desde ese día lo atiende la nueva (Decreto 780 de 2016, artículo 2.1.7.4). Si alguien de la familia queda hospitalizado antes de esa fecha, el traslado se aplaza.
 
 ## Si se cambia de ciudad por un tiempo
 
