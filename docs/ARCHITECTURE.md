@@ -120,9 +120,10 @@ things, that a marker text typed into every field of every procedure never appea
 no page violates the Content Security Policy, and that every page has exactly one `h1`. See
 [DATA-AND-PRIVACY.md](DATA-AND-PRIVACY.md) for how this is used as evidence.
 
-`ci/verificar.yml` is a GitHub Actions workflow that runs the same checks on every push and pull request. It is
-parked in `ci/` until the account used to publish has the GitHub `workflow` permission; to enable it, move it to
-`.github/workflows/verificar.yml`.
+`.github/workflows/verificar.yml` is a GitHub Actions workflow that runs the same checks on every pull request and
+every push to `main` (enabled 2026-12-29). `main` is protected: changes land only through pull requests with the
+`privacidad` check passing, admins included, so Cloudflare Workers Builds (which deploys from `main`) only ever sees
+verified commits.
 
 ## Deployment
 

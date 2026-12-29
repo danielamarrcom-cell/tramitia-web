@@ -173,7 +173,7 @@ La fase 2 (cuentas, casos guardados y recordatorios) **no se lanza** hasta cumpl
 - [ ] El abogado de protección de datos revisó la política, los avisos, las autorizaciones, los términos y las plantillas de reclamo, queja y tutela
 - [ ] Está definido el responsable de los datos (persona natural o SAS) y sus datos de contacto están en la política
 - [ ] La prueba automática de «ningún dato del caso sale del navegador» pasa en todos los flujos (`npm run verificar`)
-- [ ] **La verificación de GitHub está activa** (`ci/verificar.yml` movido a `.github/workflows/`, ver README) y la rama `main` exige el chequeo `verificar / privacidad`. Sin esto, la promesa de la página «Su privacidad» («si la prueba falla, la web no se publica») no se cumple: **no publicar el piloto antes**
+- [x] **La verificación de GitHub está activa** (`.github/workflows/verificar.yml`, desde el 2026-12-29) y la rama `main` exige el chequeo `privacidad`. Sin esto, la promesa de la página «Su privacidad» («si la prueba falla, la web no se publica») no se cumple: **no publicar el piloto antes**
 - [ ] Ningún flujo pone datos del caso en la dirección de la página
 - [ ] La CSP y las cabeceras de seguridad están activas (verificadas con securityheaders.com: nota A o A+)
 - [ ] No hay terceros en la página (revisado en la pestaña de red del navegador)

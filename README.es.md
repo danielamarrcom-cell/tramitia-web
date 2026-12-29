@@ -51,13 +51,11 @@ y registre cada norma nueva en `FUENTES.md` antes de publicarla.
    - Comando de compilación: `npm run build`
    - Comando de despliegue: `npx wrangler deploy`
    - Rama de producción: `main`
-4. **Activar la verificación en GitHub (pendiente).** El archivo está en `ci/verificar.yml` porque la sesión de GitHub
-   de este equipo no tiene el permiso `workflow`. Para activarla:
-   - `../.herramientas/gh_2.104.0_macOS_arm64/bin/gh auth refresh -h github.com -s workflow` (lo aprueba la dueña de la cuenta).
-   - Mover el archivo: `mkdir -p .github/workflows && git mv ci/verificar.yml .github/workflows/verificar.yml`, hacer commit y subirlo.
-   - En GitHub: **Settings → Branches → regla para `main`**: exigir el chequeo `verificar / privacidad` y trabajar con pull requests.
-   Así ninguna versión llega a `main` (ni a tramitia.org) sin pasar la prueba de privacidad.
-   **Mientras tanto**, corra `npm run verificar` en local antes de cada subida a `main`.
+4. **Verificación en GitHub (activa desde el 2026-12-29).** `.github/workflows/verificar.yml` corre tipos, pruebas,
+   compilación con revisión de privacidad y la prueba de extremo a extremo en cada pull request y en cada cambio a `main`.
+   La rama `main` está protegida: los cambios entran solo por pull request y con el chequeo `privacidad` en verde,
+   también para quien administra el repositorio. Así ninguna versión llega a `main` (ni a tramitia.org, que Cloudflare
+   publica desde `main`) sin pasar la prueba de privacidad. Antes de abrir el pull request, corra `npm run verificar` en local.
 5. Active la verificación en dos pasos en GitHub y Cloudflare, y acepte el DPA de Cloudflare.
 6. La lista de espera queda **apagada** (`LISTA_ESPERA_ACTIVA = "0"`) hasta que la política de datos esté revisada
    por el abogado y el responsable esté definido. Para activarla, cambie la variable a `"1"` en `wrangler.jsonc`.

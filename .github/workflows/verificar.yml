@@ -4,7 +4,7 @@
 name: verificar
 on:
   push:
-    branches: [main, ci-privacidad]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
