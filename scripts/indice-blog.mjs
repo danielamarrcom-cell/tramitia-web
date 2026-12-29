@@ -30,6 +30,7 @@ const NORMAS_VERIFICADAS = [
   'Decreto 780 de 2016',
   'Decreto 2353 de 2015',
   'Decreto 1683 de 2013',
+  'Ley 4 de 1913',
 ];
 const CIRCULARES_VERIFICADAS = ['2023151000000010-5'];
 

@@ -6,14 +6,14 @@ palabraClave: "derecho de petición EPS"
 publicado: "2026-12-13"
 categoria: "tramites"
 tramite: "reclamo-eps"
-respuesta: "La EPS debe responder un derecho de petición en máximo 15 días desde que lo recibe (Ley 1755 de 2015, artículo 14). Es gratis, no necesita abogado y debe decir a quién va, quién lo presenta, qué pide, por qué y qué anexa (artículo 16). Abajo hay un modelo para copiar. Si es un reclamo por un servicio de salud, la Supersalud fija plazos más cortos: 24, 48 o 72 horas."
+respuesta: "La EPS debe responder un derecho de petición en máximo 15 días hábiles desde que lo recibe, o 10 si pide documentos (Ley 1755 de 2015, artículo 14). Es gratis y debe decir a quién va, quién lo presenta, qué pide, por qué y qué anexa (artículo 16). Abajo hay un modelo para copiar. Si es un reclamo por un servicio de salud, la Supersalud fija plazos más cortos: 24, 48 o 72 horas."
 faqs:
   - p: "¿Se puede presentar un derecho de petición a una EPS?"
     r: "Sí. La ley permite ejercer el derecho de petición ante organizaciones privadas para garantizar derechos fundamentales (Ley 1755 de 2015, artículo 32), y la salud es un derecho fundamental (Ley 1751 de 2015, artículo 2)."
   - p: "¿Necesito abogado o pagar algo?"
     r: "No. Presentar un derecho de petición es gratis y no requiere abogado (Ley 1755 de 2015, artículo 13)."
   - p: "¿En cuánto tiempo me deben responder?"
-    r: "La regla general de la ley es 15 días desde que la reciben; 10 días si pide documentos o información, y 30 días si es una consulta (Ley 1755 de 2015, artículo 14). Para reclamos por servicios de salud, la Supersalud fija plazos más cortos: 24 horas si hay riesgo vital, 48 si el riesgo es priorizado y 72 si es simple (Circular Externa 2023151000000010-5 de 2023)."
+    r: "La regla general de la ley es 15 días hábiles desde que la reciben; 10 días hábiles si pide documentos o información, y 30 días hábiles si es una consulta (Ley 1755 de 2015, artículo 14). Son hábiles porque los plazos en días de la ley no cuentan los feriados (Ley 4 de 1913, artículo 62). Para reclamos por servicios de salud, la Supersalud fija plazos más cortos: 24 horas si hay riesgo vital, 48 si el riesgo es priorizado y 72 si es simple (Circular Externa 2023151000000010-5 de 2023)."
   - p: "¿Qué pasa si la EPS no puede responder a tiempo?"
     r: "Debe avisarle antes de que se venza el plazo, explicarle por qué y decirle cuándo responderá. El nuevo plazo no puede pasar del doble del inicial (Ley 1755 de 2015, artículo 14, parágrafo)."
   - p: "¿Hay un modelo de derecho de petición para copiar?"
@@ -23,6 +23,8 @@ faqs:
 fuentes:
   - texto: "Ley 1755 de 2015, derecho fundamental de petición (Alcaldía de Bogotá, texto de la norma)"
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=62152"
+  - texto: "Ley 4 de 1913, artículo 62: los plazos en días no cuentan los feriados (Función Pública)"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8426"
   - texto: "Ley 1751 de 2015, ley estatutaria de salud (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=60733"
   - texto: "Supersalud: preguntas frecuentes sobre los plazos de respuesta"
@@ -31,7 +33,7 @@ calculadora: "reclamo"
 claves:
   - "Es gratis y no necesita abogado."
   - "Se puede presentar ante la EPS, aunque sea privada."
-  - "Regla general: respuesta en 15 días."
+  - "Regla general: respuesta en 15 días hábiles."
   - "Reclamo de salud: 24, 48 o 72 horas según el riesgo."
   - "Guarde siempre el número de radicado."
 relacionados:
@@ -97,9 +99,9 @@ Guarde una copia con la fecha y el número de radicado. Si lo presenta en la pá
 
 | Tipo de petición | Plazo |
 |---|---|
-| Regla general | 15 días |
-| Documentos o información | 10 días |
-| Consultas | 30 días |
+| Regla general | 15 días hábiles |
+| Documentos o información | 10 días hábiles |
+| Consultas | 30 días hábiles |
 | Reclamo por un servicio de salud con **riesgo vital** | 24 horas |
 | Reclamo con **riesgo priorizado** | 48 horas |
 | Reclamo con **riesgo simple** | 72 horas |
