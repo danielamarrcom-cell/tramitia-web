@@ -3,7 +3,7 @@ titulo: "Cómo cambiarse de EPS: requisitos del traslado y cuándo empieza a reg
 tituloSeo: "Cambiarse de EPS: requisitos y cómo hacerlo"
 descripcion: "Para cambiarse de EPS necesita 360 días en la misma, nadie hospitalizado y llevar a toda la familia. Vea las excepciones y cómo pedirlo en línea, gratis."
 palabraClave: "cambiarse de EPS"
-publicado: "2027-01-01"
+publicado: "2027-01-22"
 categoria: "tramites"
 respuesta: "Puede cambiarse de EPS dentro del mismo régimen si lleva al menos 360 días en su EPS actual, nadie de su familia está hospitalizado, está al día si es independiente y pasa a toda su familia con usted (Decreto 780 de 2016, artículo 2.1.7.2). La solicitud se puede hacer cualquier día del mes. Hasta que el traslado empiece a regir, lo sigue atendiendo su EPS actual."
 faqs:
