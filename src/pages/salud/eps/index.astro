@@ -1,0 +1,30 @@
+---
+// Prueba: /salud/eps/ para elegir la EPS. Por ahora solo Salud Total; las demás esperan lo que muestre esta prueba.
+import Base from '../../../layouts/Base.astro';
+import CabeceraPagina from '../../../components/CabeceraPagina.astro';
+import AvisoUrgencias from '../../../components/AvisoUrgencias.astro';
+import Icono from '../../../components/Icono.astro';
+
+const miga = [{ texto: 'Inicio', href: '/' }, { texto: 'Salud', href: '/salud/' }, { texto: 'Su EPS' }];
+---
+<Base titulo="Su EPS: canales oficiales y trámites" descripcion="Elija su EPS y vea sus canales oficiales para pedir citas, autorizaciones y poner quejas, con la fecha en que los verificamos. Tramitia no es una EPS." palabraClave="canales de atención EPS" revisado="2026-12-29">
+  <CabeceraPagina titulo="Su EPS: canales oficiales y trámites" bajada="Elija su EPS para ver por dónde pedir una cita o una autorización y dónde poner una queja. Tramitia no es una EPS: le mostramos los canales oficiales de cada una." miga={miga} />
+
+  <div class="contenedor zona-pagina">
+    <AvisoUrgencias />
+    <section class="seccion" aria-labelledby="titulo-eps">
+      <h2 id="titulo-eps">Elija su EPS</h2>
+      <ul class="tarjetas">
+        <li>
+          <a class="tarjeta" href="/salud/eps/salud-total/">
+            <span class="icono-tile"><Icono nombre="salud" /></span>
+            <h3 class="tarjeta__titulo">Salud Total</h3>
+            <span class="tarjeta__texto">Citas, autorizaciones, quejas y atención en Pereira.</span>
+            <span class="tarjeta__accion">Ver canales <Icono nombre="flecha" /></span>
+          </a>
+        </li>
+      </ul>
+      <p>Empezamos por Salud Total. Las demás EPS llegan pronto. Mientras tanto, la <a href="/salud/">ruta general de trámites de salud</a> sirve para cualquier EPS.</p>
+    </section>
+  </div>
+</Base>
