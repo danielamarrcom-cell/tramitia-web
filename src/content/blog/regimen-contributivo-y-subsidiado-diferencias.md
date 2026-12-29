@@ -12,7 +12,7 @@ faqs:
   - p: "¿Quiénes están en el régimen subsidiado?"
     r: "Las personas sin capacidad de pago para cubrir el monto total de la cotización, clasificadas según la metodología vigente del Sisbén, o identificadas en listados censales (Decreto 780 de 2016, artículo 2.1.5.1.1)."
   - p: "¿Tengo los mismos derechos en los dos regímenes?"
-    r: "La salud es un derecho fundamental para todas las personas, sin importar el régimen (Ley 1751 de 2015, artículo 2). Los derechos de las guías de Tramitia, como los plazos de citas y medicamentos, aplican en los dos."
+    r: "La salud es un derecho fundamental para todas las personas, sin importar el régimen (Ley 1751 de 2015, artículo 2)."
   - p: "¿Cómo sé en qué régimen estoy?"
     r: "Puede consultar su afiliación en el Sistema de Afiliación Transaccional del Ministerio de Salud, en miseguridadsocial.gov.co."
 fuentes:
@@ -54,9 +54,9 @@ Según el artículo 2.1.5.1.1 del mismo decreto, son afiliados al subsidiado las
 - Personas **no pobres o no vulnerables** según el Sisbén que aportan una contribución solidaria.
 - Personas identificadas en **listados censales**.
 
-## Sus derechos son los mismos
+## La salud es un derecho en los dos
 
-La salud es un **derecho fundamental** para todas las personas (Ley 1751 de 2015, artículo 2). Los plazos de citas, medicamentos, autorizaciones y reclamos que explican las guías de Tramitia aplican igual en los dos regímenes.
+La salud es un **derecho fundamental** para todas las personas, sin importar el régimen (Ley 1751 de 2015, artículo 2).
 
 ## Cómo saber en cuál está
 
