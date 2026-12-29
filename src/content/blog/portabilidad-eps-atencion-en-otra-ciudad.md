@@ -5,7 +5,7 @@ descripcion: "Si se va de su ciudad, su EPS debe atenderlo donde esté. Vea los 
 palabraClave: "portabilidad EPS"
 publicado: "2027-01-02"
 categoria: "derechos"
-respuesta: "La portabilidad es su derecho a que la EPS lo atienda en cualquier municipio del país (Decreto 780 de 2016, artículo 2.1.12.4). Si se va por menos de un mes, cualquier urgencias lo debe atender. Si se va entre un mes y un año, pídala a su EPS por teléfono, por escrito o por correo: tiene 10 días hábiles para asignarle una IPS en su nueva ciudad (artículo 2.1.12.6)."
+respuesta: "La portabilidad es su derecho a que la EPS lo atienda en cualquier municipio del país (Decreto 780 de 2016, artículo 2.1.12.4). Si se va por menos de un mes, cualquier servicio de urgencias lo debe atender. Si se va entre un mes y un año, pídala a su EPS por teléfono, por escrito o por correo: tiene 10 días hábiles para asignarle una IPS en su nueva ciudad (artículo 2.1.12.6)."
 faqs:
   - p: "¿La portabilidad aplica en Nueva EPS?"
     r: "Sí. La norma aplica a todas las EPS, también a Nueva EPS: debe atenderlo en el municipio donde esté y responderle en máximo 10 días hábiles (Decreto 780 de 2016, artículos 2.1.12.4 a 2.1.12.6)."
@@ -24,7 +24,7 @@ fuentes:
     url: "https://normograma.supersalud.gov.co/compilacion/docs/decreto_1683_2013.htm"
 claves:
   - "Lo deben atender en cualquier municipio del país."
-  - "Menos de un mes: cualquier urgencias lo atiende."
+  - "Menos de un mes: cualquier servicio de urgencias lo atiende."
   - "De 1 a 12 meses: pida una IPS en su nueva ciudad."
   - "La EPS responde en máximo 10 días hábiles."
   - "No le pueden exigir ir en persona."
