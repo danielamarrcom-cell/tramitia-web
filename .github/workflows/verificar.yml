@@ -1,12 +1,12 @@
 # Verificación obligatoria antes de publicar: pruebas, compilación con revisión de privacidad
 # y prueba de extremo a extremo de que nada de lo escrito sale del navegador.
-# PENDIENTE DE ACTIVAR: mover este archivo a .github/workflows/verificar.yml (necesita el permiso «workflow» en GitHub)
-# y luego configurar en GitHub una regla de protección de la rama main que exija este chequeo para poder fusionar.
+# Activada el 29 de diciembre de 2026. Corre en cada cambio a main y en cada solicitud de cambio (pull request).
 name: verificar
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
