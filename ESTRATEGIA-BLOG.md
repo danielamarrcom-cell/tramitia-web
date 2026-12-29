@@ -133,41 +133,28 @@ Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato
 - Plazos de autorizaciones de servicios: la Resolución 2335 de 2023 ya está verificada (reemplazó a la 4331 de 2012). Ojo: para citas con especialista la web usa los 5 días hábiles de la Res. 1552 de 2013; revisar si conviene unificar.
 - Una guía por EPS grande («Nueva EPS: cómo reclamar…») solo con canales oficiales verificados de cada EPS.
 
-**Ritmo:** una guía diaria. Para no quedarse sin guías, programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2026-12-31).
+**Ritmo:** dos o tres guías nuevas por semana desde enero de 2027 (antes, una diaria). Programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2027-01-03).
 
-## Calendario de enero de 2027 (versión del 2026-12-29, pendiente del sí de Daniela)
+## Calendario de enero de 2027 (versión del 2026-12-29, con el sí de Daniela)
 
-Prioridad de Daniela: autorizaciones por EPS e IPS, información por región (EPS más ciudad), medicamentos y citas, en el orden del volumen de búsqueda en Colombia (OpenSEO, 28 dic) y de Search Console. Datos en `/mnt/project-files/tramitia/volumenes-openseo-2026-12-28.md`. En las búsquedas por EPS manda el portal de cada EPS: cada guía responde las preguntas que muestra Google (WhatsApp, cuánto tarda, qué hacer si no hay agenda), con canales tomados de la página oficial de la EPS y datos registrados en `FUENTES.md`.
+Ritmo: **dos o tres guías nuevas por semana** (lunes, miércoles y viernes, o el día hábil siguiente si es festivo), y el resto del tiempo se mejoran las siete guías más vistas en Search Console. Prioridad de Daniela: autorizaciones por EPS e IPS, información por región (EPS más ciudad), medicamentos y citas. **Primero se prueba con Salud Total** (páginas /salud/eps/ en la rama `eps-salud-total`); las demás EPS esperan lo que muestren Search Console y los contadores anónimos de esa prueba. Volúmenes en `/mnt/project-files/tramitia/volumenes-openseo-2026-12-28.md` (OpenSEO, Colombia, 28 dic).
 
 | Fecha | Guía | Búsquedas al mes y motivo | Estado |
 |---|---|---|---|
-| 2027-01-01 | Cómo cambiarse de EPS (traslado) | cambio de eps 6.600 y traslado de eps 5.400; entran sitios de terceros | Escrita, revisión de Daniela |
-| 2027-01-02 | Portabilidad (también Nueva EPS) | portabilidad nueva eps 6.600; entran sitios de terceros | Escrita, revisión de Daniela |
-| 2027-01-03 | Régimen contributivo y subsidiado | 2.900 y 2.400 | Escrita, revisión de Daniela |
-| Semana del 4 | Actualizar la guía de direccionamiento de Salud Total | salud total autorizaciones 12.100; ya en posición 11 | Actualizar, no guía nueva |
-| 2027-01-04 | Autorizaciones en Nueva EPS | 9.900; preguntas: por WhatsApp, teléfono, cómo autorizar una orden | Verificar canales (su sitio bloquea la lectura automática) |
-| 2027-01-05 | Citas en Sura | 550.000 y 60.500 | Verificar canales |
-| 2027-01-06 | Citas en Salud Total | 74.000 | Canales parcialmente verificados |
-| 2027-01-07 | Autorizaciones en Savia Salud (Antioquia) | 22.200 | Verificar canales |
-| 2027-01-08 | Medicamentos en Sura: domicilio, pendientes y renovación | 27.100 y 6.600; enlaza la guía general de domicilios | Página oficial leída el 29 dic |
-| 2027-01-09 | Citas en Sanitas | 49.500 | Verificar canales |
-| 2027-01-10 | Citas en Nueva EPS (WhatsApp, teléfono, si no hay agenda) | 40.500 | Verificar canales |
-| 2027-01-11 | PQR en Sanitas y cuánto tarda la respuesta | 9.900 | Página oficial leída el 29 dic |
-| 2027-01-12 | Autorizaciones en Sanitas | 8.100 | Verificar canales |
-| 2027-01-13 | Citas en Colsubsidio | 165.000 | Verificar canales |
-| 2027-01-14 | Citas en Famisanar | 22.200 | Verificar canales |
-| 2027-01-15 | Autorizaciones en Sura | 5.400 | Verificar canales |
-| 2027-01-16 | Citas en Viva 1A | 14.800 | Verificar canales |
-| 2027-01-17 | Audifarma: cómo reclamar medicamentos | 49.500 | Verificar canales |
-| 2027-01-18 | Citas en Compensar | 12.100 | Verificar canales |
-| 2027-01-19 | Autorizaciones en Emssanar | 3.600 | Verificar canales |
-| 2027-01-20 | Autorizaciones en Famisanar | 3.600 | Verificar canales |
-| 2027-01-21 | PQR en Nueva EPS | 3.600 | Verificar canales |
-| 2027-01-22 | Salud Total en Pereira | 1.600 | Canales ya verificados en parte |
-| 2027-01-23 | Nueva EPS en Bucaramanga | 1.600 | Verificar canales |
-| 2027-01-24 | Coosalud en Medellín | 1.600 | Verificar canales |
+| 2027-01-01 | Cómo cambiarse de EPS (traslado) | cambio de eps 6.600 y traslado de eps 5.400 | Programada |
+| 2027-01-02 | Portabilidad (también Nueva EPS) | portabilidad nueva eps 6.600 | Programada |
+| 2027-01-03 | Régimen contributivo y subsidiado | 2.900 y 2.400 | Programada |
+| 2027-01-04 (lunes) | Festivos de 2027 y plazos de la EPS (actualiza la de diciembre, misma dirección) | fue la más vista del 21 al 27 dic (392 impresiones) | Rama `festivos-2027`, espera el sí de Daniela |
+| 2027-01-06 (miércoles) | Salud Total: autorizaciones (direccionamiento), citas y Pereira | salud total autorizaciones 12.100; citas salud total 74.000; salud total pereira 1.600 | Rama `eps-salud-total`, espera el sí de Daniela |
+| 2027-01-08 (viernes) | Carta de autorización para reclamar medicamentos | 590; medicamentos | Escribir y verificar |
+| 2027-01-12 (martes; el 11 es festivo) | Incidente de desacato: modelo (mejora de la guía de desacato) | incidente de desacato 1.600 | Verificar el art. 52 del Decreto 2591 antes del modelo |
+| 2027-01-14 (jueves) | Audifarma: cómo reclamar medicamentos | 49.500; gestor de medicamentos de Salud Total y otras EPS | Verificar canales |
+| 2027-01-18 (lunes) | Medida provisional y agencia oficiosa (mejoras de dos guías) | 720 y 390 | Cambios pequeños, sin guía nueva |
+| 2027-01-20 (miércoles) | Revisión de la prueba de Salud Total | Search Console y contadores anónimos | Decide la siguiente EPS |
+| 2027-01-22 (viernes) | Cuotas moderadoras y copagos 2027 | 8.100 (dato de 2026) | Solo con valores oficiales de 2027 |
+| Desde el 25 de enero | Siguiente EPS, si la prueba funciona: Nueva EPS (autorizaciones 9.900, citas 40.500) o Sura (citas 550.000, medicamentos 27.100) | | Espera la revisión del 20 de enero |
 
-Salen del plan: medicamento agotado y las guías por departamento.
+Quedan en espera hasta ver la prueba de Salud Total: las guías por EPS de Sanitas, Colsubsidio, Famisanar, Viva 1A, Compensar, Emssanar, Savia Salud y Coosalud, y las de región (Nueva EPS en Bucaramanga, Coosalud en Medellín).
 
 ### Mejoras a guías existentes (después de las prioridades de Daniela, sin publicar)
 
