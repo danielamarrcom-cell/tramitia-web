@@ -1,12 +1,14 @@
 ---
 titulo: "Portabilidad de la EPS: cómo pedir que lo atiendan en otra ciudad"
-tituloSeo: "Portabilidad EPS: atención en otra ciudad"
+tituloSeo: "Portabilidad EPS y Nueva EPS: cómo pedirla"
 descripcion: "Si se va de su ciudad, su EPS debe atenderlo donde esté. Vea los tipos de portabilidad, cómo pedirla y el plazo de 10 días hábiles para responder."
 palabraClave: "portabilidad EPS"
-publicado: "2027-01-23"
+publicado: "2027-01-02"
 categoria: "derechos"
 respuesta: "La portabilidad es su derecho a que la EPS lo atienda en cualquier municipio del país (Decreto 780 de 2016, artículo 2.1.12.4). Si se va por menos de un mes, cualquier urgencias lo debe atender. Si se va entre un mes y un año, pídala a su EPS por teléfono, por escrito o por correo: tiene 10 días hábiles para asignarle una IPS en su nueva ciudad (artículo 2.1.12.6)."
 faqs:
+  - p: "¿La portabilidad aplica en Nueva EPS?"
+    r: "Sí. La norma aplica a todas las EPS, también a Nueva EPS: debe atenderlo en el municipio donde esté y responderle en máximo 10 días hábiles (Decreto 780 de 2016, artículos 2.1.12.4 a 2.1.12.6)."
   - p: "¿Qué es la portabilidad en salud?"
     r: "Es la garantía de que puede usar los servicios de salud en cualquier municipio del país, aunque su EPS esté en otro (Decreto 780 de 2016, artículo 2.1.12.4)."
   - p: "¿Me voy de vacaciones menos de un mes. ¿Qué pasa si me enfermo?"
@@ -32,7 +34,7 @@ relacionados:
   - "derechos-del-paciente-frente-a-la-eps"
 ---
 
-Se va a trabajar unos meses a otra ciudad, acompaña a un familiar o pasa una temporada con sus hijos. Su EPS no lo puede dejar sin atención por eso. Se llama **portabilidad**.
+Se va a trabajar unos meses a otra ciudad, acompaña a un familiar o pasa una temporada con sus hijos. Su EPS no lo puede dejar sin atención por eso. Se llama **portabilidad**, y aplica en todas las EPS, también en Nueva EPS, Sura, Sanitas o Salud Total.
 
 ## Qué es
 

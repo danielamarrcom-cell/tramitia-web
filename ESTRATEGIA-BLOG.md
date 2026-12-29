@@ -137,36 +137,38 @@ Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato
 
 ## Calendario de enero de 2027 (versión del 2026-12-29, pendiente del sí de Daniela)
 
-Prioridad que pidió Daniela el 2026-12-28: autorizaciones por EPS e IPS, información por región, medicamentos y citas, en el orden de lo que más busca la gente. El orden sale de su exportación de Search Console (27 nov a 15 dic) y se ajusta cuando lleguen los volúmenes de búsqueda. Cada guía se escribe solo después de verificar y registrar sus datos en `FUENTES.md`, y los canales de cada EPS se toman de su página oficial.
+Prioridad de Daniela: autorizaciones por EPS e IPS, información por región (EPS más ciudad), medicamentos y citas, en el orden del volumen de búsqueda en Colombia (OpenSEO, 28 dic) y de Search Console. Datos en `/mnt/project-files/tramitia/volumenes-openseo-2026-12-28.md`. En las búsquedas por EPS manda el portal de cada EPS: cada guía responde las preguntas que muestra Google (WhatsApp, cuánto tarda, qué hacer si no hay agenda), con canales tomados de la página oficial de la EPS y datos registrados en `FUENTES.md`.
 
-| Fecha | Guía | Por qué va aquí | Estado |
+| Fecha | Guía | Búsquedas al mes y motivo | Estado |
 |---|---|---|---|
-| 2027-01-01 | PQR en Sanitas: cómo radicarla y consultarla | «pqr sanitas» y «consultar pqr sanitas eps», ya en posición 3 | Verificar canales |
-| 2027-01-02 | Medicamentos a domicilio en Sura | «domicilios sura» (posición 2) y «epssura medicamentos a domicilio» | Verificar canales |
-| 2027-01-03 | Autorizaciones en Nueva EPS: cómo pedirlas y cuánto tardan | EPS con más tutelas; guía de cirugía es la más vista | Verificar canales |
-| 2027-01-04 | Medicamento agotado o pendiente: qué hacer | «sura medicamentos agotados»; guía de medicamentos con 230 impresiones | Usa datos verificados |
-| 2027-01-05 | Citas en Nueva EPS: canales oficiales | «citas eps»; guía de citas con 321 impresiones | Verificar canales |
-| 2027-01-06 | Autorizaciones en Sura | Autorizaciones por EPS | Verificar canales |
-| 2027-01-07 | Citas en Sanitas | Citas por EPS | Verificar canales |
-| 2027-01-08 | Autorizaciones en Sanitas | Autorizaciones por EPS | Verificar canales |
-| 2027-01-09 | Quejas y PQR en Nueva EPS | «quejas nueva eps», «radicar derecho de petición nueva eps correo» | Verificar canales |
-| 2027-01-10 | Citas en Sura | Citas por EPS | Verificar canales |
-| 2027-01-11 | Salud en Risaralda: Comfamiliar, Salud Total y dónde reclamar | Región; canales ya verificados | Se puede escribir |
-| 2027-01-12 | Autorizaciones en Famisanar | Autorizaciones por EPS | Verificar canales |
-| 2027-01-13 | Medicamentos fuera del plan: qué hacer | Medicamentos | Verificar norma |
-| 2027-01-14 | Tutelas y derechos en salud en Antioquia | Región; datos de la Defensoría ya verificados | Verificar canales locales |
-| 2027-01-15 | Autorizaciones en Compensar | Autorizaciones por EPS | Verificar canales |
-| 2027-01-16 | Salud en el Valle del Cauca | Región | Verificar canales locales |
-| 2027-01-17 | Autorizaciones en Coosalud | Autorizaciones por EPS | Verificar canales |
-| 2027-01-18 | Salud en Bogotá: dónde reclamar | Región | Verificar canales locales |
-| 2027-01-19 | Si estoy suspendido en la EPS, ¿me atienden? | Búsqueda real | Verificar |
-| 2027-01-20 | Cuánto tiene la Supersalud para responder | Búsqueda en posición 11 | Verificar |
-| 2027-01-21 | Consultar el estado de su PQRD en la Supersalud | «estado pqr supersalud», «supersalud radicado» | Verificar |
-| 2027-01-22 | Cómo cambiarse de EPS (traslado) | Ya escrita y verificada | Lista |
-| 2027-01-23 | Portabilidad: atención en otra ciudad | Ya escrita y verificada | Lista |
-| 2027-01-24 | Régimen contributivo y subsidiado | Ya escrita y verificada | Lista |
+| 2027-01-01 | Cómo cambiarse de EPS (traslado) | cambio de eps 6.600 y traslado de eps 5.400; entran sitios de terceros | Escrita, revisión de Daniela |
+| 2027-01-02 | Portabilidad (también Nueva EPS) | portabilidad nueva eps 6.600; entran sitios de terceros | Escrita, revisión de Daniela |
+| 2027-01-03 | Régimen contributivo y subsidiado | 2.900 y 2.400 | Escrita, revisión de Daniela |
+| Semana del 4 | Actualizar la guía de direccionamiento de Salud Total | salud total autorizaciones 12.100; ya en posición 11 | Actualizar, no guía nueva |
+| 2027-01-04 | Autorizaciones en Nueva EPS | 9.900; preguntas: por WhatsApp, teléfono, cómo autorizar una orden | Verificar canales (su sitio bloquea la lectura automática) |
+| 2027-01-05 | Citas en Sura | 550.000 y 60.500 | Verificar canales |
+| 2027-01-06 | Citas en Salud Total | 74.000 | Canales parcialmente verificados |
+| 2027-01-07 | Autorizaciones en Savia Salud (Antioquia) | 22.200 | Verificar canales |
+| 2027-01-08 | Medicamentos en Sura: domicilio, pendientes y renovación | 27.100 y 6.600; enlaza la guía general de domicilios | Página oficial leída el 29 dic |
+| 2027-01-09 | Citas en Sanitas | 49.500 | Verificar canales |
+| 2027-01-10 | Citas en Nueva EPS (WhatsApp, teléfono, si no hay agenda) | 40.500 | Verificar canales |
+| 2027-01-11 | PQR en Sanitas y cuánto tarda la respuesta | 9.900 | Página oficial leída el 29 dic |
+| 2027-01-12 | Autorizaciones en Sanitas | 8.100 | Verificar canales |
+| 2027-01-13 | Citas en Colsubsidio | 165.000 | Verificar canales |
+| 2027-01-14 | Citas en Famisanar | 22.200 | Verificar canales |
+| 2027-01-15 | Autorizaciones en Sura | 5.400 | Verificar canales |
+| 2027-01-16 | Citas en Viva 1A | 14.800 | Verificar canales |
+| 2027-01-17 | Audifarma: cómo reclamar medicamentos | 49.500 | Verificar canales |
+| 2027-01-18 | Citas en Compensar | 12.100 | Verificar canales |
+| 2027-01-19 | Autorizaciones en Emssanar | 3.600 | Verificar canales |
+| 2027-01-20 | Autorizaciones en Famisanar | 3.600 | Verificar canales |
+| 2027-01-21 | PQR en Nueva EPS | 3.600 | Verificar canales |
+| 2027-01-22 | Salud Total en Pereira | 1.600 | Canales ya verificados en parte |
+| 2027-01-23 | Nueva EPS en Bucaramanga | 1.600 | Verificar canales |
+| 2027-01-24 | Coosalud en Medellín | 1.600 | Verificar canales |
+| Sugerencia | Cuota moderadora 2027 | cuota moderadora 2026 tiene 8.100; idea del coordinador, no de Daniela | Solo cuando haya valores oficiales |
 
-Respaldo: si las guías del 1 al 3 de enero no quedan revisadas antes del 31 de diciembre, las tres ya escritas pasan a esas fechas para que no quede ningún día sin guía.
+Salen del plan: medicamento agotado y las guías por departamento.
 
 ## Cómo agregar una guía
 
