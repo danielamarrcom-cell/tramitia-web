@@ -37,6 +37,7 @@ a.etiqueta-cat:hover { background: rgb(35 163 216 / 0.18); }
 .articulo-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 1.4rem 0 0; font-size: 0.88rem; color: var(--tinta-suave); }
 .articulo-meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .articulo-meta svg { width: 1.05em; height: 1.05em; color: var(--azul); }
+.articulo-meta a { color: inherit; font-weight: 600; }
 
 .articulo-rejilla { display: grid; gap: 2.5rem; padding-top: 2.5rem; padding-bottom: 2rem; }
 @media (min-width: 1024px) { .articulo-rejilla { grid-template-columns: minmax(0, 1fr) 18rem; gap: 4rem; } }

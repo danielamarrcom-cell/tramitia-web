@@ -53,7 +53,14 @@ const articulo = {
   wordCount: (guia.body ?? '').split(/\s+/).filter(Boolean).length,
   isAccessibleForFree: true,
   image: 'https://tramitia.org/og.png',
-  author: { '@type': 'Organization', name: 'Equipo Tramitia', url: 'https://tramitia.org/' },
+  author: {
+    '@type': 'Person',
+    '@id': 'https://tramitia.org/convocatorias/#who',
+    name: 'Daniela Marín Ramírez',
+    jobTitle: 'Fundadora de Tramitia',
+    url: 'https://tramitia.org/convocatorias/#who',
+    worksFor: { '@id': 'https://tramitia.org/#organizacion' },
+  },
   publisher: {
     '@type': 'Organization',
     '@id': 'https://tramitia.org/#organizacion',
@@ -75,6 +82,7 @@ const articulo = {
       <a class="etiqueta-cat" href={`/blog/#${d.categoria}`}>{CATEGORIAS_BLOG[d.categoria]}</a>
       <h1 class="entrada">{d.titulo}</h1>
       <p class="articulo-meta">
+        <span><Icono nombre="familia" />Por <a href="/convocatorias/#who" rel="author">Daniela Marín Ramírez</a>, fundadora de Tramitia</span>
         <span><Icono nombre="calendario" />Publicado el <time datetime={d.publicado}>{fechaLegible(d.publicado)}</time></span>
         {d.actualizado && <span><Icono nombre="check" />Actualizado el <time datetime={d.actualizado}>{fechaLegible(d.actualizado)}</time></span>}
         <span><Icono nombre="reloj" />{minutos} min de lectura</span>
@@ -138,7 +146,7 @@ const articulo = {
         </ol>
         <div class="como-hacemos">
           <p class="como-hacemos__titulo"><Icono nombre="escudo" />Cómo hacemos esta guía</p>
-          <p>La escribe el equipo de Tramitia en palabras sencillas. Cada norma, plazo y cifra sale de una fuente oficial que leímos y enlazamos arriba, y llevamos un registro con la fecha en que verificamos cada dato. Publicada el {fechaLegible(d.publicado)}{d.actualizado ? `, actualizada el ${fechaLegible(d.actualizado)}` : ''}. ¿Encontró un error? Escríbanos a <a href="mailto:info@tramitia.org">info@tramitia.org</a> y lo corregimos.</p>
+          <p>La escribe <a href="/convocatorias/#who" rel="author">Daniela Marín Ramírez</a>, fundadora de Tramitia, en palabras sencillas. Cada norma, plazo y cifra sale de una fuente oficial que leímos y enlazamos arriba, y llevamos un registro con la fecha en que verificamos cada dato. Publicada el {fechaLegible(d.publicado)}{d.actualizado ? `, actualizada el ${fechaLegible(d.actualizado)}` : ''}. ¿Encontró un error? Escríbanos a <a href="mailto:info@tramitia.org">info@tramitia.org</a> y lo corregimos.</p>
         </div>
         <p class="aviso-informativo">Esta guía es informativa y no reemplaza la asesoría de un abogado ni de un profesional de la salud. Tramitia no es una entidad del Estado ni una EPS. Las normas pueden cambiar: confirme siempre en el canal oficial.</p>
       </section>
