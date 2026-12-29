@@ -170,6 +170,17 @@ Prioridad de Daniela: autorizaciones por EPS e IPS, información por región (EP
 
 Salen del plan: medicamento agotado y las guías por departamento.
 
+### Mejoras a guías existentes (después de las prioridades de Daniela, sin publicar)
+
+| Guía | Búsqueda | Qué cambiar |
+|---|---|---|
+| Direccionamiento de Salud Total | salud total autorizaciones 12.100 | Responder autorizaciones en Salud Total (semana del 4 de enero) |
+| Derecho de petición a la EPS | modelo derecho de peticion 3.600 | El título promete un modelo y la guía no lo trae: agregar un modelo para copiar, con las partes del artículo 16 de la Ley 1755 de 2015 |
+| Desacato de tutela | incidente de desacato 1.600 | La guía no usa la frase «incidente de desacato»: usarla en el texto, una pregunta frecuente y la descripción |
+| Impugnar un fallo de tutela | impugnacion de tutela 1.000 | El título lo decide Daniela en su canal principal; no cambiarlo desde aquí |
+
+Bajan de prioridad: unir las guías de reclamo y la página de plazos con tabla.
+
 ## Cómo agregar una guía
 
 1. Cree `src/content/blog/<direccion>.md` copiando el encabezado de una guía existente.
