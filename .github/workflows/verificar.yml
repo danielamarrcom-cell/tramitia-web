@@ -22,12 +22,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Tipos de TypeScript
-        run: npm run tipos
       - name: Pruebas (festivos y clasificador)
         run: npm test
       - name: Compilar y revisar privacidad del sitio
         run: npm run build
+      - name: Tipos de TypeScript (después de compilar, que genera los tipos de las guías)
+        run: npm run tipos
       - name: Base de datos local para la lista de espera
         run: |
           printf 'LISTA_ESPERA_ACTIVA=1\nENTORNO=local\nACCESO=publico\n' > .dev.vars
