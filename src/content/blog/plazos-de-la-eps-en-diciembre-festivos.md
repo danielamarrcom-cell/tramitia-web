@@ -8,7 +8,7 @@ actualizado: "2027-01-04"
 categoria: "tramites"
 tramite: "cita-medica"
 calculadora: "cita"
-respuesta: "Colombia tiene 18 festivos en 2027 (Ley 51 de 1983). Los plazos en días hábiles, como los 3 días para una cita de medicina general o los 5 días para la autorización con el especialista, no cuentan sábados, domingos ni festivos. Los plazos en horas, como la respuesta a un reclamo (24, 48 o 72 horas), son horas corridas: siguen corriendo en festivos y fines de semana."
+respuesta: "Colombia tiene 18 festivos en 2027 (Ley 51 de 1983). Los plazos en días hábiles, como los 3 días para una cita de medicina general o los 5 días para autorizar la cita con el especialista (Resolución 1552 de 2013), no cuentan sábados, domingos ni festivos. Los plazos en horas, como la respuesta a un reclamo (24, 48 o 72 horas), son horas corridas: siguen corriendo en festivos y fines de semana."
 claves:
   - "Los próximos festivos: lunes 11 de enero, lunes 22 de marzo y jueves 25 y viernes 26 de marzo (Semana Santa)."
   - "Un festivo que no cae en lunes se pasa al lunes siguiente, salvo los de fecha fija y los de Semana Santa."
@@ -26,6 +26,8 @@ fuentes:
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4954"
   - texto: "Resolución 1552 de 2013 (Alcaldía de Bogotá, texto de la norma)"
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=53131"
+  - texto: "Resolución 2335 de 2023, artículo 9: plazos de autorización de servicios programados (Normograma Supersalud)"
+    url: "https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsaludps_2335_2023.htm"
   - texto: "Supersalud: preguntas frecuentes sobre los plazos de respuesta"
     url: "https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes"
   - texto: "Ley 1751 de 2015, artículo 14 (Función Pública)"
@@ -42,10 +44,11 @@ Un puente festivo no detiene sus derechos frente a la EPS. Lo importante es sabe
 
 | Tipo de plazo | Ejemplos | ¿Cuentan festivos y fines de semana? |
 |---|---|---|
-| **Días hábiles** | Cita de medicina general (3 días), autorización de cita con especialista (5 días) | No |
+| **Días hábiles** | Cita de medicina general (3 días) y autorización de la cita con el especialista (5 días), Resolución 1552 de 2013 | No |
+| **Días calendario** | Autorización de una cirugía o un procedimiento programado: 2 días si es prioritario y 5 días para definir dónde se hace si no lo es, Resolución 2335 de 2023 | Sí |
 | **Horas corridas** | Respuesta a un reclamo (24, 48 o 72 horas), medicamento pendiente (48 horas) | Sí |
 
-Los días hábiles van de lunes a viernes, sin festivos. Las horas corridas siguen contando todos los días.
+Los días hábiles van de lunes a viernes, sin festivos. Los días calendario y las horas corridas siguen contando todos los días.
 
 ## Los festivos de 2027
 
