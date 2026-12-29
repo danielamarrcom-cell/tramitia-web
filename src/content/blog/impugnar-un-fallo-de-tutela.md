@@ -1,6 +1,6 @@
 ---
-titulo: "Impugnar un fallo de tutela: qué hacer si el juez no le da la razón"
-tituloSeo: "Impugnar un fallo de tutela: plazo y pasos"
+titulo: "Impugnación de tutela: qué hacer si el juez no le da la razón"
+tituloSeo: "Impugnación de tutela: plazo y pasos"
 descripcion: "Si el juez negó su tutela de salud, puede impugnar el fallo dentro de los 3 días siguientes a la notificación. Quién puede hacerlo, cómo y qué pasa después."
 palabraClave: "impugnar fallo de tutela"
 publicado: "2026-12-30"
