@@ -4,6 +4,9 @@
   background: #fff; border: 1px solid var(--borde-suave); border-radius: var(--radio-grande); box-shadow: var(--sombra-fuerte);
   scroll-margin-top: calc(var(--alto-encabezado) + 1rem);
 }
+/* El aviso de urgencias va antes del asistente: toma su lugar sobre la cabecera y el asistente queda debajo. */
+.zona-pagina > .caja--urgente:first-child { z-index: 2; margin: -2rem 0 1.2rem; }
+.zona-pagina > .caja--urgente:first-child + .zona-asistente { margin-top: 0; }
 @media (min-width: 768px) { .zona-asistente { padding: 2.2rem 2.5rem 2.4rem; } }
 .zona-asistente h2 { margin: 0; font-size: clamp(1.3rem, 3.6vw, 1.65rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
 .zona-asistente h2:focus { outline: none; box-shadow: none; }

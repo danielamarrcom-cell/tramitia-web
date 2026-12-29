@@ -31,6 +31,8 @@ const [tituloPreguntas, resaltadoPreguntas] = TITULO_PREGUNTAS[flujo.id] ?? ['Pr
   </CabeceraPagina>
 
   <div class="contenedor zona-pagina">
+    <AvisoUrgencias />
+
     <section class="zona-asistente" data-flujo={flujo.id} aria-label="Asistente paso a paso">
       <div class="sin-js caja caja--aviso">
         <p>Para usar el asistente paso a paso, active JavaScript en su navegador. Más abajo está la guía con lo que debe saber.</p>
@@ -57,7 +59,6 @@ const [tituloPreguntas, resaltadoPreguntas] = TITULO_PREGUNTAS[flujo.id] ?? ['Pr
       <p class="sello"><Icono nombre="check" />Información revisada el 26 de noviembre de 2026 con fuentes oficiales. Las normas pueden cambiar: confirme en el canal oficial.</p>
     </section>
 
-    <AvisoUrgencias />
   </div>
 
   <Preguntas titulo={tituloPreguntas} resaltado={resaltadoPreguntas} preguntas={flujo.preguntas} suave
