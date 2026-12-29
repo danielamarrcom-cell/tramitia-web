@@ -5,7 +5,7 @@ descripcion: "La lista de sus derechos frente a la EPS en palabras sencillas: ci
 palabraClave: "derechos del paciente EPS"
 publicado: "2026-11-28"
 categoria: "derechos"
-respuesta: "La salud es un derecho fundamental. La EPS debe darle cita de medicina general en máximo 3 días hábiles, entregarle un medicamento pendiente en máximo 48 horas, tramitar las autorizaciones sin pasárselas a usted y atenderle en urgencias sin pedir autorización. Si no cumple, puede reclamar, quejarse ante la Supersalud o presentar una tutela."
+respuesta: "La salud es un derecho fundamental (Ley 1751 de 2015). La EPS debe darle cita de medicina general en máximo 3 días hábiles (Resolución 1552 de 2013), entregarle un medicamento pendiente en máximo 48 horas (Decreto-ley 019 de 2012), tramitar las autorizaciones sin pasárselas a usted y atenderle en urgencias sin autorización. Si no cumple, reclame, quéjese ante la Supersalud o presente una tutela."
 faqs:
   - p: "¿Cuáles son mis derechos frente a la EPS?"
     r: "Recibir atención oportuna, porque la salud es un derecho fundamental; tener cita de medicina general en máximo 3 días hábiles; recibir lo pendiente de un medicamento en máximo 48 horas; que la clínica tramite las autorizaciones por usted; y ser atendido en urgencias sin autorización previa."
