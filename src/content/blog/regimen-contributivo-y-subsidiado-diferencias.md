@@ -3,7 +3,7 @@ titulo: "Régimen contributivo y subsidiado: diferencias y a cuál pertenece ust
 tituloSeo: "Contributivo o subsidiado: diferencias"
 descripcion: "Contributivo: quien tiene contrato, es pensionado o independiente con ingresos. Subsidiado: quien no puede pagar la cotización. Vea a cuál pertenece."
 palabraClave: "régimen contributivo y subsidiado"
-publicado: "2027-01-03"
+publicado: "2027-01-24"
 categoria: "derechos"
 respuesta: "Al contributivo pertenecen quienes cotizan: personas con contrato de trabajo, servidores públicos, pensionados e independientes con ingresos de un salario mínimo o más, y su familia (Decreto 780 de 2016, artículo 2.1.4.1). Al subsidiado, quienes no pueden pagar toda la cotización, según el Sisbén o listados censales (artículo 2.1.5.1.1)."
 faqs:

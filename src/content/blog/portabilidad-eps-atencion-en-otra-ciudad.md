@@ -3,7 +3,7 @@ titulo: "Portabilidad de la EPS: cómo pedir que lo atiendan en otra ciudad"
 tituloSeo: "Portabilidad EPS: atención en otra ciudad"
 descripcion: "Si se va de su ciudad, su EPS debe atenderlo donde esté. Vea los tipos de portabilidad, cómo pedirla y el plazo de 10 días hábiles para responder."
 palabraClave: "portabilidad EPS"
-publicado: "2027-01-02"
+publicado: "2027-01-23"
 categoria: "derechos"
 respuesta: "La portabilidad es su derecho a que la EPS lo atienda en cualquier municipio del país (Decreto 780 de 2016, artículo 2.1.12.4). Si se va por menos de un mes, cualquier urgencias lo debe atender. Si se va entre un mes y un año, pídala a su EPS por teléfono, por escrito o por correo: tiene 10 días hábiles para asignarle una IPS en su nueva ciudad (artículo 2.1.12.6)."
 faqs:

@@ -135,33 +135,38 @@ Antes de escribirlas hay que **verificar y registrar** en `FUENTES.md` cada dato
 
 **Ritmo:** una guía diaria. Para no quedarse sin guías, programe un lote de 2 a 3 semanas antes de que se acabe el calendario (la última hoy es del 2026-12-31).
 
-## Calendario de enero de 2027 (propuesta del 2026-12-27, pendiente del sí de Daniela)
+## Calendario de enero de 2027 (versión del 2026-12-29, pendiente del sí de Daniela)
 
-Escritas y verificadas (rama `guias-enero`): 1, 2 y 3 de enero. Las demás se escriben solo después de verificar y registrar sus datos en `FUENTES.md`. Varias salen de búsquedas reales de Search Console (27 nov a 15 dic).
+Prioridad que pidió Daniela el 2026-12-28: autorizaciones por EPS e IPS, información por región, medicamentos y citas, en el orden de lo que más busca la gente. El orden sale de su exportación de Search Console (27 nov a 15 dic) y se ajusta cuando lleguen los volúmenes de búsqueda. Cada guía se escribe solo después de verificar y registrar sus datos en `FUENTES.md`, y los canales de cada EPS se toman de su página oficial.
 
-| Fecha | Guía | Por qué | Estado |
+| Fecha | Guía | Por qué va aquí | Estado |
 |---|---|---|---|
-| 2027-01-01 | Cómo cambiarse de EPS (traslado) | Pendiente de la estrategia | Borrador listo |
-| 2027-01-02 | Portabilidad: atención en otra ciudad | Pendiente de la estrategia | Borrador listo |
-| 2027-01-03 | Régimen contributivo y subsidiado | Pendiente de la estrategia | Borrador listo |
-| 2027-01-04 | Quejas y PQR en Nueva EPS: canales oficiales | Búsqueda «quejas nueva eps» | Verificar canales |
-| 2027-01-05 | PQR en Sanitas: cómo radicarla y consultarla | Búsqueda «pqr sanitas» (posición 3) | Verificar canales |
-| 2027-01-06 | PQR y medicamentos a domicilio en Sura | Búsquedas «domicilios sura», «tutelas sura» | Verificar canales |
-| 2027-01-07 | PQRD en Salud Total: todos los canales | Canales ya verificados | Se puede escribir |
-| 2027-01-08 | Reembolso de lo que pagó y la EPS debía cubrir | Pendiente de la estrategia | Verificar norma |
-| 2027-01-09 | Modelo de tutela de salud para descargar | Búsqueda de competidores | Usa datos verificados |
-| 2027-01-10 | Cuánto tiene la Supersalud para responder | Búsqueda en posición 11 | Verificar |
-| 2027-01-11 | Cómo consultar el estado de su PQRD en la Supersalud | «estado pqr supersalud», «supersalud radicado» | Verificar |
-| 2027-01-12 | Si estoy suspendido en la EPS, ¿me atienden por urgencias? | Búsqueda real | Verificar |
-| 2027-01-13 | Medicamentos agotados: qué hacer | «sura medicamentos agotados» | Verificar |
-| 2027-01-14 | Plazos de autorización con la Resolución 2335 de 2023 | Unificar plazos | Ya verificado |
-| 2027-01-15 | Satisfacción de usuarios por EPS | Comparativa (informe oficial) | Verificar en Minsalud |
-| 2027-01-16 | Reclamos por EPS en el último corte | Comparativa (reporte Supersalud) | Verificar corte |
-| 2027-01-17 | Afiliar a sus papás como beneficiarios | Para familias | Verificar |
-| 2027-01-18 | Qué es el Sisbén y para qué sirve en salud | Contributivo y subsidiado | Verificar |
-| 2027-01-19 | Copagos y cuotas moderadoras | Dudas frecuentes | Verificar |
-| 2027-01-20 | Cuando la EPS lo cambia sin pedirlo | Asignación de afiliados | Verificar norma |
-| 2027-01-21 | Personas mayores: qué cobros no aplican | Público principal | Verificar |
+| 2027-01-01 | PQR en Sanitas: cómo radicarla y consultarla | «pqr sanitas» y «consultar pqr sanitas eps», ya en posición 3 | Verificar canales |
+| 2027-01-02 | Medicamentos a domicilio en Sura | «domicilios sura» (posición 2) y «epssura medicamentos a domicilio» | Verificar canales |
+| 2027-01-03 | Autorizaciones en Nueva EPS: cómo pedirlas y cuánto tardan | EPS con más tutelas; guía de cirugía es la más vista | Verificar canales |
+| 2027-01-04 | Medicamento agotado o pendiente: qué hacer | «sura medicamentos agotados»; guía de medicamentos con 230 impresiones | Usa datos verificados |
+| 2027-01-05 | Citas en Nueva EPS: canales oficiales | «citas eps»; guía de citas con 321 impresiones | Verificar canales |
+| 2027-01-06 | Autorizaciones en Sura | Autorizaciones por EPS | Verificar canales |
+| 2027-01-07 | Citas en Sanitas | Citas por EPS | Verificar canales |
+| 2027-01-08 | Autorizaciones en Sanitas | Autorizaciones por EPS | Verificar canales |
+| 2027-01-09 | Quejas y PQR en Nueva EPS | «quejas nueva eps», «radicar derecho de petición nueva eps correo» | Verificar canales |
+| 2027-01-10 | Citas en Sura | Citas por EPS | Verificar canales |
+| 2027-01-11 | Salud en Risaralda: Comfamiliar, Salud Total y dónde reclamar | Región; canales ya verificados | Se puede escribir |
+| 2027-01-12 | Autorizaciones en Famisanar | Autorizaciones por EPS | Verificar canales |
+| 2027-01-13 | Medicamentos fuera del plan: qué hacer | Medicamentos | Verificar norma |
+| 2027-01-14 | Tutelas y derechos en salud en Antioquia | Región; datos de la Defensoría ya verificados | Verificar canales locales |
+| 2027-01-15 | Autorizaciones en Compensar | Autorizaciones por EPS | Verificar canales |
+| 2027-01-16 | Salud en el Valle del Cauca | Región | Verificar canales locales |
+| 2027-01-17 | Autorizaciones en Coosalud | Autorizaciones por EPS | Verificar canales |
+| 2027-01-18 | Salud en Bogotá: dónde reclamar | Región | Verificar canales locales |
+| 2027-01-19 | Si estoy suspendido en la EPS, ¿me atienden? | Búsqueda real | Verificar |
+| 2027-01-20 | Cuánto tiene la Supersalud para responder | Búsqueda en posición 11 | Verificar |
+| 2027-01-21 | Consultar el estado de su PQRD en la Supersalud | «estado pqr supersalud», «supersalud radicado» | Verificar |
+| 2027-01-22 | Cómo cambiarse de EPS (traslado) | Ya escrita y verificada | Lista |
+| 2027-01-23 | Portabilidad: atención en otra ciudad | Ya escrita y verificada | Lista |
+| 2027-01-24 | Régimen contributivo y subsidiado | Ya escrita y verificada | Lista |
+
+Respaldo: si las guías del 1 al 3 de enero no quedan revisadas antes del 31 de diciembre, las tres ya escritas pasan a esas fechas para que no quede ningún día sin guía.
 
 ## Cómo agregar una guía
 
