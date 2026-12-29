@@ -6,7 +6,7 @@ palabraClave: "cuánto tiempo tiene la EPS para dar una cita"
 publicado: "2026-11-28"
 categoria: "tramites"
 tramite: "cita-medica"
-respuesta: "Para medicina general y odontología general, la EPS debe darle la cita en máximo 3 días hábiles desde que la pide, salvo que usted prefiera otra fecha. Para especialistas, debe tener agendas abiertas todos los días hábiles y no puede negarse a fijarle la fecha. Si la cita necesita autorización, la EPS tiene máximo 5 días hábiles para responder (Resolución 1552 de 2013)."
+respuesta: "La EPS debe darle la cita de medicina general u odontología general en máximo 3 días hábiles desde que la pide, salvo que usted prefiera otra fecha (Resolución 1552 de 2013, artículo 1). Para especialistas, debe tener agendas abiertas todos los días hábiles y no puede negarse a fijarle la fecha. Si la cita necesita autorización, la EPS tiene máximo 5 días hábiles para responder."
 faqs:
   - p: "¿Cuántos días tiene la EPS para dar una cita de medicina general?"
     r: "Máximo 3 días hábiles desde que usted la pide, salvo que usted mismo pida una fecha posterior. Aplica también a odontología general (Resolución 1552 de 2013, artículo 1)."

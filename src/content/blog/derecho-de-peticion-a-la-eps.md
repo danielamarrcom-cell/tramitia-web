@@ -1,26 +1,30 @@
 ---
-titulo: "Derecho de petición a la EPS: qué es, qué debe llevar y en cuánto le responden"
+titulo: "Derecho de petición a la EPS: modelo para copiar, qué debe llevar y plazos"
 tituloSeo: "Derecho de petición a la EPS: modelo y plazos"
 descripcion: "Cómo hacer un derecho de petición a la EPS: qué debe llevar según la ley, en cuánto tiempo le deben responder y cómo prepararlo gratis, paso a paso."
 palabraClave: "derecho de petición EPS"
 publicado: "2026-12-13"
 categoria: "tramites"
 tramite: "reclamo-eps"
-respuesta: "El derecho de petición le permite pedirle algo por escrito, o de palabra, a la EPS y obtener una respuesta de fondo. Es gratis y no necesita abogado (Ley 1755 de 2015, artículos 13 y 32). Debe decir a quién va, quién lo presenta, qué pide, por qué y qué documentos anexa (artículo 16). Si es un reclamo por un servicio de salud, la Supersalud fija plazos más cortos: 24, 48 o 72 horas."
+respuesta: "La EPS debe responder un derecho de petición en máximo 15 días hábiles desde que lo recibe, o 10 si pide documentos (Ley 1755 de 2015, artículo 14). Es gratis y debe decir a quién va, quién lo presenta, qué pide, por qué y qué anexa (artículo 16). Abajo hay un modelo para copiar. Si es un reclamo por un servicio de salud, la Supersalud fija plazos más cortos: 24, 48 o 72 horas."
 faqs:
   - p: "¿Se puede presentar un derecho de petición a una EPS?"
     r: "Sí. La ley permite ejercer el derecho de petición ante organizaciones privadas para garantizar derechos fundamentales (Ley 1755 de 2015, artículo 32), y la salud es un derecho fundamental (Ley 1751 de 2015, artículo 2)."
   - p: "¿Necesito abogado o pagar algo?"
     r: "No. Presentar un derecho de petición es gratis y no requiere abogado (Ley 1755 de 2015, artículo 13)."
   - p: "¿En cuánto tiempo me deben responder?"
-    r: "La regla general de la ley es 15 días desde que la reciben; 10 días si pide documentos o información, y 30 días si es una consulta (Ley 1755 de 2015, artículo 14). Para reclamos por servicios de salud, la Supersalud fija plazos más cortos: 24 horas si hay riesgo vital, 48 si el riesgo es priorizado y 72 si es simple (Circular Externa 2023151000000010-5 de 2023)."
+    r: "La regla general de la ley es 15 días hábiles desde que la reciben; 10 días hábiles si pide documentos o información, y 30 días hábiles si es una consulta (Ley 1755 de 2015, artículo 14). Son hábiles porque los plazos en días de la ley no cuentan los feriados (Ley 4 de 1913, artículo 62). Para reclamos por servicios de salud, la Supersalud fija plazos más cortos: 24 horas si hay riesgo vital, 48 si el riesgo es priorizado y 72 si es simple (Circular Externa 2023151000000010-5 de 2023)."
   - p: "¿Qué pasa si la EPS no puede responder a tiempo?"
     r: "Debe avisarle antes de que se venza el plazo, explicarle por qué y decirle cuándo responderá. El nuevo plazo no puede pasar del doble del inicial (Ley 1755 de 2015, artículo 14, parágrafo)."
+  - p: "¿Hay un modelo de derecho de petición para copiar?"
+    r: "Sí. En esta guía hay un modelo con las partes que pide la ley: a quién va, quién lo presenta, los hechos, lo que pide, los anexos y dónde recibir la respuesta (Ley 1755 de 2015, artículo 16)."
   - p: "¿Lo puedo presentar de palabra?"
     r: "Sí. La petición se puede presentar de palabra, y debe quedar constancia, o por escrito (Ley 1755 de 2015, artículo 15). Por escrito le queda la prueba con fecha y número de radicado."
 fuentes:
   - texto: "Ley 1755 de 2015, derecho fundamental de petición (Alcaldía de Bogotá, texto de la norma)"
     url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=62152"
+  - texto: "Ley 4 de 1913, artículo 62: los plazos en días no cuentan los feriados (Función Pública)"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8426"
   - texto: "Ley 1751 de 2015, ley estatutaria de salud (Función Pública)"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=60733"
   - texto: "Supersalud: preguntas frecuentes sobre los plazos de respuesta"
@@ -29,7 +33,7 @@ calculadora: "reclamo"
 claves:
   - "Es gratis y no necesita abogado."
   - "Se puede presentar ante la EPS, aunque sea privada."
-  - "Regla general: respuesta en 15 días."
+  - "Regla general: respuesta en 15 días hábiles."
   - "Reclamo de salud: 24, 48 o 72 horas según el riesgo."
   - "Guarde siempre el número de radicado."
 relacionados:
@@ -61,13 +65,43 @@ Según el artículo 16 de la Ley 1755 de 2015, como mínimo:
 
 Agregue también una dirección, un celular o un correo para recibir la respuesta.
 
+## Modelo de derecho de petición a la EPS
+
+Copie este modelo, cambie lo que está entre corchetes y bórrelo donde no aplique. Lleva las partes que pide el artículo 16 de la Ley 1755 de 2015.
+
+> [Ciudad], [fecha]
+>
+> Señores
+> [Nombre de la EPS]
+> Oficina de atención al usuario
+>
+> **Asunto:** Derecho de petición (Ley 1755 de 2015)
+>
+> Yo, [nombre completo], identificado(a) con cédula [número], afiliado(a) a [nombre de la EPS], presento este derecho de petición.
+>
+> **Hechos:**
+> 1. El [fecha], [qué pasó: por ejemplo, el médico ordenó una resonancia].
+> 2. El [fecha], [qué respondió la EPS o la farmacia, o que no han respondido].
+>
+> **Petición:** Solicito [qué pide, en una frase: por ejemplo, la autorización de la resonancia ordenada].
+>
+> **Anexos:** [orden médica, fórmula, respuestas anteriores].
+>
+> **Para recibir la respuesta:** [dirección, celular o correo].
+>
+> Atentamente,
+> [Firma]
+> [Nombre completo y cédula]
+
+Guarde una copia con la fecha y el número de radicado. Si lo presenta en la página web de la EPS, pegue el texto en el formulario de PQR y adjunte los documentos.
+
 ## En cuánto tiempo le deben responder
 
 | Tipo de petición | Plazo |
 |---|---|
-| Regla general | 15 días |
-| Documentos o información | 10 días |
-| Consultas | 30 días |
+| Regla general | 15 días hábiles |
+| Documentos o información | 10 días hábiles |
+| Consultas | 30 días hábiles |
 | Reclamo por un servicio de salud con **riesgo vital** | 24 horas |
 | Reclamo con **riesgo priorizado** | 48 horas |
 | Reclamo con **riesgo simple** | 72 horas |

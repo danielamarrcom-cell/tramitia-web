@@ -7,7 +7,7 @@ publicado: "2026-11-30"
 actualizado: "2026-12-29"
 categoria: "tramites"
 tramite: "autorizaciones-y-cirugias"
-respuesta: "La EPS tiene máximo 2 días calendario para autorizar una cirugía si la atención es prioritaria o el paciente es de especial protección, y máximo 5 días si es programada no prioritaria (Resolución 2335 de 2023, artículo 9). La solicitud la hace la clínica, no usted. Si la EPS no responde o la niega, haga un reclamo y, si no resuelven, acuda a la Supersalud o a la tutela."
+respuesta: "La EPS tiene máximo 2 días calendario para autorizar una cirugía si la atención es prioritaria o el paciente es de especial protección, y máximo 5 días calendario para definir dónde se la hacen si es programada no prioritaria (Resolución 2335 de 2023, artículo 9). La solicitud la hace la clínica, no usted. Si no responde o la niega, haga un reclamo y luego acuda a la Supersalud o a la tutela."
 faqs:
   - p: "¿Cuánto tiempo tiene la EPS para autorizar una cirugía?"
     r: "Máximo 2 días calendario si la atención es prioritaria o el paciente es de especial protección. Si es una cirugía programada no prioritaria, máximo 5 días calendario para definir dónde se la hacen (Resolución 2335 de 2023, artículo 9)."

@@ -6,7 +6,7 @@ palabraClave: "cómo hacer un reclamo a la EPS"
 publicado: "2026-11-28"
 categoria: "tramites"
 tramite: "reclamo-eps"
-respuesta: "Presente el reclamo en la oficina de atención al usuario de la EPS, en su página web (sección PQR o PQRD) o por su línea de atención, y pida siempre el número de radicado. La EPS debe responder en máximo 24 horas si hay riesgo vital, 48 horas si el riesgo es priorizado y 72 horas si es simple, en horas corridas."
+respuesta: "La EPS debe responder su reclamo en máximo 24 horas si hay riesgo vital, 48 horas si el riesgo es priorizado y 72 horas si es simple, en horas corridas (Supersalud, Circular Externa 2023151000000010-5 de 2023). Preséntelo en la oficina de atención al usuario, en la página web de la EPS (sección PQR o PQRD) o por su línea, y pida siempre el número de radicado."
 faqs:
   - p: "¿Dónde presento un reclamo a la EPS?"
     r: "En la oficina de atención al usuario de la EPS, en su página web (sección PQR o PQRD) o por su línea de atención. Pida siempre el número de radicado."

@@ -6,7 +6,7 @@ palabraClave: "EPS no entrega medicamentos"
 publicado: "2026-11-28"
 categoria: "tramites"
 tramite: "medicamentos"
-respuesta: "Si la farmacia no le entregó completo un medicamento, la EPS tiene máximo 48 horas, contadas desde que usted fue a reclamarlo, para entregarle lo que falta. Si usted lo autoriza, se lo deben llevar a su casa o a su trabajo (Decreto-ley 019 de 2012, artículo 131). Si no cumple, haga un reclamo y, si es urgente, presente una tutela."
+respuesta: "Si la farmacia no le entregó completo un medicamento, la EPS tiene máximo 48 horas, contadas desde que usted fue a reclamarlo, para entregarle lo que falta (Decreto-ley 019 de 2012, artículo 131). Si usted lo autoriza, se lo deben llevar a su casa o a su trabajo. Si no cumple, haga un reclamo y, si es urgente, presente una tutela."
 faqs:
   - p: "¿Cuánto tiempo tiene la EPS para entregar un medicamento pendiente?"
     r: "Máximo 48 horas desde que usted fue a reclamarlo (Decreto-ley 019 de 2012, artículo 131, y Resolución 1604 de 2013, artículo 1)."
